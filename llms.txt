@@ -1,0 +1,96 @@
+# My ToolKit (my-toolkits.com)
+
+> Free browser-based tools for developers, designers and writers: JSON formatter, HEIC to JPG, IP lookup, Lottie player, word counter, encoders, converters and calculators. No login, no uploads: everything runs locally in your browser.
+
+- Made by Nodari Khomeriki (https://www.khomeriki.design/).
+- Privacy: files and text are processed in the browser and never uploaded; only the IP lookup calls an external geolocation API.
+- Every tool is free. The site is supported by ads.
+
+## Tools
+
+- [Aspect Ratio Calculator](https://my-toolkits.com/aspect-ratio-calculator/): Free aspect ratio calculator. Work out the missing width or height to keep an image or video proportional.
+- [Bandwidth Calculator](https://my-toolkits.com/bandwidth-calculator/): Free bandwidth calculator. Estimate monthly data transfer for a website from page weight and visitor numbers.
+- [Base64 Encoder / Decoder](https://my-toolkits.com/base64/): Free online Base64 encoder and decoder. Convert text to Base64 or decode Base64 back to text, instantly and privately in your browser.
+- [Bitwise Calculator](https://my-toolkits.com/bitwise-calculator/): Free bitwise calculator. Perform AND, OR, XOR, NOT and shift operations on two numbers with binary output.
+- [Character Frequency Counter](https://my-toolkits.com/character-frequency-counter/): Free character frequency counter. Analyse how often each character, letter or word appears in any text.
+- [Colour Contrast Checker](https://my-toolkits.com/color-contrast-checker/): Free WCAG colour contrast checker. Test foreground and background colours against AA and AAA accessibility requirements.
+- [Cron Expression Decoder](https://my-toolkits.com/cron-expression-decoder/): Free cron expression decoder. Translate a cron schedule into plain English and see when it will next run.
+- [Data Size Converter](https://my-toolkits.com/data-size-converter/): Free data size converter. Convert between bytes, kilobytes, megabytes and gigabytes in both decimal and binary units.
+- [Download Time Calculator](https://my-toolkits.com/download-time-calculator/): Free download time calculator. Estimate how long a file takes to download or upload at a given connection speed.
+- [Duration Calculator](https://my-toolkits.com/duration-calculator/): Free duration calculator. Work out the exact time between two dates and times in days, hours, minutes and seconds.
+- [GCD & LCM Calculator](https://my-toolkits.com/gcd-lcm-calculator/): Free GCD and LCM calculator. Find the greatest common divisor and lowest common multiple of two or more numbers.
+- [Hash Generator](https://my-toolkits.com/hash-generator/): Free hash generator. Produce SHA-256, SHA-384, SHA-512 or SHA-1 hashes from any text, entirely in your browser.
+- [HEIC to JPG Converter](https://my-toolkits.com/heic-converter/): Convert iPhone HEIC and HEIF photos to JPG or PNG instantly. Everything is decoded on your own device — your photos are never uploaded to any server.
+- [Hex ↔ RGB Converter](https://my-toolkits.com/hex-rgb-converter/): Free hex to RGB converter. Convert between hex, RGB and HSL colour formats instantly, with a live preview.
+- [HTML Entity Encoder](https://my-toolkits.com/html-entity-encoder/): Free HTML entity encoder and decoder. Escape characters for safe HTML output, or convert entities back to plain text.
+- [Image Compressor: Reduce Image File Size](https://my-toolkits.com/image-compressor/): Reduce image file size in your browser: compress JPG, PNG or WebP, resize, or hit a target like 100 KB or 200 KB. Free, private, nothing uploaded.
+- [IP & ISP Lookup](https://my-toolkits.com/ip-lookup/): Find the internet service provider (ISP), ASN, city and country of your own IP or any IP address you enter. Free, instant, no sign-up.
+- [JSON Formatter & Validator](https://my-toolkits.com/json-formatter/): Free online JSON formatter and validator. Beautify messy JSON with syntax highlighting, validate it, or minify it — entirely in your browser, nothing uploaded.
+- [JSON to CSV Converter](https://my-toolkits.com/json-to-csv/): Convert JSON to CSV in your browser. Flattens nested objects, handles missing keys, RFC 4180 quoting, Excel-ready download. Nothing uploaded.
+- [JSON to JPG / PNG Converter](https://my-toolkits.com/json-to-image/): Convert JSON to a JPG or PNG image in your browser: a colour-coded picture of any JSON, or a rendered frame of a Lottie animation. Nothing uploaded.
+- [JWT Decoder](https://my-toolkits.com/jwt-decoder/): Free JWT decoder. Decode the header and payload of a JSON Web Token in your browser to inspect its claims.
+- [Sort & Deduplicate Lines](https://my-toolkits.com/line-sort-dedupe/): Free line sorting and deduplication tool. Sort lines alphabetically or numerically, remove duplicates, and clean up lists.
+- [Lorem Ipsum Generator](https://my-toolkits.com/lorem-ipsum-generator/): Free lorem ipsum generator. Produce placeholder paragraphs, sentences or words for design mockups and layout testing.
+- [Lottie Player & Editor](https://my-toolkits.com/lottie-player/): Free Lottie player and editor. Preview any Lottie JSON animation, scrub frames, change colours live, adjust speed, and export your modified file.
+- [Number Base Converter](https://my-toolkits.com/number-base-converter/): Free number base converter. Convert between binary, octal, decimal, hexadecimal and any base from 2 to 36.
+- [Password Generator](https://my-toolkits.com/password-generator/): Free password generator. Create strong random passwords with adjustable length and character sets, generated locally in your browser.
+- [PX ↔ REM Converter](https://my-toolkits.com/px-rem-converter/): Free px to rem converter. Convert pixel values to rem and em for scalable, accessible CSS typography.
+- [Random Number Generator](https://my-toolkits.com/random-number-generator/): Free random number generator. Produce cryptographically random integers in any range, with or without duplicates.
+- [Reading Time Calculator](https://my-toolkits.com/read-time-calculator/): Free reading time calculator. Estimate how long text takes to read, at silent reading or speaking pace.
+- [Roman Numeral Converter](https://my-toolkits.com/roman-numeral-converter/): Free Roman numeral converter. Convert numbers to Roman numerals and Roman numerals back to numbers, from 1 to 3999.
+- [Scientific Notation Converter](https://my-toolkits.com/scientific-notation-converter/): Free scientific notation converter. Convert between standard decimal numbers and scientific or engineering notation.
+- [URL Slug Generator](https://my-toolkits.com/slug-generator/): Free URL slug generator. Turn any title into a clean, lowercase, hyphenated slug safe for URLs.
+- [Subnet Calculator](https://my-toolkits.com/subnet-calculator/): Free IPv4 subnet calculator. Enter a CIDR block to see the network address, broadcast address, usable host range and mask.
+- [Text Case Converter](https://my-toolkits.com/text-case-converter/): Free text case converter. Convert text between camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and title case.
+- [Text Diff Checker](https://my-toolkits.com/text-diff-checker/): Free text diff tool. Compare two blocks of text line by line and see exactly what was added, removed or changed.
+- [Unix Timestamp Converter](https://my-toolkits.com/unix-timestamp-converter/): Free Unix timestamp converter. Convert epoch seconds or milliseconds to readable dates, and dates back to timestamps.
+- [URL Encoder & Decoder](https://my-toolkits.com/url-encoder/): Free URL encoder and decoder. Percent-encode text for query strings and URLs, or decode encoded URLs back to readable text.
+- [UUID Generator](https://my-toolkits.com/uuid-generator/): Free UUID generator. Create cryptographically random version 4 UUIDs in your browser, one or many at a time.
+- [WebP to PNG / JPG Converter](https://my-toolkits.com/webp-converter/): Convert WebP to PNG or JPG in your browser, or PNG and JPG to WebP. Nothing is uploaded, no sign-up, original dimensions kept.
+- [Word & Character Counter](https://my-toolkits.com/word-counter/): Free word counter. Get words, characters with and without spaces, sentences, paragraphs, reading time, speaking time, and keyword frequency as you type.
+
+## Blog
+
+- [JSON API Best Practices Every Developer Should Know](https://my-toolkits.com/blog/api-json-best-practices/): Bad JSON API design causes bugs, slow integrations, and frustrated developers. Here are the practices that separate good APIs from great ones.
+- [Base64 Encoding Explained (Plain English)](https://my-toolkits.com/blog/base64-encoding-explained/): Base64 turns binary data into text so it can travel safely through systems built for text. Here's how it works and when you actually need it.
+- [CSS Animations vs Lottie: Which Should You Use and When?](https://my-toolkits.com/blog/css-animations-vs-lottie/): Both CSS animations and Lottie have their place in modern UI design. Here's a practical guide to choosing the right tool for every situation.
+- [CSS Units Explained: px, rem, em, vh, vw — When to Use Each](https://my-toolkits.com/blog/css-units-explained/): Choosing the wrong CSS unit creates accessibility problems and responsive bugs. Here's a practical guide to every unit you actually need to know.
+- [What is DNS and How Does It Actually Work?](https://my-toolkits.com/blog/dns-explained/): DNS is the phone book of the internet — but how does it actually work? A clear, jargon-free explanation of one of the internet's most important systems.
+- [JPG vs PNG vs WebP vs AVIF: Which Image Format Should You Use?](https://my-toolkits.com/blog/file-formats-guide/): Choosing the wrong image format can double your page load time or destroy image quality. Here's the definitive guide to every format and when to use each one.
+- [How Google Rankings Actually Work in 2026 (No Myths)](https://my-toolkits.com/blog/google-rankings-2026/): Google's algorithm has changed more in the past 2 years than in the previous 10. Here's what actually matters for rankings in 2026 — based on evidence, not spec
+- [HEIC vs JPEG: A Complete Comparison for 2026](https://my-toolkits.com/blog/heic-vs-jpeg-complete-comparison/): Apple's HEIC format saves space but creates compatibility headaches. Here's a thorough comparison of both formats — when each makes sense and when to convert.
+- [HEIC vs JPG: Why Apple Changed the Format (And What to Do About It)](https://my-toolkits.com/blog/heic-vs-jpg/): Apple switched to HEIC in iOS 11 to save storage — but it created a compatibility nightmare. Here's everything you need to know.
+- [Hex Color Codes: What #FF5733 Really Means](https://my-toolkits.com/blog/hex-color-codes-explained/): A hex color code is just three numbers — red, green, and blue — written in base 16. Once you see the pattern, you can read colors at a glance.
+- [How to Convert HEIC to JPG in Your Browser Without Uploading Anything](https://my-toolkits.com/blog/how-heic-converter-works-browser/): Most HEIC converters upload your photos to a server. Mine doesn't. Here's how the browser-based conversion works and why it's the better approach.
+- [How and Why to Minify JSON](https://my-toolkits.com/blog/how-to-minify-json/): Minifying JSON strips whitespace to shrink payloads and speed up requests. Here's when it helps, when to keep it readable, and how to do both.
+- [How to Write Alt Text for Images (With Real Examples)](https://my-toolkits.com/blog/how-to-write-image-alt-text/): Alt text affects accessibility and SEO. Most people write it wrong. Here's a practical guide to writing alt text that actually does both jobs.
+- [What Can Someone Tell From Your IP Address? (The Truth)](https://my-toolkits.com/blog/ip-address-explained/): Your IP address reveals more than you think — but less than you might fear. Here's exactly what's exposed and what isn't.
+- [Why iPhone Photos Look Blurry on Android (And How to Fix It)](https://my-toolkits.com/blog/iphone-blurry-android/): Sent a photo from your iPhone to an Android friend and it arrived pixelated? Here's exactly why this happens — and all the ways to permanently fix it.
+- [10 iPhone Camera Settings That Will Immediately Improve Your Photos](https://my-toolkits.com/blog/iphone-photo-tips/): Most people use their iPhone camera with default settings. These 10 changes take 3 minutes to make and will noticeably improve every photo you take.
+- [How to Read JSON API Responses in JavaScript (With Real Examples)](https://my-toolkits.com/blog/json-api-javascript/): Fetching and parsing JSON from an API is a core JavaScript skill. Here's everything you need to know — from basic fetch() to error handling and debugging.
+- [The 7 Most Common JSON Errors (And How to Fix Every One)](https://my-toolkits.com/blog/json-errors-explained/): Invalid JSON is one of the most frustrating bugs to track down. Here are the 7 errors I see most often — and exactly how to fix each one.
+- [How Lottie Animations Work: From After Effects to the Web](https://my-toolkits.com/blog/lottie-after-effects-to-web/): Lottie lets you ship complex After Effects animations as tiny JSON files that play perfectly in any browser. Here's how the technology works.
+- [Lottie Animations: The Complete Guide for Designers in 2026](https://my-toolkits.com/blog/lottie-animations-guide/): Lottie is the standard for web and mobile animations in 2026. Here's everything designers need to know — from creation to production.
+- [Markdown vs HTML: When to Use Which](https://my-toolkits.com/blog/markdown-vs-html-when-to-use/): Markdown is fast to write and easy to read; HTML gives full control. Here's when each makes sense and how they work together.
+- [PNG vs SVG: When to Use Each](https://my-toolkits.com/blog/png-vs-svg-when-to-use/): PNG is pixels; SVG is math. For logos and icons SVG scales perfectly; for photos and complex detail PNG wins. Here's how to choose.
+- [How to Reduce Image File Size Without Losing Quality](https://my-toolkits.com/blog/reduce-image-file-size/): Oversized images are the #1 cause of slow websites. Here are the most effective techniques — with measurable results and no visible quality loss.
+- [The Complete Guide to SEO Title Tags in 2026](https://my-toolkits.com/blog/seo-title-tags-guide-2026/): Your title tag is the single most important on-page SEO element. Here's exactly how to write them — with character counts, formulas, and what not to do.
+- [What is an ASN? Autonomous System Numbers Explained](https://my-toolkits.com/blog/understanding-asn-ip-networks/): When you look up an IP address, you see an ASN. Here's what autonomous system numbers actually are and why they matter for understanding how the internet works.
+- [URL Encoding: Why Spaces Turn Into %20](https://my-toolkits.com/blog/url-encoding-explained/): URLs can only contain a limited set of characters. URL encoding (percent-encoding) safely represents everything else. Here's how and when it matters.
+- [UTF-8 vs ASCII: Why Text Turns to Garbage](https://my-toolkits.com/blog/utf8-vs-ascii-encoding/): Those weird â€™ characters happen when text is decoded with the wrong encoding. Here's the difference between ASCII and UTF-8 and how to avoid mojibake.
+- [WebP: The Modern Image Format Your Website Should Be Using](https://my-toolkits.com/blog/webp-image-format-guide/): WebP produces smaller files with better quality than JPEG. Browser support is now near-universal. Here's how to start using it and what to watch out for.
+- [How to Check if a Website is Down (For You or Everyone)](https://my-toolkits.com/blog/website-down-check/): Is the site down for everyone or just you? Here are the fastest and most reliable ways to check — and a step-by-step guide to fixing it on your end.
+- [What Your IP Address Reveals About You (More Than You Think)](https://my-toolkits.com/blog/what-ip-address-reveals/): IP addresses expose your approximate location, ISP, and network identity to every website you visit. Here's what's really visible — and what isn't.
+- [What Is My User-Agent String?](https://my-toolkits.com/blog/what-is-a-user-agent-string/): See your browser's user-agent string right now, with the browser, engine, OS and device it reports — then learn how to read each part and what it reveals.
+- [What Is an API Rate Limit?](https://my-toolkits.com/blog/what-is-an-api-rate-limit/): A rate limit caps how many requests you can make in a window. Here's why APIs use them and how to handle the 429 'Too Many Requests' response gracefully.
+- [What is JSON? A Complete Guide for Developers and Non-Developers](https://my-toolkits.com/blog/what-is-json-complete-guide/): JSON is the language of the modern web. Here's everything you need to understand it — from basic syntax to real-world usage patterns and common mistakes.
+- [Why Every Developer Needs a Good JSON Formatter](https://my-toolkits.com/blog/why-json-formatter-matters/): Raw JSON is an unreadable wall of text. A good formatter makes it instantly navigable. Here's what separates good formatters from bad ones.
+- [Ideal Word Count for Every Type of Content in 2026](https://my-toolkits.com/blog/word-count-seo-2026/): The "longer is better" rule for SEO is outdated. Here's the actual ideal word count for blog posts, product pages, social media, and more.
+- [Word Count vs Character Count: Which Matters](https://my-toolkits.com/blog/word-count-vs-character-count/): Twitter counts characters; essays count words; SEO cares about both. Here's when each metric matters and the limits worth memorizing.
+- [How to Write Web Content That Ranks Without Losing Your Voice](https://my-toolkits.com/blog/writing-for-seo-personal-voice/): SEO writing and genuine writing don't have to conflict. Here's how to satisfy search engines while sounding like a real person with real expertise.
+
+## About
+
+- [About](https://my-toolkits.com/about/)
+- [Privacy](https://my-toolkits.com/privacy/)
+- [Contact](https://my-toolkits.com/contact/)
