@@ -6,3 +6,4 @@ Free browser-based developer and everyday tools plus a blog. Live at https://my-
 - Imported from the live site on 2026-12-08 (83 sitemap URLs + icons). Cloudflare edge-injected code (Web Analytics beacon, email obfuscation) was removed; Cloudflare adds it again at the edge.
 - There is no `404.html` on purpose: Cloudflare Pages then serves `index.html` for unknown paths (same as live).
 - Deploy: the owner uploads the zip in the Cloudflare dashboard (Workers & Pages -> project -> Create deployment -> upload). Leave README.md out of the upload (or ignore it; it is harmless).
+- AI readiness (AIL-62): `llms.txt`, IndexNow key file `794a7ebb9b111003dc02c124dbd8b080.txt` (key = file name), JSON-LD author Person Nodari Khomeriki. AdSense = Auto ads only (script on tool and blog pages, `ads.txt`); there are no manual ad units.
