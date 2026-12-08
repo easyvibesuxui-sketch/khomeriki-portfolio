@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>Data Size Converter — Bytes, KB, MB, GB, TB and Binary Units</title>
+<meta name="description" content="Free data size converter. Convert between bytes, kilobytes, megabytes and gigabytes in both decimal and binary units.">
+<link rel="canonical" href="https://my-toolkits.com/data-size-converter/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Data Size Converter — Bytes, KB, MB, GB, TB and Binary Units">
+<meta property="og:description" content="Free data size converter. Convert between bytes, kilobytes, megabytes and gigabytes in both decimal and binary units.">
+<meta property="og:url" content="https://my-toolkits.com/data-size-converter/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Convert data sizes", "url": "https://my-toolkits.com/data-size-converter", "description": "Free data size converter. Convert between bytes, kilobytes, megabytes and gigabytes in both decimal and binary units.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my 1 TB drive show as 931 GB?", "acceptedAnswer": {"@type": "Answer", "text": "The manufacturer uses decimal units where 1 TB is a trillion bytes. Windows divides by 1,099,511,627,776 but labels the result GB. The same bytes are present - only the definition differs."}}, {"@type": "Question", "name": "What is the difference between MB and MiB?", "acceptedAnswer": {"@type": "Answer", "text": "A megabyte (MB) is 1,000,000 bytes in decimal units. A mebibyte (MiB) is 1,048,576 bytes, or 2 to the power 20. The IEC introduced the binary names in 1998 to remove the ambiguity."}}, {"@type": "Question", "name": "Why is my 100 Mbps connection only downloading at 12 MB/s?", "acceptedAnswer": {"@type": "Answer", "text": "Network speeds are measured in bits and file sizes in bytes, with 8 bits to a byte. 100 Mbps is a theoretical 12.5 MB/s, and real throughput is typically 10-20% lower due to protocol overhead."}}, {"@type": "Question", "name": "Is RAM measured in decimal or binary units?", "acceptedAnswer": {"@type": "Answer", "text": "Binary. Memory addressing is inherently based on powers of two, so an 8 GB module is 8 GiB - 8,589,934,592 bytes."}}]}</script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; Data Size Converter</div>
+<h1 class="title">Data Size Converter</h1>
+<div class="meta"><span>Utility</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Convert data sizes</h2>
+  <label for="val">Value</label><input type="number" id="val" value="1" step="any"><label for="unit">Unit</label><select id="unit"><option value="B">Bytes</option><option value="KB">KB (1,000 bytes)</option><option value="MB">MB (1,000,000 bytes)</option><option value="GB" selected>GB</option><option value="TB">TB</option><option value="KiB">KiB (1,024 bytes)</option><option value="MiB">MiB</option><option value="GiB">GiB</option><option value="TiB">TiB</option><option value="bit">Bits</option></select>
+  <button onclick="doSize()">Convert</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<article>
+<h2>The 1,000 versus 1,024 problem</h2>
+<p>There are two systems in circulation, and the disagreement between them causes constant confusion.</p>
+<p><strong>Decimal (SI) units</strong> use powers of 1,000. A kilobyte is 1,000 bytes, a megabyte 1,000,000, a gigabyte 1,000,000,000. This is what the SI prefixes have always meant &mdash; kilo means a thousand.</p>
+<p><strong>Binary (IEC) units</strong> use powers of 1,024, because computers address memory in powers of two. A kibibyte (KiB) is 1,024 bytes, a mebibyte (MiB) is 1,048,576, a gibibyte (GiB) is 1,073,741,824.</p>
+<p>The IEC introduced the <code>-bi-</code> names in 1998 specifically to resolve the ambiguity. Adoption has been partial, which is why the confusion persists.</p>
+<h2>Why your drive shows less than the box says</h2>
+<p>This is the most familiar consequence. Drive manufacturers use decimal units, so a &ldquo;1 TB&rdquo; drive holds 1,000,000,000,000 bytes.</p>
+<p>Windows reports capacity in binary units but labels them with decimal names, so it divides by 1,099,511,627,776 and displays <strong>931 GB</strong>. Nothing is missing &mdash; the same bytes are being described using a different definition.</p>
+<p>The discrepancy grows with size: about 2.4% at kilobytes, 4.9% at megabytes, 7.4% at gigabytes, and 10% at terabytes.</p>
+<p>macOS and most Linux distributions switched to decimal units, so they report the drive as 1 TB and match the packaging. Windows retains the older convention.</p>
+<h2>Bits versus bytes in networking</h2>
+<p>A separate and equally common confusion. <strong>Storage is measured in bytes; network speed is measured in bits.</strong> There are 8 bits to a byte.</p>
+<p>A 100 Mbps connection therefore delivers a theoretical maximum of 12.5 MB per second, not 100. The abbreviations differ by one letter &mdash; <code>Mb</code> is megabits, <code>MB</code> is megabytes &mdash; which is why the distinction is missed so often.</p>
+<p>In practice, real throughput runs 10&ndash;20% below the theoretical figure because of protocol overhead: TCP headers, IP headers, and acknowledgements all consume bandwidth without carrying payload.</p>
+<h2>Rough sizes for context</h2>
+<ul><li><strong>1 KB</strong> &mdash; a short email, a small config file</li><li><strong>100 KB</strong> &mdash; a compressed web page's HTML</li><li><strong>1 MB</strong> &mdash; a high-quality photograph, a minute of MP3 audio</li><li><strong>5 MB</strong> &mdash; a typical smartphone photo</li><li><strong>50 MB</strong> &mdash; a minute of 4K video</li><li><strong>700 MB</strong> &mdash; a CD</li><li><strong>4.7 GB</strong> &mdash; a single-layer DVD</li><li><strong>25 GB</strong> &mdash; a single-layer Blu-ray</li><li><strong>1 TB</strong> &mdash; roughly 250,000 photos or 250 hours of HD video</li></ul>
+<h2>Where it actually matters</h2>
+<p><strong>Cloud billing.</strong> Providers differ in whether they charge per GB or GiB, and at scale the 7.4% gap is real money. Check the documentation rather than assuming.</p>
+<p><strong>API and upload limits.</strong> A stated 10 MB limit may mean 10,000,000 or 10,485,760 bytes. Files near the boundary will fail unpredictably if you guess wrong.</p>
+<p><strong>Memory allocation.</strong> RAM is always sold and addressed in binary units, since memory addressing is inherently binary. An 8 GB module is 8 GiB.</p>
+<p><strong>Capacity planning.</strong> Mixing the two systems across a large estimate compounds the error, which is how storage projections end up 10% short.</p>
+<h2>Frequently asked questions</h2>
+<h3>Why does my 1 TB drive show as 931 GB?</h3>
+<p>The manufacturer uses decimal units where 1 TB is a trillion bytes. Windows divides by 1,099,511,627,776 but labels the result GB. The same bytes are present - only the definition differs.</p>
+<h3>What is the difference between MB and MiB?</h3>
+<p>A megabyte (MB) is 1,000,000 bytes in decimal units. A mebibyte (MiB) is 1,048,576 bytes, or 2 to the power 20. The IEC introduced the binary names in 1998 to remove the ambiguity.</p>
+<h3>Why is my 100 Mbps connection only downloading at 12 MB/s?</h3>
+<p>Network speeds are measured in bits and file sizes in bytes, with 8 bits to a byte. 100 Mbps is a theoretical 12.5 MB/s, and real throughput is typically 10-20% lower due to protocol overhead.</p>
+<h3>Is RAM measured in decimal or binary units?</h3>
+<p>Binary. Memory addressing is inherently based on powers of two, so an 8 GB module is 8 GiB - 8,589,934,592 bytes.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/download-time-calculator/">Download Time</a> &mdash; How long a transfer takes</p><p><a href="/bandwidth-calculator/">Bandwidth Calculator</a> &mdash; Monthly transfer needs</p><p><a href="/subnet-calculator/">Subnet Calculator</a> &mdash; CIDR ranges and host counts</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>
+<script>
+function $g(id){var e=document.getElementById(id);return e?e.value:'';}
+function $n(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function out(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+
+var U={B:1,KB:1e3,MB:1e6,GB:1e9,TB:1e12,PB:1e15,
+KiB:1024,MiB:1048576,GiB:1073741824,TiB:1099511627776,bit:1/8};
+function fm(n){
+  if(n===0)return '0';
+  if(n<0.001||n>=1e15)return n.toExponential(4);
+  return (Math.round(n*10000)/10000).toLocaleString('en-US');
+}
+function doSize(){
+  var v=$n('val'), u=$g('unit');
+  if(v<=0){out('Enter a value greater than zero.',[],'',true);return;}
+  var bytes=v*U[u];
+  var dec=['B','KB','MB','GB','TB','PB'];
+  var bin=['B','KiB','MiB','GiB','TiB'];
+  var lines=[];
+  lines.push('Decimal (SI, powers of 1000)');
+  dec.forEach(function(k){ lines.push('  '+k.padEnd(4)+fm(bytes/U[k])); });
+  lines.push('');
+  lines.push('Binary (IEC, powers of 1024)');
+  bin.forEach(function(k){ lines.push('  '+k.padEnd(4)+fm(bytes/U[k])); });
+  var gb=bytes/1e9, gib=bytes/1073741824;
+  var gap=gb>0?((gb-gib)/gb*100):0;
+  var note='<strong>'+fm(bytes)+' bytes</strong> total. Note the gap between decimal and binary units: '+
+    fm(gb)+' GB is the same as '+fm(gib)+' GiB, a difference of about '+gap.toFixed(1)+'%. '+
+    'This is why a &ldquo;1 TB&rdquo; drive shows as 931 GB in Windows &mdash; the manufacturer uses decimal units '+
+    'and Windows reports binary ones under decimal labels. '+
+    'Separately, remember network speeds are in <strong>bits</strong> while file sizes are in <strong>bytes</strong> &mdash; '+
+    'divide by 8 to convert.';
+  out(lines.join('\n'),
+    [['Bytes',fm(bytes)],['Bits',fm(bytes*8)],['MB (decimal)',fm(bytes/1e6)],
+     ['MiB (binary)',fm(bytes/1048576)],['GB (decimal)',fm(gb)],['GiB (binary)',fm(gib)]],note);
+}
+</script>
+</body></html>

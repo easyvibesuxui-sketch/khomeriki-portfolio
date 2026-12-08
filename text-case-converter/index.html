@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>Text Case Converter — camelCase, snake_case, kebab-case and More</title>
+<meta name="description" content="Free text case converter. Convert text between camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and title case.">
+<link rel="canonical" href="https://my-toolkits.com/text-case-converter/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Text Case Converter — camelCase, snake_case, kebab-case and More">
+<meta property="og:description" content="Free text case converter. Convert text between camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and title case.">
+<meta property="og:url" content="https://my-toolkits.com/text-case-converter/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Convert text case", "url": "https://my-toolkits.com/text-case-converter", "description": "Free text case converter. Convert text between camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and title case.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between camelCase and PascalCase?", "acceptedAnswer": {"@type": "Answer", "text": "camelCase starts with a lowercase letter (myVariable) while PascalCase capitalises every word including the first (MyClass). camelCase is conventional for variables, PascalCase for classes and types."}}, {"@type": "Question", "name": "Why do URLs use hyphens instead of underscores?", "acceptedAnswer": {"@type": "Answer", "text": "Underscores are not reliably visible in underlined link text, and search engines have long treated hyphens as word separators while underscores are not."}}, {"@type": "Question", "name": "How should acronyms be handled in camelCase?", "acceptedAnswer": {"@type": "Answer", "text": "Most modern style guides recommend treating them as ordinary words - parseHtmlDocument rather than parseHTMLDocument - because it survives conversion to other cases without producing nonsense."}}, {"@type": "Question", "name": "Why can case conversion break for non-English text?", "acceptedAnswer": {"@type": "Answer", "text": "Uppercasing is locale-dependent. In Turkish, lowercase i uppercases to a dotted capital rather than I, which has caused real bugs in case-insensitive comparisons. Use case folding for comparison instead."}}]}</script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; Text Case Converter</div>
+<h1 class="title">Text Case Converter</h1>
+<div class="meta"><span>Developer tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Convert text case</h2>
+  <label for="txt">Your text</label><textarea id="txt" placeholder="Type or paste any text">hello world example</textarea>
+  <button onclick="doCase()">Convert</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<article>
+<h2>The naming conventions and where each belongs</h2>
+<ul><li><strong>camelCase</strong> &mdash; first word lowercase, subsequent words capitalised. JavaScript variables and functions, Java methods, JSON keys.</li><li><strong>PascalCase</strong> &mdash; every word capitalised. Class names, React components, type names.</li><li><strong>snake_case</strong> &mdash; lowercase with underscores. Python variables and functions, Ruby, most SQL column names.</li><li><strong>kebab-case</strong> &mdash; lowercase with hyphens. URLs, CSS class names, HTML attributes, file names.</li><li><strong>CONSTANT_CASE</strong> &mdash; uppercase with underscores. Constants and environment variables across nearly every language.</li></ul>
+<p>These are conventions, not rules the compiler enforces. Their value is entirely in consistency &mdash; a reader who knows the convention can infer what a name refers to before reading its definition.</p>
+<h2>Why the conventions differ by language</h2>
+<p>The differences are largely historical accident rather than design. Java popularised camelCase, Python's style guide specified snake_case, and C adopted uppercase constants early. Each community then held to its own.</p>
+<p>The one convention with a technical basis is <strong>kebab-case in URLs and CSS</strong>. Underscores are not reliably visible in underlined link text, and search engine guidance has long treated hyphens as word separators while underscores are not. In CSS, hyphens are permitted in identifiers while camelCase would be confusing next to hyphenated property names.</p>
+<p>The practical rule is to follow the convention of whatever you are writing, not your personal preference. Mixed conventions within one codebase are worse than any single convention consistently applied.</p>
+<h2>Where conversion actually gets used</h2>
+<p><strong>API boundaries.</strong> A Python backend using snake_case talking to a JavaScript frontend using camelCase needs a translation layer. Most frameworks provide one, and doing it in one place is far better than scattering conversions through the code.</p>
+<p><strong>Database mapping.</strong> SQL columns are conventionally snake_case while object properties follow the host language, so ORMs perform this conversion constantly.</p>
+<p><strong>Configuration.</strong> Environment variables are CONSTANT_CASE by convention, while the config objects they populate use the language's own style.</p>
+<p><strong>Code generation.</strong> Tools generating clients from an API schema must map names into the target language's conventions.</p>
+<h2>Edge cases that break naive conversion</h2>
+<p>Case conversion looks trivial and is not. Several cases catch simple implementations:</p>
+<ul><li><strong>Acronyms.</strong> Is it <code>parseHTMLDocument</code> or <code>parseHtmlDocument</code>? Converting the first back to kebab-case naively gives <code>parse-h-t-m-l-document</code>. Most style guides now recommend treating acronyms as words.</li><li><strong>Numbers.</strong> Should <code>address2</code> become <code>address_2</code> or <code>address2</code>? Conventions differ.</li><li><strong>Leading digits.</strong> Most languages forbid identifiers starting with a number.</li><li><strong>Non-ASCII characters.</strong> Uppercasing is locale-dependent &mdash; in Turkish, lowercase <code>i</code> uppercases to <code>&#304;</code>, not <code>I</code>, which has caused real bugs in case-insensitive comparisons.</li></ul>
+<p>For that last reason, comparisons intended to be case-insensitive should use case folding rather than uppercasing, and locale-independent methods where available.</p>
+<h2>Title case, which is genuinely inconsistent</h2>
+<p>Title case has no single definition. The Chicago Manual of Style, AP, APA, and MLA all differ on which short words are capitalised and at what length.</p>
+<p>Common ground: capitalise the first and last word, and all major words. Lowercase articles (a, an, the), short prepositions, and coordinating conjunctions when they fall in the middle. The disagreement is over where the preposition length cutoff sits &mdash; commonly three, four, or five letters.</p>
+<p>The simple conversion offered here capitalises every word, which is adequate for headings and identifiers but not for editorial copy. For publication, follow whichever style guide the publication uses.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between camelCase and PascalCase?</h3>
+<p>camelCase starts with a lowercase letter (myVariable) while PascalCase capitalises every word including the first (MyClass). camelCase is conventional for variables, PascalCase for classes and types.</p>
+<h3>Why do URLs use hyphens instead of underscores?</h3>
+<p>Underscores are not reliably visible in underlined link text, and search engines have long treated hyphens as word separators while underscores are not.</p>
+<h3>How should acronyms be handled in camelCase?</h3>
+<p>Most modern style guides recommend treating them as ordinary words - parseHtmlDocument rather than parseHTMLDocument - because it survives conversion to other cases without producing nonsense.</p>
+<h3>Why can case conversion break for non-English text?</h3>
+<p>Uppercasing is locale-dependent. In Turkish, lowercase i uppercases to a dotted capital rather than I, which has caused real bugs in case-insensitive comparisons. Use case folding for comparison instead.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/slug-generator/">Slug Generator</a> &mdash; URL-safe strings from titles</p><p><a href="/word-counter/">Word Counter</a> &mdash; Words, characters and reading time</p><p><a href="/lorem-ipsum-generator/">Lorem Ipsum</a> &mdash; Placeholder text</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>
+<script>
+function $g(id){var e=document.getElementById(id);return e?e.value:'';}
+function $n(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function out(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+
+function words(s){
+  return s.replace(/([a-z0-9])([A-Z])/g,'$1 $2')
+          .replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2')
+          .split(/[\s_\-.]+/).filter(Boolean);
+}
+function doCase(){
+  var t=$g('txt').trim();
+  if(!t){out('Enter some text to convert.',[],'',true);return;}
+  var w=words(t);
+  if(!w.length){out('No words found.',[],'',true);return;}
+  var lo=w.map(function(x){return x.toLowerCase();});
+  var camel=lo[0]+lo.slice(1).map(function(x){return x[0].toUpperCase()+x.slice(1);}).join('');
+  var pascal=lo.map(function(x){return x[0].toUpperCase()+x.slice(1);}).join('');
+  var snake=lo.join('_');
+  var kebab=lo.join('-');
+  var constant=lo.join('_').toUpperCase();
+  var title=lo.map(function(x){return x[0].toUpperCase()+x.slice(1);}).join(' ');
+  var sentence=lo.join(' ');
+  sentence=sentence[0].toUpperCase()+sentence.slice(1);
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+  out('camelCase      '+esc(camel)+'\nPascalCase     '+esc(pascal)+'\nsnake_case     '+esc(snake)+
+      '\nkebab-case     '+esc(kebab)+'\nCONSTANT_CASE  '+esc(constant)+'\nTitle Case     '+esc(title)+
+      '\nSentence case  '+esc(sentence),
+    [['camelCase',esc(camel)],['PascalCase',esc(pascal)],['snake_case',esc(snake)],
+     ['kebab-case',esc(kebab)],['CONSTANT_CASE',esc(constant)],['Words',w.length]],
+    'Split into <strong>'+w.length+' words</strong>. Use <strong>camelCase</strong> for JavaScript variables, '+
+    '<strong>PascalCase</strong> for classes and components, <strong>snake_case</strong> for Python and SQL columns, '+
+    '<strong>kebab-case</strong> for URLs and CSS, and <strong>CONSTANT_CASE</strong> for environment variables. '+
+    'Follow the convention of whatever you are writing rather than a personal preference &mdash; '+
+    'mixed conventions in one codebase are worse than any single convention applied consistently.');
+}
+</script>
+</body></html>

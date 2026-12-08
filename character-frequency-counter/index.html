@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>Character Frequency Counter — Letter and Symbol Analysis</title>
+<meta name="description" content="Free character frequency counter. Analyse how often each character, letter or word appears in any text.">
+<link rel="canonical" href="https://my-toolkits.com/character-frequency-counter/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Character Frequency Counter — Letter and Symbol Analysis">
+<meta property="og:description" content="Free character frequency counter. Analyse how often each character, letter or word appears in any text.">
+<meta property="og:url" content="https://my-toolkits.com/character-frequency-counter/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Analyse character frequency", "url": "https://my-toolkits.com/character-frequency-counter", "description": "Free character frequency counter. Analyse how often each character, letter or word appears in any text.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the most common letter in English?", "acceptedAnswer": {"@type": "Answer", "text": "E, appearing in roughly 12% of all letters. The usual order is E, T, A, O, I, N, S, H, R, and vowels together account for around 38% of letters."}}, {"@type": "Question", "name": "How does frequency analysis break ciphers?", "acceptedAnswer": {"@type": "Answer", "text": "Simple substitution ciphers preserve the frequency distribution, so the most common ciphertext letter is very likely E. Working through the distribution recovers the plaintext without the key."}}, {"@type": "Question", "name": "What is Zipf's law?", "acceptedAnswer": {"@type": "Answer", "text": "Word frequency is roughly inversely proportional to rank - the most common word appears about twice as often as the second. In English, the 100 commonest words make up about half of all written text."}}, {"@type": "Question", "name": "Why does already-compressed data not compress further?", "acceptedAnswer": {"@type": "Answer", "text": "Compression works by exploiting non-uniform frequency. Once redundancy has been removed the distribution is close to uniform, leaving no pattern to exploit."}}]}</script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; Character Frequency Counter</div>
+<h1 class="title">Character Frequency Counter</h1>
+<div class="meta"><span>Text tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Analyse character frequency</h2>
+  <label for="txt">Your text</label><textarea id="txt" placeholder="Paste any text to analyse"></textarea><label for="mode">Count</label><select id="mode"><option value="letters" selected>Letters only (case-insensitive)</option><option value="chars">All characters</option><option value="words">Words</option></select><label for="top">Show top N</label><input type="number" id="top" value="15" step="any">
+  <button onclick="doFreq()">Analyse</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<article>
+<h2>What frequency analysis shows</h2>
+<p>Counting how often each character or word appears reveals structure that is invisible when reading. The distribution is remarkably stable across large samples of a language &mdash; stable enough that it has practical uses in cryptography, compression, linguistics, and text forensics.</p>
+<p>In English, the most common letters run roughly <strong>E, T, A, O, I, N, S, H, R</strong>, with E appearing in about 12% of all letters and Z in under 0.1%. The vowels A, E, I, O, and U together account for around 38% of letters.</p>
+<h2>Classical cryptanalysis</h2>
+<p>Frequency analysis is the technique that broke substitution ciphers, and it is the reason they are no longer used seriously.</p>
+<p>A simple substitution cipher replaces each letter consistently with another. It preserves the frequency distribution exactly &mdash; so if the most common ciphertext letter is Q, it very likely stands for E. Working through the distribution, plus common patterns like double letters and single-letter words, recovers the plaintext without needing the key.</p>
+<p>The technique is generally credited to the 9th-century Arab polymath Al-Kindi and has been rediscovered many times since. It is why every serious modern cipher is designed to produce output that is statistically indistinguishable from random noise: any detectable pattern in ciphertext is a foothold.</p>
+<h2>Compression</h2>
+<p>Frequency analysis is the foundation of most lossless compression. <strong>Huffman coding</strong> assigns short bit sequences to frequent symbols and longer ones to rare symbols, so common characters cost fewer bits than uncommon ones.</p>
+<p>In English text, giving E a 3-bit code and Z a 12-bit code produces a substantial net saving over fixed 8-bit encoding &mdash; typically 40&ndash;60% for plain prose. Arithmetic coding and the dictionary methods used in gzip and Brotli refine this considerably, but the underlying insight is the same: exploit the non-uniform distribution.</p>
+<p>This is also why already-compressed data does not compress further. Once redundancy has been removed, the distribution is close to uniform and there is nothing left to exploit.</p>
+<h2>Other practical uses</h2>
+<p><strong>Language identification.</strong> Letter frequency profiles differ enough between languages to identify them from a short sample. Spanish is vowel-heavy; German has a distinctive frequency for certain consonant clusters.</p>
+<p><strong>Keyboard layout design.</strong> Dvorak and Colemak were designed from frequency data, placing common letters on the home row. QWERTY was designed around mechanical constraints in 19th-century typewriters, which is why it performs poorly on this measure.</p>
+<p><strong>Authorship analysis.</strong> Function word frequencies &mdash; the, of, and, but &mdash; are surprisingly consistent per author and largely unconscious, making them useful in stylometry and disputed authorship cases.</p>
+<p><strong>Word frequency</strong> in your own writing reveals unintended repetition, filler words, and overused constructions in a way that reading rarely does.</p>
+<h2>Zipf's law</h2>
+<p>Word frequency in natural language follows a strikingly regular pattern. <strong>Zipf's law</strong> states that the frequency of a word is roughly inversely proportional to its rank: the most common word appears about twice as often as the second, three times as often as the third, and so on.</p>
+<p>In English, <em>the</em> accounts for roughly 7% of all words, <em>of</em> about 3.5%, <em>and</em> about 2.8%. The pattern holds across languages, across text types, and even in some non-linguistic data.</p>
+<p>A practical consequence is that a small vocabulary covers most text. The 100 most common English words make up around half of all written material, and 1,000 words cover roughly 85% &mdash; which is why frequency-ordered vocabulary lists are so effective for language learning.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the most common letter in English?</h3>
+<p>E, appearing in roughly 12% of all letters. The usual order is E, T, A, O, I, N, S, H, R, and vowels together account for around 38% of letters.</p>
+<h3>How does frequency analysis break ciphers?</h3>
+<p>Simple substitution ciphers preserve the frequency distribution, so the most common ciphertext letter is very likely E. Working through the distribution recovers the plaintext without the key.</p>
+<h3>What is Zipf's law?</h3>
+<p>Word frequency is roughly inversely proportional to rank - the most common word appears about twice as often as the second. In English, the 100 commonest words make up about half of all written text.</p>
+<h3>Why does already-compressed data not compress further?</h3>
+<p>Compression works by exploiting non-uniform frequency. Once redundancy has been removed the distribution is close to uniform, leaving no pattern to exploit.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/word-counter/">Word Counter</a> &mdash; Words, characters and reading time</p><p><a href="/read-time-calculator/">Read Time Calculator</a> &mdash; Estimate reading time</p><p><a href="/line-sort-dedupe/">Sort & Dedupe Lines</a> &mdash; Clean up a list</p><p><a href="/text-case-converter/">Text Case Converter</a> &mdash; camelCase, snake_case and more</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>
+<script>
+function $g(id){var e=document.getElementById(id);return e?e.value:'';}
+function $n(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function out(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+
+function doFreq(){
+  var t=$g('txt');
+  if(!t.trim()){out('Paste some text to analyse.',[],'',true);return;}
+  var mode=$g('mode'), top=Math.max(1,Math.min(60,Math.floor($n('top'))||15));
+  var items=[];
+  if(mode==='letters')items=(t.toLowerCase().match(/[a-z]/g)||[]);
+  else if(mode==='chars')items=t.split('');
+  else items=(t.toLowerCase().match(/[a-z']+/g)||[]);
+  if(!items.length){out('No countable items found.',[],'',true);return;}
+  var c={};
+  items.forEach(function(x){c[x]=(c[x]||0)+1;});
+  var arr=Object.keys(c).map(function(k){return [k,c[k]];})
+    .sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);});
+  var total=items.length;
+  var lines=arr.slice(0,top).map(function(p,i){
+    var pct=(p[1]/total*100);
+    var bar='█'.repeat(Math.max(1,Math.round(pct/2)));
+    var lbl=(mode==='chars'&&p[0]===' ')?'(space)':(p[0]==='\n'?'(newline)':p[0]);
+    lbl=lbl.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    return String(i+1).padStart(2)+'. '+lbl.padEnd(mode==='words'?14:8)+
+      String(p[1]).padStart(6)+'  '+pct.toFixed(2).padStart(6)+'%  '+bar;
+  });
+  var vowels=(t.toLowerCase().match(/[aeiou]/g)||[]).length;
+  var letters=(t.toLowerCase().match(/[a-z]/g)||[]).length;
+  var note='Analysed <strong>'+total.toLocaleString('en-US')+'</strong> '+
+    (mode==='words'?'words':'characters')+' across <strong>'+arr.length+'</strong> distinct values. ';
+  if(mode==='letters'&&letters){
+    note+='Vowels make up '+(vowels/letters*100).toFixed(1)+'% of letters here, against roughly 38% typical for English. ';
+    note+='The usual English order is E, T, A, O, I, N, S, H, R &mdash; your top letter is <strong>'+arr[0][0].toUpperCase()+'</strong>. ';
+  }
+  if(mode==='words'){
+    note+='Word frequency in natural language follows Zipf\'s law: frequency is roughly inversely proportional to rank. '+
+      'The 100 commonest English words account for about half of all written text. ';
+  }
+  note+='This kind of analysis is what broke classical substitution ciphers, and it underlies Huffman coding and most lossless compression.';
+  out(lines.join('\n'),
+    [['Total counted',total.toLocaleString('en-US')],['Distinct values',arr.length],
+     ['Most frequent',(arr[0][0]===' '?'(space)':arr[0][0])+' ('+arr[0][1]+')'],
+     ['Least frequent',(arr[arr.length-1][0]===' '?'(space)':arr[arr.length-1][0])],
+     ['Top value share',(arr[0][1]/total*100).toFixed(2)+'%'],
+     ['Text length',t.length.toLocaleString('en-US')]],note);
+}
+</script>
+</body></html>

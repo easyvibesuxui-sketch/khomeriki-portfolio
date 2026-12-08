@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>Scientific Notation Converter — Standard Form and Decimal</title>
+<meta name="description" content="Free scientific notation converter. Convert between standard decimal numbers and scientific or engineering notation.">
+<link rel="canonical" href="https://my-toolkits.com/scientific-notation-converter/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Scientific Notation Converter — Standard Form and Decimal">
+<meta property="og:description" content="Free scientific notation converter. Convert between standard decimal numbers and scientific or engineering notation.">
+<meta property="og:url" content="https://my-toolkits.com/scientific-notation-converter/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Convert notation", "url": "https://my-toolkits.com/scientific-notation-converter", "description": "Free scientific notation converter. Convert between standard decimal numbers and scientific or engineering notation.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is scientific notation?", "acceptedAnswer": {"@type": "Answer", "text": "Writing a number as a coefficient between 1 and 10 multiplied by a power of ten. 123,000,000 becomes 1.23 times 10 to the 8th, usually written 1.23e8 in code."}}, {"@type": "Question", "name": "What is the difference between scientific and engineering notation?", "acceptedAnswer": {"@type": "Answer", "text": "Engineering notation restricts the exponent to multiples of three so it maps onto SI prefixes. 1.23e5 in scientific notation is 123e3 in engineering notation, which reads as 123 kilo."}}, {"@type": "Question", "name": "Why does 0.1 + 0.2 not equal 0.3?", "acceptedAnswer": {"@type": "Answer", "text": "Because computers store numbers in binary floating point, and 0.1 is a repeating fraction in binary. The nearest representable value is used, so the sum comes to 0.30000000000000004."}}, {"@type": "Question", "name": "How many significant figures does 1200 have?", "acceptedAnswer": {"@type": "Answer", "text": "It is ambiguous, which is exactly what scientific notation fixes. Writing 1.2e3 states two significant figures while 1.200e3 states four."}}]}</script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; Scientific Notation Converter</div>
+<h1 class="title">Scientific Notation Converter</h1>
+<div class="meta"><span>Maths tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Convert notation</h2>
+  <label for="val">Number</label><input type="text" id="val" value="0.000000123" placeholder="e.g. 123000000 or 1.23e-7"><label for="sig">Significant figures</label><input type="number" id="sig" value="4" step="any">
+  <button onclick="doSci()">Convert</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<article>
+<h2>What scientific notation is</h2>
+<p>Scientific notation writes any number as a value between 1 and 10 multiplied by a power of ten:</p>
+<p><code>a &times; 10<sup>n</sup>&nbsp;&nbsp;where 1 &le; |a| &lt; 10</code></p>
+<p>So 123,000,000 becomes 1.23 &times; 10&#8312; and 0.000000123 becomes 1.23 &times; 10&#8315;&#8311;.</p>
+<p>In code and calculators this is usually written with <code>e</code>: <code>1.23e8</code> and <code>1.23e-7</code>.</p>
+<p>The value is not just brevity. It makes the magnitude immediately visible, makes comparison trivial, and makes significant figures explicit in a way that a string of zeros does not.</p>
+<h2>Significant figures and why zeros are ambiguous</h2>
+<p>Written as 123,000,000, it is impossible to tell whether the measurement is precise to three figures or nine. Scientific notation removes the ambiguity: 1.23 &times; 10&#8312; states three significant figures, while 1.23000000 &times; 10&#8312; states nine.</p>
+<p>The rules for counting significant figures:</p>
+<ul><li>Non-zero digits always count.</li><li>Zeros between non-zero digits count &mdash; 1002 has four.</li><li>Leading zeros never count &mdash; 0.0012 has two.</li><li>Trailing zeros after a decimal point count &mdash; 1.200 has four.</li><li>Trailing zeros in a whole number are ambiguous, which is exactly the problem scientific notation solves.</li></ul>
+<h2>Engineering notation</h2>
+<p>A variant that constrains the exponent to multiples of three, so it maps directly onto the SI prefixes.</p>
+<p>Where scientific notation gives 1.23 &times; 10&#8309;, engineering notation gives 123 &times; 10&sup3; &mdash; which reads immediately as 123 kilo-something. Similarly 45,000,000 becomes 45 &times; 10&#8310;, or 45 mega.</p>
+<p>This is why engineers and electronics work almost exclusively in this form: 4.7 k&Omega;, 100 &micro;F, 2.4 GHz. The exponent is doing the same job as the prefix.</p>
+<p>The prefixes run: kilo 10&sup3;, mega 10&#8310;, giga 10&#8313;, tera 10&sup1;&sup2; going up; and milli 10&#8315;&sup3;, micro 10&#8315;&#8310;, nano 10&#8315;&#8313;, pico 10&#8315;&sup1;&sup2; going down.</p>
+<h2>Floating point and why 0.1 + 0.2 is not 0.3</h2>
+<p>Computers store real numbers in a binary form of scientific notation, defined by IEEE 754. A double-precision value uses 1 bit for the sign, 11 for the exponent, and 52 for the significand.</p>
+<p>The consequence is that decimal fractions which are not sums of powers of two cannot be represented exactly &mdash; just as 1/3 cannot be written exactly in decimal. 0.1 in binary is a repeating fraction, so it is stored as the nearest representable value.</p>
+<p>This is why <code>0.1 + 0.2</code> evaluates to 0.30000000000000004 in most languages. It is not a bug in the language; it is a direct consequence of finite binary representation.</p>
+<p>The practical rules: never compare floats with <code>==</code>, use a small tolerance instead; and never store money as a float &mdash; use integer minor units, or a decimal type.</p>
+<h2>Doing arithmetic in scientific notation</h2>
+<p><strong>Multiplication:</strong> multiply the coefficients and add the exponents. (2 &times; 10&sup3;) &times; (3 &times; 10&#8308;) = 6 &times; 10&#8311;.</p>
+<p><strong>Division:</strong> divide the coefficients and subtract the exponents.</p>
+<p><strong>Addition and subtraction</strong> require the exponents to match first. (2 &times; 10&sup3;) + (3 &times; 10&#8308;) becomes (0.2 &times; 10&#8308;) + (3 &times; 10&#8308;) = 3.2 &times; 10&#8308;.</p>
+<p>After any operation, renormalise so the coefficient falls between 1 and 10 &mdash; and round to the number of significant figures justified by your least precise input, since arithmetic cannot create precision that was not in the measurements.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is scientific notation?</h3>
+<p>Writing a number as a coefficient between 1 and 10 multiplied by a power of ten. 123,000,000 becomes 1.23 times 10 to the 8th, usually written 1.23e8 in code.</p>
+<h3>What is the difference between scientific and engineering notation?</h3>
+<p>Engineering notation restricts the exponent to multiples of three so it maps onto SI prefixes. 1.23e5 in scientific notation is 123e3 in engineering notation, which reads as 123 kilo.</p>
+<h3>Why does 0.1 + 0.2 not equal 0.3?</h3>
+<p>Because computers store numbers in binary floating point, and 0.1 is a repeating fraction in binary. The nearest representable value is used, so the sum comes to 0.30000000000000004.</p>
+<h3>How many significant figures does 1200 have?</h3>
+<p>It is ambiguous, which is exactly what scientific notation fixes. Writing 1.2e3 states two significant figures while 1.200e3 states four.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/number-base-converter/">Base Converter</a> &mdash; Binary, hex and decimal</p><p><a href="/data-size-converter/">Data Size Converter</a> &mdash; Bytes, KB, MB and GB</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p><p><a href="/bitwise-calculator/">Bitwise Calculator</a> &mdash; AND, OR, XOR and shifts</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>
+<script>
+function $g(id){var e=document.getElementById(id);return e?e.value:'';}
+function $n(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function out(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+
+function doSci(){
+  var raw=$g('val').trim().replace(/,/g,'');
+  var n=parseFloat(raw);
+  if(isNaN(n)){out('Enter a valid number.',[],'Accepts <code>123000</code> or <code>1.23e5</code>.',true);return;}
+  var sig=Math.max(1,Math.min(15,Math.floor($n('sig'))||4));
+  if(n===0){ out('0 × 10⁰',[['Scientific','0e+0'],['Decimal','0']],'Zero has no exponent in scientific notation.'); return; }
+  var exp=Math.floor(Math.log10(Math.abs(n)));
+  var coef=n/Math.pow(10,exp);
+  if(Math.abs(coef)>=10){coef/=10;exp++;}
+  if(Math.abs(coef)<1){coef*=10;exp--;}
+  var sciCoef=coef.toPrecision(sig);
+  var engExp=Math.floor(exp/3)*3;
+  var engCoef=n/Math.pow(10,engExp);
+  var PREF={'-12':'pico','-9':'nano','-6':'micro','-3':'milli','0':'—','3':'kilo','6':'mega',
+    '9':'giga','12':'tera','15':'peta'};
+  var pref=PREF[String(engExp)]||'—';
+  var plain;
+  if(Math.abs(exp)<21) plain=n.toLocaleString('en-US',{maximumSignificantDigits:sig,useGrouping:true});
+  else plain=n.toExponential(sig-1);
+  var sup=function(e){return String(e).replace(/-/g,'−');};
+  out(sciCoef+' × 10^'+sup(exp)+'\n'+sciCoef+'e'+(exp>=0?'+':'')+exp+'\n\nEngineering  '+
+      engCoef.toPrecision(sig)+' × 10^'+sup(engExp)+(pref!=='—'?'  ('+pref+')':'')+
+      '\nDecimal      '+plain,
+    [['Scientific',sciCoef+'e'+(exp>=0?'+':'')+exp],['Exponent',exp],
+     ['Coefficient',sciCoef],['Engineering',engCoef.toPrecision(sig)+'e'+engExp],
+     ['SI prefix',pref],['Sig. figures',sig]],
+    'Scientific notation makes magnitude and precision both explicit &mdash; <strong>'+sciCoef+
+    '</strong> states '+sig+' significant figures, which a string of zeros could not. '+
+    '<strong>Engineering notation</strong> restricts the exponent to multiples of three so it maps onto SI prefixes'+
+    (pref!=='—'?(', here <strong>'+pref+'</strong>'):'')+' &mdash; which is why electronics uses 4.7 kΩ rather than 4700 Ω. '+
+    'Note that computers store numbers in binary floating point, which is why 0.1 + 0.2 gives 0.30000000000000004: '+
+    'never compare floats with equality, and never store money as a float.');
+}
+</script>
+</body></html>

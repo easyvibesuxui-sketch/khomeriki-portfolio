@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>Colour Contrast Checker — WCAG AA and AAA Ratios</title>
+<meta name="description" content="Free WCAG colour contrast checker. Test foreground and background colours against AA and AAA accessibility requirements.">
+<link rel="canonical" href="https://my-toolkits.com/color-contrast-checker/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Colour Contrast Checker — WCAG AA and AAA Ratios">
+<meta property="og:description" content="Free WCAG colour contrast checker. Test foreground and background colours against AA and AAA accessibility requirements.">
+<meta property="og:url" content="https://my-toolkits.com/color-contrast-checker/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Check contrast", "url": "https://my-toolkits.com/color-contrast-checker", "description": "Free WCAG colour contrast checker. Test foreground and background colours against AA and AAA accessibility requirements.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What contrast ratio does WCAG require?", "acceptedAnswer": {"@type": "Answer", "text": "AA requires 4.5:1 for normal text and 3:1 for large text and interface components. AAA requires 7:1 and 4.5:1 respectively. Large text means 18pt/24px, or 14pt/18.66px bold."}}, {"@type": "Question", "name": "Why does grey text so often fail?", "acceptedAnswer": {"@type": "Answer", "text": "Because the difference between passing and failing greys is visually subtle. #999999 on white gives 2.85:1 and fails, while #767676 gives 4.54:1 and passes - yet they look very similar in isolation."}}, {"@type": "Question", "name": "Do icons and borders need to meet contrast requirements?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at 3:1 under WCAG AA, when they convey meaning. That covers button borders, form field outlines, focus indicators, and informative icons. Purely decorative graphics are exempt."}}, {"@type": "Question", "name": "Does the contrast ratio account for font weight?", "acceptedAnswer": {"@type": "Answer", "text": "No. The current formula ignores weight and size beyond the large-text threshold, even though thin fonts are harder to read at the same ratio. The APCA algorithm being developed for WCAG 3 addresses this."}}]}</script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; Colour Contrast Checker</div>
+<h1 class="title">Colour Contrast Checker</h1>
+<div class="meta"><span>Accessibility tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Check contrast</h2>
+  <label for="fg">Foreground (text) colour</label><input type="text" id="fg" value="#6B7280" placeholder="#6B7280"><label for="bg">Background colour</label><input type="text" id="bg" value="#FFFFFF" placeholder="#FFFFFF">
+  <button onclick="doContrast()">Check contrast</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<article>
+<h2>How the contrast ratio is calculated</h2>
+<p>WCAG defines contrast as a ratio between the relative luminance of two colours:</p>
+<p><code>ratio = (L1 + 0.05) / (L2 + 0.05)</code></p>
+<p>where L1 is the lighter colour's luminance and L2 the darker. Relative luminance is not simple brightness &mdash; each channel is first linearised to undo the sRGB gamma curve, then weighted: <code>0.2126R + 0.7152G + 0.0722B</code>.</p>
+<p>Those weights reflect how the human eye responds. Green contributes over seven times more to perceived brightness than blue, which is why pure blue text on black is almost unreadable while pure green on black is not.</p>
+<p>Ratios run from 1:1 (identical colours) to 21:1 (pure black on pure white).</p>
+<h2>What the thresholds require</h2>
+<p><strong>WCAG AA</strong> &mdash; the level most legislation and procurement standards reference:</p>
+<ul><li><strong>4.5:1</strong> for normal text</li><li><strong>3:1</strong> for large text (18pt / 24px, or 14pt / 18.66px bold)</li><li><strong>3:1</strong> for interface components and meaningful graphics &mdash; button borders, form field outlines, icons that convey information</li></ul>
+<p><strong>WCAG AAA</strong> &mdash; a higher bar, required in some contexts:</p>
+<ul><li><strong>7:1</strong> for normal text</li><li><strong>4.5:1</strong> for large text</li></ul>
+<p>Purely decorative graphics, disabled controls, and logotypes are exempt.</p>
+<h2>The failure that appears on almost every site</h2>
+<p>Light grey placeholder and secondary text is the single most common contrast failure on the web.</p>
+<p><code>#999999</code> on white gives 2.85:1 &mdash; a clear AA failure. <code>#767676</code> on white gives 4.54:1, which passes. The visual difference between those two greys is subtle; the accessibility difference is categorical.</p>
+<p>Placeholder text is particularly problematic because it is often styled at very low contrast <em>and</em> used to convey the field's purpose in place of a label. That combination fails for far more users than it serves.</p>
+<h2>Who this affects</h2>
+<p>Contrast requirements are frequently treated as a compliance exercise, which understates who they are for.</p>
+<p>Around 1 in 12 men and 1 in 200 women have some form of colour vision deficiency. Millions have low vision from cataracts, macular degeneration, diabetic retinopathy, or simply age &mdash; contrast sensitivity declines measurably from around 40.</p>
+<p>And situational limitations affect everyone: a phone screen in sunlight, a cheap monitor at an angle, a dimmed display saving battery, tired eyes at the end of a day. Adequate contrast improves usability broadly rather than serving a minority.</p>
+<h2>Things the ratio does not capture</h2>
+<p><strong>Colour alone as meaning.</strong> A red field border indicating an error fails for users who cannot distinguish it. Pair colour with an icon, text, or pattern &mdash; this is a separate WCAG requirement.</p>
+<p><strong>Semi-transparent colours.</strong> Contrast must be computed against the actual composited colour, not the declared one.</p>
+<p><strong>Text over images.</strong> The ratio varies across the image. A solid scrim or text shadow is usually needed rather than relying on the average.</p>
+<p><strong>Font weight and size.</strong> The formula ignores both, though thin fonts are measurably harder to read at identical contrast. The newer APCA algorithm under development for WCAG 3 accounts for this; until it lands, the current formula is what standards require.</p>
+<h2>Frequently asked questions</h2>
+<h3>What contrast ratio does WCAG require?</h3>
+<p>AA requires 4.5:1 for normal text and 3:1 for large text and interface components. AAA requires 7:1 and 4.5:1 respectively. Large text means 18pt/24px, or 14pt/18.66px bold.</p>
+<h3>Why does grey text so often fail?</h3>
+<p>Because the difference between passing and failing greys is visually subtle. #999999 on white gives 2.85:1 and fails, while #767676 gives 4.54:1 and passes - yet they look very similar in isolation.</p>
+<h3>Do icons and borders need to meet contrast requirements?</h3>
+<p>Yes, at 3:1 under WCAG AA, when they convey meaning. That covers button borders, form field outlines, focus indicators, and informative icons. Purely decorative graphics are exempt.</p>
+<h3>Does the contrast ratio account for font weight?</h3>
+<p>No. The current formula ignores weight and size beyond the large-text threshold, even though thin fonts are harder to read at the same ratio. The APCA algorithm being developed for WCAG 3 addresses this.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/hex-rgb-converter/">Hex ↔ RGB Converter</a> &mdash; Convert colour formats</p><p><a href="/px-rem-converter/">PX ↔ REM Converter</a> &mdash; Responsive font sizing</p><p><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a> &mdash; Scale dimensions correctly</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>
+<script>
+function $g(id){var e=document.getElementById(id);return e?e.value:'';}
+function $n(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function out(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+
+function parseCol(v){
+  v=v.trim();var m;
+  if((m=v.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i))){
+    var h=m[1]; if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+  }
+  if((m=v.match(/rgba?\s*\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i)))return [+m[1],+m[2],+m[3]];
+  return null;
+}
+function lumi(c){
+  var s=c.map(function(x){x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);});
+  return 0.2126*s[0]+0.7152*s[1]+0.0722*s[2];
+}
+function doContrast(){
+  var f=parseCol($g('fg')), b=parseCol($g('bg'));
+  if(!f||!b){out('Could not parse one of the colours.',[],'Use hex like <code>#767676</code> or <code>rgb(118,118,118)</code>.',true);return;}
+  var L1=lumi(f),L2=lumi(b);
+  var ratio=(Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05);
+  var r=ratio.toFixed(2);
+  var hex=function(c){return '#'+c.map(function(x){return x.toString(16).padStart(2,'0');}).join('').toUpperCase();};
+  var pass=function(ok){return ok?'✓ Pass':'✗ Fail';};
+  var aaN=ratio>=4.5, aaL=ratio>=3, aaaN=ratio>=7, aaaL=ratio>=4.5, ui=ratio>=3;
+  var preview='<span style="display:block;background:'+hex(b)+';color:'+hex(f)+
+    ';padding:16px;border-radius:8px;border:1px solid rgba(0,0,0,.12);font-family:inherit;font-size:16px">'+
+    'Normal text at 16px<br><span style="font-size:24px">Large text at 24px</span></span>';
+  var note;
+  if(aaaN)note='<strong>Excellent.</strong> This passes every WCAG level including AAA for normal text.';
+  else if(aaN)note='<strong>Passes AA</strong> for normal text, which is the level most legislation references. AAA would need 7:1.';
+  else if(aaL)note='<strong>Passes AA for large text only</strong> (18pt/24px, or 14pt bold) and for interface components. Normal body text at this ratio fails and needs 4.5:1.';
+  else note='<strong>Fails WCAG AA.</strong> This does not meet the 3:1 minimum for large text or components. Darken the foreground or lighten the background.';
+  note+=' Remember the ratio ignores font weight &mdash; thin fonts are harder to read at the same figure &mdash; '+
+    'and that colour must never be the only way meaning is conveyed.';
+  out(preview+'\nContrast ratio  '+r+':1',
+    [['Ratio',r+':1'],['AA normal (4.5:1)',pass(aaN)],['AA large (3:1)',pass(aaL)],
+     ['AAA normal (7:1)',pass(aaaN)],['AAA large (4.5:1)',pass(aaaL)],['UI components (3:1)',pass(ui)]],note);
+}
+</script>
+</body></html>

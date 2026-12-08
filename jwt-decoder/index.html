@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>JWT Decoder — Inspect JSON Web Token Header and Payload</title>
+<meta name="description" content="Free JWT decoder. Decode the header and payload of a JSON Web Token in your browser to inspect its claims.">
+<link rel="canonical" href="https://my-toolkits.com/jwt-decoder/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="JWT Decoder — Inspect JSON Web Token Header and Payload">
+<meta property="og:description" content="Free JWT decoder. Decode the header and payload of a JSON Web Token in your browser to inspect its claims.">
+<meta property="og:url" content="https://my-toolkits.com/jwt-decoder/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Decode a JWT", "url": "https://my-toolkits.com/jwt-decoder", "description": "Free JWT decoder. Decode the header and payload of a JSON Web Token in your browser to inspect its claims.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a JWT encrypted?", "acceptedAnswer": {"@type": "Answer", "text": "No. The header and payload are Base64url encoded, which anyone can decode without a key. The signature prevents modification but not reading. Never put confidential data in a JWT payload."}}, {"@type": "Question", "name": "Why does my token appear expired when it should not?", "acceptedAnswer": {"@type": "Answer", "text": "The exp claim is in seconds, while JavaScript's Date.now() returns milliseconds. Comparing them directly is a very common bug that makes tokens appear permanently valid or long expired."}}, {"@type": "Question", "name": "What is the alg:none vulnerability?", "acceptedAnswer": {"@type": "Answer", "text": "A verifier that reads the signing algorithm from the token's own header can be tricked into skipping verification when the header declares none. The server must specify the expected algorithm rather than trusting the token."}}, {"@type": "Question", "name": "How do I revoke a JWT before it expires?", "acceptedAnswer": {"@type": "Answer", "text": "You largely cannot, which is the trade-off for statelessness. Use short expiry with revocable refresh tokens, a denylist of token identifiers, or a per-user token version claim."}}]}</script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; JWT Decoder</div>
+<h1 class="title">JWT Decoder</h1>
+<div class="meta"><span>Developer tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Decode a JWT</h2>
+  <label for="tok">Paste your token</label><textarea id="tok" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+  <button onclick="doJWT()">Decode</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<article>
+<h2>What a JWT is</h2>
+<p>A JSON Web Token is three Base64url-encoded segments separated by dots: <code>header.payload.signature</code>.</p>
+<p>The <strong>header</strong> declares the token type and signing algorithm. The <strong>payload</strong> holds the claims &mdash; the actual data. The <strong>signature</strong> is computed over the first two segments using a secret or private key, and is what makes the token tamper-evident.</p>
+<p>This decoder reads the header and payload only. It does not verify the signature, because that requires the key &mdash; which should never be pasted into a web page.</p>
+<h2>Encoded is not encrypted</h2>
+<p>This is the most important and most frequently misunderstood point about JWTs.</p>
+<p>Base64url is an <strong>encoding</strong>, not encryption. Anyone holding the token can decode the payload and read every claim in it, with no key and no effort. The signature prevents <em>modification</em>; it does nothing to prevent <em>reading</em>.</p>
+<p>The practical rule: <strong>never put anything confidential in a JWT payload.</strong> No passwords, no personal data beyond what is needed, no internal identifiers you would not publish. Assume the payload is public, because functionally it is.</p>
+<h2>Standard claims worth knowing</h2>
+<ul><li><code>iss</code> &mdash; issuer, who created the token</li><li><code>sub</code> &mdash; subject, usually the user identifier</li><li><code>aud</code> &mdash; audience, the intended recipient</li><li><code>exp</code> &mdash; expiry, as a Unix timestamp in <strong>seconds</strong></li><li><code>nbf</code> &mdash; not valid before this time</li><li><code>iat</code> &mdash; issued at</li><li><code>jti</code> &mdash; a unique token identifier, useful for revocation lists</li></ul>
+<p>A frequent bug: <code>exp</code> is in seconds, while JavaScript's <code>Date.now()</code> returns milliseconds. Comparing them directly makes every token appear either permanently valid or long expired.</p>
+<h2>The alg:none vulnerability</h2>
+<p>A well-known class of JWT vulnerability comes from trusting the header's algorithm declaration.</p>
+<p>The specification permits <code>&quot;alg&quot;: &quot;none&quot;</code> for unsigned tokens. A naive verifier reads the algorithm from the header and, seeing <code>none</code>, skips verification entirely &mdash; allowing an attacker to forge any payload they like.</p>
+<p>A related attack exploits algorithm confusion: a token signed with the symmetric HS256 algorithm, using the server's <em>public</em> RSA key as the HMAC secret. A verifier that reads the algorithm from the token rather than enforcing its own will accept it.</p>
+<p>The defence in both cases is the same: <strong>the server must specify the expected algorithm</strong> rather than reading it from the token. Reputable libraries now require this explicitly.</p>
+<h2>The revocation problem</h2>
+<p>JWTs are stateless by design, which is their main advantage and their main limitation. Because the server does not store session state, it also cannot easily invalidate a token before it expires.</p>
+<p>When a user logs out, changes their password, or has access revoked, any issued token remains valid until <code>exp</code>. Common mitigations:</p>
+<ul><li><strong>Short expiry</strong> &mdash; 5 to 15 minutes for access tokens, paired with a longer-lived refresh token that can be revoked centrally.</li><li><strong>A denylist</strong> of revoked <code>jti</code> values &mdash; which reintroduces the server state JWTs were meant to avoid, though only for a small set.</li><li><strong>A token version</strong> claim compared against a per-user counter, allowing bulk invalidation on password change.</li></ul>
+<p>If you need immediate revocation and are already running a database, traditional server-side sessions are often the simpler and better choice. JWTs earn their keep in distributed systems where checking a central session store on every request is the thing you are trying to avoid.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is a JWT encrypted?</h3>
+<p>No. The header and payload are Base64url encoded, which anyone can decode without a key. The signature prevents modification but not reading. Never put confidential data in a JWT payload.</p>
+<h3>Why does my token appear expired when it should not?</h3>
+<p>The exp claim is in seconds, while JavaScript's Date.now() returns milliseconds. Comparing them directly is a very common bug that makes tokens appear permanently valid or long expired.</p>
+<h3>What is the alg:none vulnerability?</h3>
+<p>A verifier that reads the signing algorithm from the token's own header can be tricked into skipping verification when the header declares none. The server must specify the expected algorithm rather than trusting the token.</p>
+<h3>How do I revoke a JWT before it expires?</h3>
+<p>You largely cannot, which is the trade-off for statelessness. Use short expiry with revocable refresh tokens, a denylist of token identifiers, or a per-user token version claim.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/base64/">Base64 Encoder</a> &mdash; Encode and decode Base64</p><p><a href="/hash-generator/">Hash Generator</a> &mdash; SHA-256, SHA-1 and more</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p><p><a href="/unix-timestamp-converter/">Timestamp Converter</a> &mdash; Unix time to readable dates</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>
+<script>
+function $g(id){var e=document.getElementById(id);return e?e.value:'';}
+function $n(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function out(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+
+function b64url(s){
+  s=s.replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length%4)s+='=';
+  return decodeURIComponent(Array.prototype.map.call(atob(s),function(c){
+    return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);}).join(''));
+}
+function doJWT(){
+  var t=$g('tok').trim().replace(/^Bearer\s+/i,'');
+  if(!t){out('Paste a JWT to decode.',[],'',true);return;}
+  var p=t.split('.');
+  if(p.length!==3){
+    out('That does not look like a JWT.',[],
+      'A JWT has three dot-separated segments: <code>header.payload.signature</code>. Found '+p.length+'.',true);
+    return;
+  }
+  var head,body;
+  try{ head=JSON.parse(b64url(p[0])); body=JSON.parse(b64url(p[1])); }
+  catch(e){ out('Could not decode the token: '+e.message,[],
+    'The segments must be valid Base64url-encoded JSON.',true); return; }
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+  var now=Math.floor(Date.now()/1000);
+  var status='—', expTxt='not set';
+  if(body.exp){
+    var d=new Date(body.exp*1000);
+    expTxt=d.toISOString().replace('T',' ').slice(0,19)+' UTC';
+    var left=body.exp-now;
+    if(left<0)status='EXPIRED '+Math.round(-left/60)+' min ago';
+    else if(left<3600)status='Valid, '+Math.round(left/60)+' min left';
+    else if(left<86400)status='Valid, '+Math.round(left/3600)+' h left';
+    else status='Valid, '+Math.round(left/86400)+' days left';
+  }
+  var alg=head.alg||'unknown';
+  var note='<strong>This decoder does not verify the signature</strong> &mdash; that requires the key, which should '+
+    'never be pasted into a web page. ';
+  note+='<strong>Base64url is encoding, not encryption</strong>: anyone holding this token can read every claim in it. '+
+    'Never put confidential data in a payload. ';
+  if(alg.toLowerCase()==='none'){
+    note+='<strong style="color:#c0392b">This token declares alg:none, meaning it is unsigned.</strong> '+
+      'A verifier that trusts the header would accept a forged payload. Servers must specify the expected algorithm '+
+      'rather than reading it from the token.';
+  } else {
+    note+='Signed with <strong>'+esc(alg)+'</strong>. Note that <code>exp</code> is in seconds while '+
+      '<code>Date.now()</code> returns milliseconds &mdash; comparing them directly is a very common bug.';
+  }
+  out('HEADER\n'+esc(JSON.stringify(head,null,2))+'\n\nPAYLOAD\n'+esc(JSON.stringify(body,null,2)),
+    [['Algorithm',esc(alg)],['Type',esc(head.typ||'—')],
+     ['Subject',esc(String(body.sub||'—')).slice(0,30)],
+     ['Issuer',esc(String(body.iss||'—')).slice(0,30)],
+     ['Expires',expTxt],['Status',status]],note);
+}
+</script>
+</body></html>

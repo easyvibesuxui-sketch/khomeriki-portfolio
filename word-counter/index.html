@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><title>Word &amp; Character Counter — With Reading Time and Keywords</title><meta name="description" content="Free word counter. Get words, characters with and without spaces, sentences, paragraphs, reading time, speaking time, and keyword frequency as you type."><link rel="canonical" href="https://my-toolkits.com/word-counter/"><meta property="og:type" content="website"><meta property="og:title" content="Word &amp; Character Counter — With Reading Time and Keywords"><meta property="og:description" content="Free word counter. Get words, characters with and without spaces, sentences, paragraphs, reading time, speaking time, and keyword frequency as you type."><meta property="og:url" content="https://my-toolkits.com/word-counter/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word & Character Counter", "url": "https://my-toolkits.com/word-counter", "description": "Free word counter. Get words, characters with and without spaces, sentences, paragraphs, reading time, speaking time, and keyword frequency as you type.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is reading time calculated?", "acceptedAnswer": {"@type": "Answer", "text": "By dividing word count by an average silent reading speed of about 238 words per minute. Speaking time uses roughly 130 words per minute, a comfortable presentation pace."}}, {"@type": "Question", "name": "Do spaces count as characters?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the limit you are working to, which is why the tool shows both totals — with spaces and without. Social platforms usually count spaces; some form fields do not."}}, {"@type": "Question", "name": "Is my text saved anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Counting happens live in your browser and the text is never transmitted or stored, so it is safe for unpublished drafts and client work."}}, {"@type": "Question", "name": "What is a good meta description length?", "acceptedAnswer": {"@type": "Answer", "text": "Around 155-160 characters. Longer descriptions get truncated with an ellipsis in Google's search results, so the key message should come first."}}]}</script><style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style><style>.tool{background:#fff;border:1px solid #dde3f5;border-radius:14px;padding:20px;margin:22px 0}.tool label{display:block;font-size:13px;font-weight:600;color:#444;margin-bottom:6px}.tool input,.tool textarea{width:100%;font:15px/1.5 inherit;font-family:inherit;padding:10px 12px;border:1px solid #cfd6e6;border-radius:9px;background:#fbfcff}.tool textarea{min-height:170px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13.5px}.tool .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.tool button{background:#2563eb;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:600;font-size:14.5px;cursor:pointer}.tool button.sec{background:#eef3ff;color:#2563eb}.tool .out{margin-top:14px}.tool .err{color:#b42318;font-size:14px;margin-top:10px}.tool .ok{color:#067647;font-size:14px;margin-top:10px}.tool table{width:100%;border-collapse:collapse;font-size:14.5px}.tool td{border-bottom:1px solid #eef0f5;padding:8px 6px;vertical-align:top}.tool td:first-child{color:#666;width:38%}.tool pre{white-space:pre-wrap;word-break:break-word;background:#f6f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:12px;font-size:13px;max-height:420px;overflow:auto}.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}.tool .stat{background:#f6f8fc;border-radius:10px;padding:10px 12px}.tool .stat b{display:block;font-size:22px;color:#1a1a1a}.tool .stat span{font-size:12.5px;color:#666}.tool code.ua{display:block;background:#f6f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:12px;font-size:13.5px;word-break:break-all;color:#1a1a1a}</style></head><body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header><main class="wrap"><div class="bc"><a href="/">Home</a> &rsaquo; Word & Character Counter</div><h1 class="title">Word & Character Counter</h1><div class="meta"><span>Writing tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div><div class="tool" id="wctool"><label for="wct">Paste or type your text</label>
+<textarea id="wct" placeholder="Start typing or paste your text here…" spellcheck="true"></textarea>
+<div class="stats">
+<div class="stat"><b id="wc-w">0</b><span>words</span></div><div class="stat"><b id="wc-c">0</b><span>characters</span></div>
+<div class="stat"><b id="wc-cn">0</b><span>characters, no spaces</span></div><div class="stat"><b id="wc-s">0</b><span>sentences</span></div>
+<div class="stat"><b id="wc-p">0</b><span>paragraphs</span></div><div class="stat"><b id="wc-r">0 min</b><span>reading time (238 wpm)</span></div>
+<div class="stat"><b id="wc-sp">0 min</b><span>speaking time (130 wpm)</span></div></div>
+<div class="out" id="wc-kw" style="font-size:14px;color:#555"></div>
+<div class="row"><button type="button" class="sec" id="wc-clear">Clear</button></div></div>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var STOP=' the a an and or but of to in on at for with is are was were be been it this that as by from i you he she we they my your our their not no so if then than there here have has had do does did will would can could should just also into over about up out its'.split(' ');
+function mins(n,w){if(!n)return '0 min';var m=n/w;return m<1?Math.max(1,Math.round(m*60))+' sec':(Math.round(m*10)/10)+' min'}
+function upd(){var t=$('wct').value;var words=(t.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]);
+$('wc-w').textContent=words.length;$('wc-c').textContent=[...t].length;$('wc-cn').textContent=[...t.replace(/\s/g,'')].length;
+$('wc-s').textContent=(t.match(/[^.!?…]*[\p{L}\p{N}][^.!?…]*([.!?…]+|$)/gu)||[]).filter(function(x){return x.trim()}).length;
+$('wc-p').textContent=t.split(/\n\s*\n/).filter(function(x){return x.trim()}).length;
+$('wc-r').textContent=mins(words.length,238);$('wc-sp').textContent=mins(words.length,130);
+var f={};words.forEach(function(w){w=w.toLowerCase();if(w.length>2&&STOP.indexOf(w)<0)f[w]=(f[w]||0)+1});
+var top=Object.keys(f).sort(function(a,b){return f[b]-f[a]}).slice(0,8).filter(function(k){return f[k]>1});
+$('wc-kw').textContent=top.length?'Most used words: '+top.map(function(k){return k+' ('+f[k]+')'}).join(', '):''}
+$('wct').addEventListener('input',upd);$('wc-clear').addEventListener('click',function(){$('wct').value='';upd()});upd();
+})();</script><article>
+<h2>What gets counted</h2>
+<p>Type or paste text and the tool updates seven metrics live: words, characters with spaces, characters without spaces, sentences, paragraphs, estimated reading time, and estimated speaking time. Below that, a keyword frequency panel shows which substantive words you are using most, after stripping out common filler words.</p>
+<h2>Words or characters — which limit applies?</h2>
+<p>These measure different things, and which one matters depends entirely on where the text is going. Getting this wrong is how people write a perfect meta description that gets truncated in search results.</p>
+<table class="spec">
+<thead><tr><th>Where</th><th>Counted in</th><th>Practical limit</th></tr></thead>
+<tbody>
+<tr><td>Google meta description</td><td>Characters</td><td>155–160</td></tr>
+<tr><td>Google title tag</td><td>Characters</td><td>50–60</td></tr>
+<tr><td>X / Twitter post</td><td>Characters</td><td>280</td></tr>
+<tr><td>LinkedIn post</td><td>Characters</td><td>3,000 (cut off at ~210)</td></tr>
+<tr><td>Instagram caption</td><td>Characters</td><td>2,200 (cut off at ~125)</td></tr>
+<tr><td>Essays, articles</td><td>Words</td><td>As specified</td></tr>
+</tbody></table>
+<h2>How reading time is calculated</h2>
+<p>Reading time divides your word count by an average silent reading speed of about <strong>238 words per minute</strong>, a figure drawn from research across many languages. Speaking time uses roughly <strong>130 words per minute</strong>, which is a comfortable presentation pace rather than a rushed one.</p>
+<p>Both are estimates. Dense technical writing reads slower than narrative prose, and speakers vary widely. They are most useful as relative measures — knowing that a script runs "about nine minutes" is enough to decide whether to cut a section.</p>
+<h2>What the keyword frequency panel is for</h2>
+<p>The keyword panel counts how often each meaningful word appears after removing stop words like "the", "a", "is", and "was". The top results are surfaced as a list. Two things this reveals quickly:</p>
+<ul>
+<li><strong>Unintentional repetition.</strong> If one word appears far more than you expected, your writing may be leaning on it. This is one of the fastest ways to spot flat prose.</li>
+<li><strong>Topic coverage.</strong> If you wrote a page about a subject and that subject barely registers in the frequency list, the page probably is not as focused as you thought.</li>
+</ul>
+<p>This is a lightweight editing check, not keyword research. It tells you what your text emphasises; it does not tell you what people are searching for.</p>
+<h2>How long should a blog post be?</h2>
+<p>There is no universal number, and word count alone does not rank a page. For competitive informational queries, thorough posts in the 1,500–3,000 word range tend to perform well because they cover the topic completely. For a narrow, specific question, 500–800 tightly written words can outrank a padded 3,000-word article. The useful approach is to look at what already ranks for your target query, match that depth, and then add something the existing results do not have. More on this in <a href="/blog/word-count-seo-2026/">word count and SEO</a> and <a href="/blog/word-count-vs-character-count/">word count vs character count</a>.</p>
+<h2>Privacy</h2>
+<p>Your text stays in the textarea. Nothing is transmitted, stored, or logged — the counting happens in your browser as you type, which makes it safe for drafts, client work, and unpublished writing.</p>
+<h2>Frequently Asked Questions</h2><h3>How is reading time calculated?</h3><p>By dividing word count by an average silent reading speed of about 238 words per minute. Speaking time uses roughly 130 words per minute, a comfortable presentation pace.</p><h3>Do spaces count as characters?</h3><p>It depends on the limit you are working to, which is why the tool shows both totals — with spaces and without. Social platforms usually count spaces; some form fields do not.</p><h3>Is my text saved anywhere?</h3><p>No. Counting happens live in your browser and the text is never transmitted or stored, so it is safe for unpublished drafts and client work.</p><h3>What is a good meta description length?</h3><p>Around 155-160 characters. Longer descriptions get truncated with an ellipsis in Google's search results, so the key message should come first.</p></article></main><footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><title>What Is My User-Agent String? See Yours and How to Read It</title><meta name="description" content="See your browser's user-agent string right now, with the browser, engine, OS and device it reports — then learn how to read each part and what it reveals."><link rel="canonical" href="https://my-toolkits.com/blog/what-is-a-user-agent-string/"><meta property="og:type" content="article"><meta property="og:title" content="What Is My User-Agent String? See Yours and How to Read It"><meta property="og:description" content="See your browser's user-agent string right now, with the browser, engine, OS and device it reports — then learn how to read each part and what it reveals."><meta property="og:url" content="https://my-toolkits.com/blog/what-is-a-user-agent-string/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a website identify me from my user-agent?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself &mdash; millions of people share identical user-agent strings. It's a generic signal, though it can be combined with others for fingerprinting."}}, {"@type": "Question", "name": "Why does Chrome's user-agent mention Mozilla and Safari?", "acceptedAnswer": {"@type": "Answer", "text": "Historical compatibility. Browsers copied each other's identifiers over the years so servers wouldn't send them degraded content."}}, {"@type": "Question", "name": "Is it safe to change my user-agent?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it's commonly done for testing. It only changes how sites perceive your browser, not your actual browser or device."}}, {"@type": "Question", "name": "What is my user-agent string?", "acceptedAnswer": {"@type": "Answer", "text": "It is the text your browser sends with every request to identify its name, version, rendering engine and operating system. The box at the top of this page shows yours exactly as websites receive it."}}, {"@type": "Question", "name": "Why does my user-agent show Windows NT 10.0 on Windows 11?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers froze the Windows version at 10.0 to reduce fingerprinting. Windows 10 and 11 send the same value; sites that need to tell them apart use the Sec-CH-UA-Platform-Version client hint."}}]}</script><style>.tool{background:#fff;border:1px solid #dde3f5;border-radius:14px;padding:20px;margin:22px 0}.tool label{display:block;font-size:13px;font-weight:600;color:#444;margin-bottom:6px}.tool input,.tool textarea{width:100%;font:15px/1.5 inherit;font-family:inherit;padding:10px 12px;border:1px solid #cfd6e6;border-radius:9px;background:#fbfcff}.tool textarea{min-height:170px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13.5px}.tool .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.tool button{background:#2563eb;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:600;font-size:14.5px;cursor:pointer}.tool button.sec{background:#eef3ff;color:#2563eb}.tool .out{margin-top:14px}.tool .err{color:#b42318;font-size:14px;margin-top:10px}.tool .ok{color:#067647;font-size:14px;margin-top:10px}.tool table{width:100%;border-collapse:collapse;font-size:14.5px}.tool td{border-bottom:1px solid #eef0f5;padding:8px 6px;vertical-align:top}.tool td:first-child{color:#666;width:38%}.tool pre{white-space:pre-wrap;word-break:break-word;background:#f6f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:12px;font-size:13px;max-height:420px;overflow:auto}.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}.tool .stat{background:#f6f8fc;border-radius:10px;padding:10px 12px}.tool .stat b{display:block;font-size:22px;color:#1a1a1a}.tool .stat span{font-size:12.5px;color:#666}.tool code.ua{display:block;background:#f6f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:12px;font-size:13.5px;word-break:break-all;color:#1a1a1a}</style></head><body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header><main class="wrap"><div class="bc"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; What Is a User-Agent String?</div><span class="tagpill">networking</span><h1 class="title">What Is My User-Agent String?</h1><div class="meta"><span>Updated October 2026</span><span>5 min read</span><span>By My ToolKit</span></div><div class="tool" id="uatool"><label>Your user-agent string</label><code class="ua" id="ua-str">Enable JavaScript to see your user-agent.</code>
+<div class="row"><button type="button" id="ua-copy">Copy</button></div>
+<div class="out"><table><tbody><tr><td>Browser</td><td id="ua-b">—</td></tr><tr><td>Rendering engine</td><td id="ua-e">—</td></tr>
+<tr><td>Operating system</td><td id="ua-o">—</td></tr><tr><td>Device type</td><td id="ua-d">—</td></tr>
+<tr><td>Client Hints (Sec-CH-UA)</td><td id="ua-ch">—</td></tr></tbody></table>
+<p style="font-size:12.5px;color:#888;margin-top:8px">Read locally from your browser. Nothing is sent or stored.</p></div></div>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};var u=navigator.userAgent||'';$('ua-str').textContent=u||'(empty)';
+function m(r){var x=r.exec(u);return x?x[1]:null}
+var b='Unknown',v;
+if(v=m(/Edg(?:e|A|iOS)?\/([\d.]+)/))b='Microsoft Edge '+v;else if(v=m(/OPR\/([\d.]+)/))b='Opera '+v;
+else if(v=m(/SamsungBrowser\/([\d.]+)/))b='Samsung Internet '+v;else if(v=m(/(?:Firefox|FxiOS)\/([\d.]+)/))b='Firefox '+v;
+else if(v=m(/(?:Chrome|CriOS)\/([\d.]+)/))b='Chrome '+v;else if(/Safari\//.test(u)&&(v=m(/Version\/([\d.]+)/)))b='Safari '+v;
+var e=/Gecko\/\d/.test(u)&&/Firefox/.test(u)?'Gecko':/(Chrome|CriOS|Edg|OPR)\//.test(u)&&!/iPhone|iPad/.test(u)?'Blink':/AppleWebKit/.test(u)?'WebKit':'Unknown';
+var o='Unknown';if(v=m(/Windows NT ([\d.]+)/))o='Windows'+(v==='10.0'?' 10 or 11 (both report NT 10.0)':' NT '+v);
+else if(v=m(/(?:iPhone|CPU) OS ([\d_]+)/))o=(/iPad/.test(u)?'iPadOS ':'iOS ')+v.replace(/_/g,'.');
+else if(v=m(/Android ([\d.]+)/))o='Android '+v;else if(v=m(/Mac OS X ([\d_.]+)/))o='macOS (reports '+v.replace(/_/g,'.')+')';
+else if(/CrOS/.test(u))o='ChromeOS';else if(/Linux/.test(u))o='Linux';
+var d=/iPad|Tablet/.test(u)||(/Android/.test(u)&&!/Mobile/.test(u))?'Tablet':/Mobi|iPhone|Android/.test(u)?'Mobile':'Desktop';
+if(/bot|crawler|spider/i.test(u))d='Bot / crawler';
+$('ua-b').textContent=b;$('ua-e').textContent=e;$('ua-o').textContent=o;$('ua-d').textContent=d;
+var h=navigator.userAgentData;if(h&&h.brands){$('ua-ch').textContent=h.brands.filter(function(x){return!/Not.?A.?Brand/i.test(x.brand)}).map(function(x){return x.brand+' '+x.version}).join(', ')+' · '+(h.platform||'?')+(h.mobile?' · mobile':'')}
+else $('ua-ch').textContent='Not supported by this browser (Firefox and Safari do not send Client Hints)';
+$('ua-copy').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(u)});
+})();</script><article><h2>The line your browser announces</h2><p>Every time your browser requests a page, it sends a <code>User-Agent</code> header &mdash; a text string identifying the browser, its version, and the operating system. Servers use it to serve compatible content and gather analytics.</p><h2>Why it looks like nonsense</h2><p>A modern user-agent might read like <code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/...</code>. The mess is historical: browsers copied each other's identifiers over decades to avoid being served degraded content, so today's strings contain the names of browsers that aren't even running.</p><h2>What it reveals &mdash; and doesn't</h2><ul><li><strong>Reveals:</strong> browser family and version, OS, and whether you're on mobile or desktop.</li><li><strong>Doesn't reveal:</strong> your identity, your name, or your exact device model in most cases.</li></ul><p>It's one signal websites combine with others (IP, screen size) for analytics or fingerprinting, but on its own it's fairly generic &mdash; millions of people share the same string.</p><h2>Can you change it?</h2><p>Yes &mdash; browser dev tools and extensions let you spoof a user-agent, which is handy for testing how a site behaves on different devices. Note that user-agent is gradually being reduced by browsers in favor of more privacy-conscious 'client hints'.</p><h2>How to read a user-agent, part by part</h2>
+<p>Take a typical desktop Chrome string (version numbers here and below are examples): <code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36</code>. Read left to right:</p>
+<table class="spec" style="width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 20px"><tbody>
+<tr><td style="border:1px solid #e2e8f0;padding:8px"><code>Mozilla/5.0</code></td><td style="border:1px solid #e2e8f0;padding:8px">A legacy token almost every browser sends. It carries no real information today.</td></tr>
+<tr><td style="border:1px solid #e2e8f0;padding:8px"><code>(Windows NT 10.0; Win64; x64)</code></td><td style="border:1px solid #e2e8f0;padding:8px">The platform. Windows 11 still reports <code>NT 10.0</code>, so you cannot tell Windows 10 and 11 apart from this string.</td></tr>
+<tr><td style="border:1px solid #e2e8f0;padding:8px"><code>AppleWebKit/537.36 (KHTML, like Gecko)</code></td><td style="border:1px solid #e2e8f0;padding:8px">The rendering engine family. Chrome's Blink engine forked from WebKit and kept the token for compatibility.</td></tr>
+<tr><td style="border:1px solid #e2e8f0;padding:8px"><code>Chrome/141.0.0.0</code></td><td style="border:1px solid #e2e8f0;padding:8px">The actual browser and its major version. The trailing zeros are deliberate (see below).</td></tr>
+<tr><td style="border:1px solid #e2e8f0;padding:8px"><code>Safari/537.36</code></td><td style="border:1px solid #e2e8f0;padding:8px">Another compatibility token, so sites that check for "Safari" still treat Chrome as a modern browser.</td></tr>
+</tbody></table>
+<p>Edge appends <code>Edg/…</code> and Opera appends <code>OPR/…</code> to a Chrome-style string, which is why detection code has to check for them <em>before</em> checking for Chrome. Firefox is the odd one out: its string contains <code>Gecko/20100101 Firefox/…</code> and no WebKit token at all.</p>
+<h2>Why newer user-agents say less</h2>
+<p>Chrome, Edge and other Chromium browsers now send a <em>reduced</em> user-agent: the minor version is always <code>0.0.0</code>, the Windows version is fixed at 10.0, and the Android device model is replaced with a generic <code>K</code>. Safari and Firefox similarly freeze the macOS version at 10.15. The aim is to make the string less useful for fingerprinting.</p>
+<p>Sites that genuinely need more detail can ask for <strong>User-Agent Client Hints</strong>. Chromium browsers send three low-detail hints by default — <code>Sec-CH-UA</code> (brand and major version), <code>Sec-CH-UA-Mobile</code> and <code>Sec-CH-UA-Platform</code> — and send more (full version, platform version, device model) only when the server requests them. In JavaScript the same data is on <code>navigator.userAgentData</code>. Firefox and Safari do not implement Client Hints, so the table above shows "not supported" there.</p>
+<h2>Other ways to find your user-agent</h2>
+<ul>
+<li><strong>This page:</strong> the box at the top shows exactly what your browser sends.</li>
+<li><strong>Browser console:</strong> open developer tools (F12, or Cmd+Option+I on a Mac), go to Console and type <code>navigator.userAgent</code>.</li>
+<li><strong>Network tab:</strong> in developer tools, select any request and look for <code>User-Agent</code> under Request Headers. This is the value the server actually receives.</li>
+<li><strong>Command line:</strong> <code>curl</code> sends its own user-agent (<code>curl/8.x</code>) unless you pass <code>-A "…"</code> to set one.</li>
+</ul>
+<h2>Common user-agent examples</h2>
+<ul>
+<li><strong>Safari on iPhone:</strong> <code>Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1</code></li>
+<li><strong>Firefox on Windows:</strong> <code>Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:143.0) Gecko/20100101 Firefox/143.0</code></li>
+<li><strong>Googlebot (smartphone):</strong> <code>Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)</code> — Google substitutes the current Chrome version for W.X.Y.Z.</li>
+</ul>
+<p>Version numbers in these examples change with every release; the structure is what stays the same. Because anyone can send any user-agent, never use it alone to verify that a visitor really is Googlebot — Google recommends a reverse DNS check of the IP instead. If you are curious what your network address says about you, try the <a href="/ip-lookup/">IP &amp; ISP lookup</a>.</p>
+<h2>Frequently Asked Questions</h2><h3>Can a website identify me from my user-agent?</h3><p>Not by itself &mdash; millions of people share identical user-agent strings. It's a generic signal, though it can be combined with others for fingerprinting.</p><h3>Why does Chrome's user-agent mention Mozilla and Safari?</h3><p>Historical compatibility. Browsers copied each other's identifiers over the years so servers wouldn't send them degraded content.</p><h3>Is it safe to change my user-agent?</h3><p>Yes, it's commonly done for testing. It only changes how sites perceive your browser, not your actual browser or device.</p><h3>What is my user-agent string?</h3><p>It is the text your browser sends with every request to identify its name, version, rendering engine and operating system. The box at the top of this page shows yours exactly as websites receive it.</p><h3>Why does my user-agent show Windows NT 10.0 on Windows 11?</h3><p>Browsers froze the Windows version at 10.0 to reduce fingerprinting. Windows 10 and 11 send the same value; sites that need to tell them apart use the Sec-CH-UA-Platform-Version client hint.</p></article></main><footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>

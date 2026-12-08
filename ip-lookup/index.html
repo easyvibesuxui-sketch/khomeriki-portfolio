@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><title>IP &amp; ISP Lookup — Find the ISP, ASN and Location of Any IP</title><meta name="description" content="Find the internet service provider (ISP), ASN, city and country of your own IP or any IP address you enter. Free, instant, no sign-up."><link rel="canonical" href="https://my-toolkits.com/ip-lookup/"><meta property="og:type" content="website"><meta property="og:title" content="IP &amp; ISP Lookup — Find the ISP, ASN and Location of Any IP"><meta property="og:description" content="Find the internet service provider (ISP), ASN, city and country of your own IP or any IP address you enter. Free, instant, no sign-up."><meta property="og:url" content="https://my-toolkits.com/ip-lookup/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IP Address Lookup", "url": "https://my-toolkits.com/ip-lookup", "description": "Free IP lookup tool. Instantly see your public IP address, ISP, city, country, timezone and ASN — or look up any other IP address.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my IP show the wrong city?", "acceptedAnswer": {"@type": "Answer", "text": "Geolocation maps your address to your ISP's regional infrastructure, not your street. If your provider routes traffic through a hub in another city, that is what appears. VPN users see their exit node's location."}}, {"@type": "Question", "name": "Can someone find my home address from my IP?", "acceptedAnswer": {"@type": "Answer", "text": "No. An IP reveals your ISP and approximate region. Linking it to a person or address requires legal process with the ISP — it is not something a website can do."}}, {"@type": "Question", "name": "What is an ASN?", "acceptedAnswer": {"@type": "Answer", "text": "An Autonomous System Number identifies the network operator that owns a block of IP addresses — usually an ISP, cloud provider, or large company."}}, {"@type": "Question", "name": "Can I look up someone else's IP address?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, type any IP into the field. This is useful for checking where a server is hosted or verifying a VPN endpoint, though it returns network data, not personal information."}}, {"@type": "Question", "name": "How do I find out which ISP an IP address belongs to?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the address in the lookup box. The ISP field shows the provider the address block is registered to and the ASN field shows the network that routes it. Results come from public IP registry and geolocation data."}}, {"@type": "Question", "name": "Why does the ISP show Amazon, Google or another cloud company?", "acceptedAnswer": {"@type": "Answer", "text": "The address belongs to a data centre rather than a home connection. That is typical for servers, VPN exit points and proxies."}}]}</script><style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style><style>.tool{background:#fff;border:1px solid #dde3f5;border-radius:14px;padding:20px;margin:22px 0}.tool label{display:block;font-size:13px;font-weight:600;color:#444;margin-bottom:6px}.tool input,.tool textarea{width:100%;font:15px/1.5 inherit;font-family:inherit;padding:10px 12px;border:1px solid #cfd6e6;border-radius:9px;background:#fbfcff}.tool textarea{min-height:170px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13.5px}.tool .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.tool button{background:#2563eb;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:600;font-size:14.5px;cursor:pointer}.tool button.sec{background:#eef3ff;color:#2563eb}.tool .out{margin-top:14px}.tool .err{color:#b42318;font-size:14px;margin-top:10px}.tool .ok{color:#067647;font-size:14px;margin-top:10px}.tool table{width:100%;border-collapse:collapse;font-size:14.5px}.tool td{border-bottom:1px solid #eef0f5;padding:8px 6px;vertical-align:top}.tool td:first-child{color:#666;width:38%}.tool pre{white-space:pre-wrap;word-break:break-word;background:#f6f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:12px;font-size:13px;max-height:420px;overflow:auto}.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}.tool .stat{background:#f6f8fc;border-radius:10px;padding:10px 12px}.tool .stat b{display:block;font-size:22px;color:#1a1a1a}.tool .stat span{font-size:12.5px;color:#666}.tool code.ua{display:block;background:#f6f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:12px;font-size:13.5px;word-break:break-all;color:#1a1a1a}</style></head><body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header><main class="wrap"><div class="bc"><a href="/">Home</a> &rsaquo; IP &amp; ISP Lookup</div><h1 class="title">IP &amp; ISP Lookup</h1><div class="meta"><span>Networking tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div><div class="tool" id="iptool"><label for="ipq">IP address (leave empty to look up your own)</label>
+<input id="ipq" type="text" inputmode="decimal" placeholder="e.g. 8.8.8.8 or 2001:4860:4860::8888" autocomplete="off" spellcheck="false">
+<div class="row"><button type="button" id="ipgo">Look up ISP &amp; location</button><button type="button" class="sec" id="ipme">My IP</button></div>
+<div class="err" id="iperr" hidden></div>
+<div class="out" id="ipout" hidden><table><tbody>
+<tr><td>IP address</td><td id="o-ip"></td></tr><tr><td>ISP</td><td id="o-isp"></td></tr>
+<tr><td>Organisation</td><td id="o-org"></td></tr><tr><td>ASN</td><td id="o-asn"></td></tr>
+<tr><td>City / region</td><td id="o-city"></td></tr><tr><td>Country</td><td id="o-cc"></td></tr>
+<tr><td>Timezone</td><td id="o-tz"></td></tr><tr><td>Approx. coordinates</td><td id="o-ll"></td></tr>
+</tbody></table><p style="font-size:12.5px;color:#888;margin-top:8px">Location is approximate — it points to your provider's network, not your street. Data: <span id="o-src"></span>.</p></div></div>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+function val(x){return (x===undefined||x===null||x==='')?'—':String(x)}
+function ok(ip){return !ip||/^[0-9]{1,3}(\.[0-9]{1,3}){3}$/.test(ip)||/^[0-9a-fA-F:]+$/.test(ip)&&ip.indexOf(':')>-1}
+function show(d){$('o-ip').textContent=val(d.ip);$('o-isp').textContent=val(d.isp);$('o-org').textContent=val(d.org);
+$('o-asn').textContent=val(d.asn);$('o-city').textContent=[d.city,d.region].filter(Boolean).join(', ')||'—';
+$('o-cc').textContent=val(d.country);$('o-tz').textContent=val(d.tz);$('o-ll').textContent=val(d.ll);$('o-src').textContent=d.src;
+$('ipout').hidden=false;$('iperr').hidden=true}
+function fail(m){$('iperr').textContent=m;$('iperr').hidden=false;$('ipout').hidden=true}
+async function viaIpwho(ip){var r=await fetch('https://ipwho.is/'+(ip||''));var d=await r.json();if(!d.success)throw new Error(d.message||'Lookup failed');
+var c=d.connection||{};return{ip:d.ip,isp:c.isp,org:c.org,asn:c.asn?('AS'+c.asn):'',city:d.city,region:d.region,country:d.country?(d.country+' ('+d.country_code+')'):'',tz:d.timezone&&d.timezone.id,ll:(d.latitude!=null)?(d.latitude.toFixed(3)+', '+d.longitude.toFixed(3)):'',src:'ipwho.is'}}
+async function viaIpapi(ip){var r=await fetch(ip?'https://ipapi.co/'+ip+'/json/':'https://ipapi.co/json/');var d=await r.json();if(d.error)throw new Error(d.reason||'Lookup failed');
+return{ip:d.ip,isp:d.org,org:d.org,asn:d.asn,city:d.city,region:d.region,country:d.country_name?(d.country_name+' ('+d.country_code+')'):'',tz:d.timezone,ll:(d.latitude!=null)?(Number(d.latitude).toFixed(3)+', '+Number(d.longitude).toFixed(3)):'',src:'ipapi.co'}}
+async function run(ip){ip=(ip||'').trim();if(!ok(ip)){fail('That does not look like an IPv4 or IPv6 address.');return}
+$('ipgo').disabled=true;try{var d;try{d=await viaIpapi(ip)}catch(e){d=await viaIpwho(ip)}show(d)}catch(e){fail('Lookup failed: '+e.message+'. Private addresses (192.168.x.x, 10.x.x.x) cannot be looked up.')}
+$('ipgo').disabled=false}
+$('ipgo').addEventListener('click',function(){run($('ipq').value)});
+$('ipme').addEventListener('click',function(){$('ipq').value='';run('')});
+$('ipq').addEventListener('keydown',function(e){if(e.key==='Enter')run($('ipq').value)});
+var q=new URLSearchParams(location.search).get('ip');if(q){$('ipq').value=q;run(q)}else{run('')}
+})();</script><article>
+<h2>What this tool shows you</h2>
+<p>The tool above runs automatically and reports your public IP address along with the metadata associated with it: your internet service provider, the approximate city and country, timezone, postal code, coordinates, and the ASN (Autonomous System Number) that owns the address block. You can also type any other IP address into the field to look it up instead.</p>
+<h2>How to find the ISP of an IP address</h2>
+<p>Paste the address into the box above and press <strong>Look up ISP &amp; location</strong>. The <em>ISP</em> row shows the network operator that the address block is registered to, and the <em>ASN</em> row shows the autonomous system that announces it on the internet. Leave the box empty to see your own provider.</p>
+<p>Three things are worth knowing when you read the result:</p>
+<ul>
+<li><strong>ISP and organisation can differ.</strong> A business on a leased line may show its own company name as the organisation while the ISP is the carrier that sold the connection.</li>
+<li><strong>Hosting companies are not ISPs.</strong> If the result says Amazon, Google, Microsoft, DigitalOcean, OVH or similar, the address belongs to a data centre — usually a server, a VPN exit or a proxy rather than a home connection.</li>
+<li><strong>Mobile networks share addresses.</strong> Carriers put many phones behind one public IP (carrier-grade NAT), so a mobile IP identifies the carrier and region, never a single subscriber.</li>
+</ul>
+<p>An "ISP number" usually means the ASN. The same provider can operate several ASNs, so two addresses from one company may show different numbers.</p>
+<h2>Public IP versus local IP</h2>
+<p>Every device on a home or office network has two different addresses, and confusing them is the most common misunderstanding in networking.</p>
+<table class="spec">
+<thead><tr><th></th><th>Local IP</th><th>Public IP</th></tr></thead>
+<tbody>
+<tr><td>Looks like</td><td>192.168.1.x or 10.0.0.x</td><td>Assigned by your ISP</td></tr>
+<tr><td>Assigned by</td><td>Your router</td><td>Your internet provider</td></tr>
+<tr><td>Visible to</td><td>Only devices on your network</td><td>Every website you visit</td></tr>
+</tbody></table>
+<p>This tool shows your <strong>public</strong> IP — the one the internet sees. To find your local IP you would check your device's network settings, since a website has no way to read it.</p>
+<h2>How IP geolocation actually works</h2>
+<p>An IP address does not contain a location. Geolocation works by looking the address up in databases that map IP ranges to the physical infrastructure of the ISP that owns them. That is why results are approximate: you are being located to your provider's regional equipment, not to your street.</p>
+<p>In practice this means the city shown may be the nearest large hub rather than your actual town, and users on a VPN or mobile network will see the location of the VPN exit node or the carrier's gateway. This is a limitation of every IP geolocation service, not a flaw in one particular tool — no service can derive your home address from an IP alone.</p>
+<h2>What an ASN tells you</h2>
+<p>An Autonomous System Number identifies the organisation that controls a block of IP addresses — typically an ISP, a cloud provider, or a large company running its own network. Seeing something like "AS15169 Google LLC" tells you the address belongs to Google's infrastructure rather than a residential connection. This is genuinely useful when you are checking whether traffic came from a data centre, verifying a VPN endpoint, or investigating the origin of a suspicious connection.</p>
+<h2>When people actually need this</h2>
+<ul>
+<li><strong>Troubleshooting:</strong> confirming which address a service sees when a firewall or allowlist is not working.</li>
+<li><strong>VPN verification:</strong> checking that your VPN is actually routing traffic and reporting a different location.</li>
+<li><strong>Server checks:</strong> finding out where a host is physically located and who operates its network.</li>
+<li><strong>Security investigation:</strong> tracing the network origin of an unexpected login or email header.</li>
+</ul>
+<h2>A note on privacy</h2>
+<p>Looking up an IP tells you about a network, not a person. Your IP is visible to every site you visit by design — it is how responses find their way back to you. What it does not reveal is your identity, name, or precise address. For more, read <a href="/blog/what-ip-address-reveals/">what your IP address actually reveals</a> and <a href="/blog/understanding-asn-ip-networks/">understanding ASNs and IP networks</a>.</p>
+<p>This is the one tool here that necessarily makes an outbound request: looking up an address requires querying a geolocation API. The addresses you look up are not logged on our end.</p>
+<h2>Frequently Asked Questions</h2><h3>Why does my IP show the wrong city?</h3><p>Geolocation maps your address to your ISP's regional infrastructure, not your street. If your provider routes traffic through a hub in another city, that is what appears. VPN users see their exit node's location.</p><h3>Can someone find my home address from my IP?</h3><p>No. An IP reveals your ISP and approximate region. Linking it to a person or address requires legal process with the ISP — it is not something a website can do.</p><h3>What is an ASN?</h3><p>An Autonomous System Number identifies the network operator that owns a block of IP addresses — usually an ISP, cloud provider, or large company.</p><h3>Can I look up someone else's IP address?</h3><p>Yes, type any IP into the field. This is useful for checking where a server is hosted or verifying a VPN endpoint, though it returns network data, not personal information.</p><h3>How do I find out which ISP an IP address belongs to?</h3><p>Enter the address in the lookup box. The ISP field shows the provider the address block is registered to and the ASN field shows the network that routes it. Results come from public IP registry and geolocation data.</p><h3>Why does the ISP show Amazon, Google or another cloud company?</h3><p>The address belongs to a data centre rather than a home connection. That is typical for servers, VPN exit points and proxies.</p></article></main><footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>

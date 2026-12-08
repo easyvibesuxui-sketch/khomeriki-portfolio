@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>WebP to PNG / JPG Converter (Free, No Upload)</title>
+<meta name="description" content="Convert WebP to PNG or JPG in your browser, or PNG and JPG to WebP. Nothing is uploaded, no sign-up, original dimensions kept.">
+<link rel="canonical" href="https://my-toolkits.com/webp-converter/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="WebP to PNG / JPG Converter (Free, No Upload)">
+<meta property="og:description" content="Convert WebP to PNG or JPG in your browser, or PNG and JPG to WebP. Nothing is uploaded, no sign-up, original dimensions kept.">
+<meta property="og:url" content="https://my-toolkits.com/webp-converter/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WebP Converter", "url": "https://my-toolkits.com/webp-converter/", "description": "Convert WebP to PNG or JPG in your browser, or PNG and JPG to WebP. Nothing is uploaded, no sign-up, original dimensions kept.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert a WebP file to PNG?", "acceptedAnswer": {"@type": "Answer", "text": "Select the WebP file, choose PNG as the output format and press Convert. The download keeps the original pixel dimensions and any transparency."}}, {"@type": "Question", "name": "Is my image uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read and converted by your browser on your own device using the Canvas API. It never leaves your computer."}}, {"@type": "Question", "name": "Why is the PNG larger than the WebP I started with?", "acceptedAnswer": {"@type": "Answer", "text": "WebP compresses more efficiently than PNG, so the same image needs more bytes as a PNG. The larger file is not higher quality; it is the same pixels stored less compactly."}}, {"@type": "Question", "name": "Can it convert animated WebP?", "acceptedAnswer": {"@type": "Answer", "text": "Only the first frame. A canvas holds a single image, so the animation is flattened."}}, {"@type": "Question", "name": "What happens to transparent areas when I convert to JPG?", "acceptedAnswer": {"@type": "Answer", "text": "JPG has no transparency, so transparent pixels are filled with white. Choose PNG if you need to keep the transparency."}}]}</script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; WebP to PNG / JPG Converter</div>
+<h1 class="title">WebP to PNG / JPG Converter</h1>
+<div class="meta"><span>Image tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Convert an image</h2>
+  <label for="wf">Image file (WebP, PNG, JPG, GIF, BMP or AVIF)</label><input type="file" id="wf" accept="image/*">
+  <div class="row">
+    <div><label for="wfmt">Convert to</label><select id="wfmt"><option value="image/png">PNG (lossless, keeps transparency)</option><option value="image/jpeg">JPG (smaller, no transparency)</option><option value="image/webp">WebP</option></select></div>
+    <div><label for="wq">Quality (JPG / WebP), 1-100</label><input type="number" id="wq" value="90" min="1" max="100"></div>
+  </div>
+  <button onclick="doWebp()">Convert</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<article>
+<h2>How to convert WebP to PNG or JPG</h2>
+<p>Choose the file, pick the output format and press Convert. The image is decoded and re-encoded by your own browser using the Canvas API, then offered as a download. Nothing is sent to a server, so it works offline once the page has loaded and is safe for private images.</p>
+<p>The tool also runs in the other direction: load a PNG or JPG and choose WebP to shrink it for the web.</p>
+<h2>PNG or JPG &mdash; which one to pick</h2>
+<table class="spec"><thead><tr><th>You have</th><th>Convert to</th><th>Why</th></tr></thead><tbody>
+<tr><td>Logo, icon, screenshot, anything with transparency</td><td>PNG</td><td>Lossless and keeps the alpha channel</td></tr>
+<tr><td>Photograph</td><td>JPG</td><td>Far smaller than PNG; the loss is rarely visible at quality 85&ndash;90</td></tr>
+<tr><td>Image for your own website</td><td>WebP</td><td>Smaller than both at similar quality, supported by every current browser</td></tr>
+<tr><td>Image for print or further editing</td><td>PNG</td><td>No further quality loss each time it is saved</td></tr>
+</tbody></table>
+<h2>What happens to transparency</h2>
+<p>WebP and PNG both support an alpha channel; JPG does not. When you convert a transparent WebP to JPG the transparent areas have to become a solid colour. This tool fills them with <strong>white</strong> &mdash; the default in some converters is black, which is why logos sometimes come out on a black box.</p>
+<h2>Why the converted file is often bigger</h2>
+<p>This surprises people, but it is expected. WebP is the more efficient format: Google's own comparison found lossless WebP about 26% smaller than PNG, and lossy WebP 25&ndash;34% smaller than JPG at equivalent quality. Converting <em>away</em> from WebP therefore usually increases the file size, sometimes several times over for WebP &rarr; PNG.</p>
+<p>The conversion also cannot restore detail. If the WebP was saved with lossy compression, the PNG you get is a pixel-perfect copy of that already-compressed image &mdash; larger, but not sharper.</p>
+<h2>What does not survive the conversion</h2>
+<p><strong>Animation.</strong> An animated WebP is flattened to its first frame, because a canvas holds one image. To keep motion you need a video or GIF converter.</p>
+<p><strong>Metadata.</strong> EXIF data such as camera model, capture date and GPS location is not copied. For photos you plan to share this is usually a benefit.</p>
+<p><strong>Colour profile.</strong> The output is standard sRGB. Wide-gamut images may look slightly less saturated.</p>
+<h2>Why WebP files will not open everywhere</h2>
+<p>Every current browser displays WebP, and recent versions of Windows, macOS and the main image editors open it. Problems show up with older software, some upload forms that only accept JPG or PNG, older versions of office suites, and print services. Converting to PNG or JPG is the reliable fix. For background on the format itself see the <a href="/blog/webp-image-format-guide/">WebP format guide</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I convert a WebP file to PNG?</h3>
+<p>Select the WebP file, choose PNG as the output format and press Convert. The download keeps the original pixel dimensions and any transparency.</p>
+<h3>Is my image uploaded anywhere?</h3>
+<p>No. The file is read and converted by your browser on your own device using the Canvas API. It never leaves your computer.</p>
+<h3>Why is the PNG larger than the WebP I started with?</h3>
+<p>WebP compresses more efficiently than PNG, so the same image needs more bytes as a PNG. The larger file is not higher quality; it is the same pixels stored less compactly.</p>
+<h3>Can it convert animated WebP?</h3>
+<p>Only the first frame. A canvas holds a single image, so the animation is flattened.</p>
+<h3>What happens to transparent areas when I convert to JPG?</h3>
+<p>JPG has no transparency, so transparent pixels are filled with white. Choose PNG if you need to keep the transparency.</p>
+<p>Want a smaller file rather than a different format? The <a href="/image-compressor/">image compressor</a> lowers quality, resizes, or hits a target size such as 200 KB.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/heic-converter/">HEIC to JPG Converter</a> &mdash; Convert iPhone photos</p><p><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a> &mdash; Resize without distortion</p><p><a href="/base64/">Base64 Encoder / Decoder</a> &mdash; Embed images as data URIs</p><p><a href="/data-size-converter/">Data Size Converter</a> &mdash; Bytes, KB, MB and GB</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+<script>
+function wOut(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+function wSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
+var wUrl=null;
+function doWebp(){
+  var f=document.getElementById('wf').files[0];
+  if(!f){wOut('Choose an image file first.',[],'',true);return;}
+  var fmt=document.getElementById('wfmt').value;
+  var q=Math.max(1,Math.min(100,parseInt(document.getElementById('wq').value,10)||90))/100;
+  var src=URL.createObjectURL(f), img=new Image();
+  img.onerror=function(){URL.revokeObjectURL(src);wOut('This file could not be decoded as an image.',[],'Your browser may not support this format, or the file is damaged.',true);};
+  img.onload=function(){
+    var w=img.naturalWidth,h=img.naturalHeight;
+    if(!w||!h||w*h>268000000){URL.revokeObjectURL(src);wOut('Image is empty or too large to convert in a browser.',[],'',true);return;}
+    var c=document.createElement('canvas');c.width=w;c.height=h;
+    var x=c.getContext('2d');
+    if(fmt==='image/jpeg'){x.fillStyle='#ffffff';x.fillRect(0,0,w,h);}
+    x.drawImage(img,0,0);URL.revokeObjectURL(src);
+    c.toBlob(function(blob){
+      if(!blob||blob.type!==fmt){wOut('Your browser cannot write this format.',[],'Try PNG or JPG instead.',true);return;}
+      if(wUrl)URL.revokeObjectURL(wUrl);
+      wUrl=URL.createObjectURL(blob);
+      var ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[fmt];
+      var name=f.name.replace(/\.[^.]+$/,'')+'.'+ext;
+      var ch=Math.round((blob.size/f.size-1)*100);
+      wOut('<a id="wdl" href="'+wUrl+'" download="'+name.replace(/"/g,'')+'" style="color:#fff;font-weight:700">Download '+name.replace(/[<>&"]/g,'')+'</a>',
+        [['Dimensions',w+' × '+h],['Original',wSize(f.size)],['Converted',wSize(blob.size)],['Change',(ch>=0?'+':'')+ch+'%']],
+        (ch>0?'The converted file is larger because '+ext.toUpperCase()+' stores the same pixels less compactly. ':'')+
+        'Converted on your device &mdash; the image was not uploaded.'+(fmt==='image/jpeg'?' Transparent areas, if any, were filled with white.':''));
+    },fmt,fmt==='image/png'?undefined:q);
+  };
+  img.src=src;
+}
+</script>
+</body></html>
+

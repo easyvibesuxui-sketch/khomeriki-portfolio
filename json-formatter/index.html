@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><title>JSON Formatter, Validator &amp; Minifier (Free, No Upload)</title><meta name="description" content="Free online JSON formatter and validator. Beautify messy JSON with syntax highlighting, validate it, or minify it — entirely in your browser, nothing uploaded."><link rel="canonical" href="https://my-toolkits.com/json-formatter/"><meta property="og:type" content="website"><meta property="og:title" content="JSON Formatter, Validator &amp; Minifier (Free, No Upload)"><meta property="og:description" content="Free online JSON formatter and validator. Beautify messy JSON with syntax highlighting, validate it, or minify it — entirely in your browser, nothing uploaded."><meta property="og:url" content="https://my-toolkits.com/json-formatter/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JSON Formatter & Validator", "url": "https://my-toolkits.com/json-formatter", "description": "Free online JSON formatter and validator. Beautify messy JSON with syntax highlighting, validate it, or minify it — entirely in your browser, nothing uploaded.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my JSON uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing and formatting happen locally in your browser, so your data never leaves your device. That makes it safe for payloads containing keys or personal data."}}, {"@type": "Question", "name": "Why does my JSON say invalid when it looks fine?", "acceptedAnswer": {"@type": "Answer", "text": "The usual culprits are a trailing comma after the last item, single quotes instead of double quotes, unquoted keys, or a comment. The validator reports the exact character position of the failure."}}, {"@type": "Question", "name": "Does formatting change my data?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only whitespace between tokens changes. Keys, values, ordering, and structure are identical, which is why formatting and minifying are fully reversible."}}, {"@type": "Question", "name": "What is the maximum file size?", "acceptedAnswer": {"@type": "Answer", "text": "There is no hard limit — it depends on your device's memory. Files of several megabytes format fine; very large payloads may render slowly with syntax highlighting, so use minify mode for those."}}]}</script><style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style><style>.tool{background:#fff;border:1px solid #dde3f5;border-radius:14px;padding:20px;margin:22px 0}.tool label{display:block;font-size:13px;font-weight:600;color:#444;margin-bottom:6px}.tool input,.tool textarea{width:100%;font:15px/1.5 inherit;font-family:inherit;padding:10px 12px;border:1px solid #cfd6e6;border-radius:9px;background:#fbfcff}.tool textarea{min-height:170px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13.5px}.tool .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.tool button{background:#2563eb;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:600;font-size:14.5px;cursor:pointer}.tool button.sec{background:#eef3ff;color:#2563eb}.tool .out{margin-top:14px}.tool .err{color:#b42318;font-size:14px;margin-top:10px}.tool .ok{color:#067647;font-size:14px;margin-top:10px}.tool table{width:100%;border-collapse:collapse;font-size:14.5px}.tool td{border-bottom:1px solid #eef0f5;padding:8px 6px;vertical-align:top}.tool td:first-child{color:#666;width:38%}.tool pre{white-space:pre-wrap;word-break:break-word;background:#f6f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:12px;font-size:13px;max-height:420px;overflow:auto}.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}.tool .stat{background:#f6f8fc;border-radius:10px;padding:10px 12px}.tool .stat b{display:block;font-size:22px;color:#1a1a1a}.tool .stat span{font-size:12.5px;color:#666}.tool code.ua{display:block;background:#f6f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:12px;font-size:13.5px;word-break:break-all;color:#1a1a1a}</style></head><body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header><main class="wrap"><div class="bc"><a href="/">Home</a> &rsaquo; JSON Formatter & Validator</div><h1 class="title">JSON Formatter & Validator</h1><div class="meta"><span>Developer tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div><div class="tool" id="jstool"><label for="jsin">Paste JSON</label>
+<textarea id="jsin" placeholder='{"name":"example","items":[1,2,3]}' spellcheck="false"></textarea>
+<div class="row"><button type="button" id="js-fmt">Format</button><button type="button" class="sec" id="js-min">Minify</button><button type="button" class="sec" id="js-val">Validate</button><button type="button" class="sec" id="js-copy">Copy result</button></div>
+<div class="err" id="js-err" hidden></div><div class="ok" id="js-ok" hidden></div>
+<div class="out"><pre id="jsout" hidden></pre></div></div>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+function where(t,msg){var m=/position (\d+)/.exec(msg);if(!m)return msg;var pos=+m[1],pre=t.slice(0,pos),line=pre.split('\n').length,col=pos-pre.lastIndexOf('\n');return msg+' (line '+line+', column '+col+')'}
+function parse(){var t=$('jsin').value;$('js-err').hidden=true;$('js-ok').hidden=true;if(!t.trim()){$('js-err').textContent='Paste some JSON first.';$('js-err').hidden=false;return null}
+try{return {v:JSON.parse(t)}}catch(e){$('js-err').textContent='Invalid JSON: '+where(t,e.message);$('js-err').hidden=false;$('jsout').hidden=true;return null}}
+function out(x){$('jsout').textContent=x;$('jsout').hidden=false}
+$('js-fmt').addEventListener('click',function(){var r=parse();if(r){out(JSON.stringify(r.v,null,2));$('js-ok').textContent='Valid JSON — formatted with 2-space indentation.';$('js-ok').hidden=false}});
+$('js-min').addEventListener('click',function(){var r=parse();if(r){var m=JSON.stringify(r.v);out(m);$('js-ok').textContent='Minified: '+$('jsin').value.length+' → '+m.length+' characters.';$('js-ok').hidden=false}});
+$('js-val').addEventListener('click',function(){var r=parse();if(r){$('js-ok').textContent='✓ Valid JSON ('+(Array.isArray(r.v)?'array':typeof r.v)+').';$('js-ok').hidden=false}});
+$('js-copy').addEventListener('click',function(){var x=$('jsout').textContent;if(x&&navigator.clipboard)navigator.clipboard.writeText(x)});
+})();</script><article>
+<h2>How this JSON formatter works</h2>
+<p>Paste any JSON into the tool and it does three things on demand: <strong>format</strong> (adds indentation and line breaks so the structure is readable), <strong>validate</strong> (parses the text and reports the exact position of any syntax error), and <strong>minify</strong> (strips every optional space and newline to shrink the payload).</p>
+<p>All three run entirely inside your browser using the JavaScript engine's native <code>JSON.parse</code> and <code>JSON.stringify</code>. There is no upload step and no server round-trip, which means it is fast even on large files and safe to use with data you would not want to send to a third party.</p>
+<h2>The method behind formatting</h2>
+<p>Formatting is not cosmetic guesswork — it is a parse-then-serialize cycle. The tool first parses your text into an in-memory object. If that parse fails, your JSON is invalid and you get an error with the character position. If it succeeds, the object is serialized back out with an indentation width (typically two spaces), producing canonical, predictable output.</p>
+<p>This is why formatting doubles as validation: JSON that cannot be parsed cannot be formatted. It is also why formatting never changes your data — only whitespace between tokens differs, and whitespace is insignificant in the JSON specification.</p>
+<table class="spec">
+<thead><tr><th>Mode</th><th>What it does</th><th>Use it when</th></tr></thead>
+<tbody>
+<tr><td>Format</td><td>Adds indentation, line breaks, and colour highlighting</td><td>Reading an API response or debugging a config</td></tr>
+<tr><td>Validate</td><td>Checks syntax and reports the error position</td><td>Before sending a payload or committing a config file</td></tr>
+<tr><td>Minify</td><td>Removes all optional whitespace</td><td>Shipping to production or embedding JSON inline</td></tr>
+</tbody></table>
+<h2>Why readable JSON matters</h2>
+<p>JSON is the default language of web APIs, configuration files, and data exchange between services. When it arrives from a server it usually arrives minified — one unbroken line that is effectively unreadable to a human. Debugging that by eye is slow and error-prone.</p>
+<p>Formatted JSON makes structure visible: you can see nesting depth, spot a missing field, and follow an array of objects at a glance. In practice this turns a ten-minute hunt for a misplaced value into a few seconds of scanning. For teams, canonical formatting also produces cleaner diffs in version control, because a one-field change shows up as a one-line change instead of a rewritten blob.</p>
+<h2>The errors this tool catches most often</h2>
+<ul>
+<li><strong>Trailing commas.</strong> Valid in JavaScript, invalid in JSON. <code>{"a":1,}</code> fails.</li>
+<li><strong>Single quotes.</strong> JSON strings must use double quotes; <code>{'a':1}</code> is not JSON.</li>
+<li><strong>Unquoted keys.</strong> <code>{a:1}</code> is a JavaScript object literal, not JSON.</li>
+<li><strong>Comments.</strong> The JSON spec has no comment syntax; <code>//</code> or <code>/* */</code> breaks the parse.</li>
+<li><strong>Truncated payloads.</strong> A copy-paste that clipped the final brace produces an "unexpected end of input" error.</li>
+</ul>
+<p>Each of these is reported with a position, so you can jump straight to the offending character rather than reading the whole document. For a deeper walkthrough see our guide on <a href="/blog/json-errors-explained/">the most common JSON errors</a>, or <a href="/blog/what-is-json-complete-guide/">what JSON is and how it works</a>.</p>
+<h2>Privacy: why client-side matters here</h2>
+<p>JSON payloads frequently contain exactly the things you should not paste into an unknown website: API keys, tokens, customer records, internal IDs. Because this formatter runs in your browser and has no upload endpoint, your data is never transmitted. That is a structural property of how the tool is built, not a policy promise.</p>
+<h2>Frequently Asked Questions</h2><h3>Is my JSON uploaded to a server?</h3><p>No. Parsing and formatting happen locally in your browser, so your data never leaves your device. That makes it safe for payloads containing keys or personal data.</p><h3>Why does my JSON say invalid when it looks fine?</h3><p>The usual culprits are a trailing comma after the last item, single quotes instead of double quotes, unquoted keys, or a comment. The validator reports the exact character position of the failure.</p><h3>Does formatting change my data?</h3><p>No. Only whitespace between tokens changes. Keys, values, ordering, and structure are identical, which is why formatting and minifying are fully reversible.</p><h3>What is the maximum file size?</h3><p>There is no hard limit — it depends on your device's memory. Files of several megabytes format fine; very large payloads may render slowly with syntax highlighting, so use minify mode for those.</p><p>Need the data in a spreadsheet? The <a href="/json-to-csv/">JSON to CSV converter</a> flattens nested objects into columns.</p>
+<p>Need a picture of your JSON for a slide or a ticket? Use the <a href="/json-to-image/">JSON to image converter</a>.</p>
+</article></main><footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>

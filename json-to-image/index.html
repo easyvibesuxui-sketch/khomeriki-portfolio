@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>JSON to JPG / PNG: Image of JSON or Lottie Frame</title>
+<meta name="description" content="Convert JSON to a JPG or PNG image in your browser: a colour-coded picture of any JSON, or a rendered frame of a Lottie animation. Nothing uploaded.">
+<link rel="canonical" href="https://my-toolkits.com/json-to-image/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="JSON to JPG / PNG: Image of JSON or Lottie Frame">
+<meta property="og:description" content="Convert JSON to a JPG or PNG image in your browser: a colour-coded picture of any JSON, or a rendered frame of a Lottie animation. Nothing uploaded.">
+<meta property="og:url" content="https://my-toolkits.com/json-to-image/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JSON to Image Converter", "url": "https://my-toolkits.com/json-to-image/", "description": "Convert JSON to a JPG or PNG image in your browser: a colour-coded picture of any JSON, or a rendered frame of a Lottie animation. Nothing uploaded.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert a JSON file to JPG?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the JSON or load the .json file, choose JPG and press Create image. Ordinary JSON becomes a colour-coded picture of the data; a Lottie animation becomes one rendered frame."}}, {"@type": "Question", "name": "Can I convert a Lottie JSON animation to a JPG or PNG?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tool recognises Lottie files and renders the frame you choose at the animation's own width and height. Use PNG to keep a transparent background."}}, {"@type": "Question", "name": "Why does my Lottie image have missing pictures?", "acceptedAnswer": {"@type": "Answer", "text": "Animations that reference external image URLs cannot be drawn into a downloadable canvas by the browser. Embed the images in the JSON (base64) or export them from After Effects as embedded assets."}}, {"@type": "Question", "name": "Is my JSON uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing and drawing happen in your browser. Nothing is sent to a server."}}, {"@type": "Question", "name": "Is there a size limit?", "acceptedAnswer": {"@type": "Answer", "text": "Very long JSON is cut off after 400 lines in the picture so the image stays readable; the note tells you when that happens. Lottie animations are limited to 4096 pixels on each side."}}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; JSON to JPG / PNG Converter</div>
+<h1 class="title">JSON to JPG / PNG Converter</h1>
+<div class="meta"><span>Data tool</span><span>Lottie support</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Convert JSON to JPG / PNG</h2>
+  <label for="jf">Load a .json file (optional)</label><input type="file" id="jf" accept=".json,application/json">
+  <label for="jin">JSON &mdash; regular data or a Lottie animation</label>
+  <textarea id="jin" rows="9" spellcheck="false">{
+  "name": "My ToolKit",
+  "tools": ["JSON Formatter", "JSON to CSV", "Image Compressor"],
+  "free": true,
+  "version": 2
+}</textarea>
+  <div class="row">
+    <div><label for="jfmt">Image format</label><select id="jfmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+    <div><label for="jframe">Lottie frame (Lottie files only)</label><input type="number" id="jframe" value="0" min="0"></div>
+  </div>
+  <button onclick="doJsonImg()">Create image</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+  <div id="lstage" style="position:absolute;left:-9999px;top:0"></div>
+</div>
+
+<article>
+<h2>Two different things people mean by "JSON to JPG"</h2>
+<p>JSON is text, so there is no single picture inside it. In practice the question means one of two things, and the tool detects which one you have:</p>
+<table class="spec"><thead><tr><th>Your JSON is&hellip;</th><th>What you get</th></tr></thead><tbody>
+<tr><td>A <strong>Lottie animation</strong> (exported from After Effects with Bodymovin, or downloaded from LottieFiles)</td><td>One frame of the animation rendered as a JPG or PNG at the animation's own size. Choose the frame number; 0 is the first frame.</td></tr>
+<tr><td><strong>Ordinary data</strong> (an API response, a config file, anything else)</td><td>A picture of the JSON, indented and colour-coded, ready to paste into a slide, a document, a ticket or a chat.</td></tr>
+</tbody></table>
+<h2>How Lottie files are recognised</h2>
+<p>A Lottie file is a JSON object with a frame rate (<code>fr</code>), in- and out-points (<code>ip</code>, <code>op</code>), a width and height (<code>w</code>, <code>h</code>) and a <code>layers</code> array. When those keys are present the file is rendered with lottie-web, the same open-source player used by our <a href="/lottie-player/">Lottie player</a>. Frames are counted from the animation's in-point; a 2-second animation at 30 fps has frames 0 to 59.</p>
+<p>Animations that load external images by URL may render without those images, because a browser will not paint cross-origin images into a downloadable canvas. Embedded (base64) images work.</p>
+<h2>JPG or PNG</h2>
+<p>Choose <strong>PNG</strong> to keep a transparent Lottie background or to keep code text perfectly sharp. Choose <strong>JPG</strong> for a smaller file; transparent areas become white. To shrink the result further, run it through the <a href="/image-compressor/">image compressor</a>.</p>
+<h2>Invalid JSON</h2>
+<p>If the text is not valid JSON the tool shows the parser's message and does not draw anything. The <a href="/json-formatter/">JSON formatter</a> points at the exact line and column of the error. Common causes are trailing commas, single quotes and comments, which JSON does not allow &mdash; see <a href="/blog/json-errors-explained/">JSON errors explained</a>.</p>
+<h2>Private</h2>
+<p>The JSON is parsed and drawn in your browser. Nothing is uploaded, so API responses with tokens or customer data stay on your machine &mdash; but check the image itself for secrets before you share it.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I convert a JSON file to JPG?</h3>
+<p>Paste the JSON or load the .json file, choose JPG and press Create image. Ordinary JSON becomes a colour-coded picture of the data; a Lottie animation becomes one rendered frame.</p>
+<h3>Can I convert a Lottie JSON animation to a JPG or PNG?</h3>
+<p>Yes. The tool recognises Lottie files and renders the frame you choose at the animation&#x27;s own width and height. Use PNG to keep a transparent background.</p>
+<h3>Why does my Lottie image have missing pictures?</h3>
+<p>Animations that reference external image URLs cannot be drawn into a downloadable canvas by the browser. Embed the images in the JSON (base64) or export them from After Effects as embedded assets.</p>
+<h3>Is my JSON uploaded?</h3>
+<p>No. Parsing and drawing happen in your browser. Nothing is sent to a server.</p>
+<h3>Is there a size limit?</h3>
+<p>Very long JSON is cut off after 400 lines in the picture so the image stays readable; the note tells you when that happens. Lottie animations are limited to 4096 pixels on each side.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/lottie-player/">Lottie Player</a> &mdash; Preview and inspect Lottie animations</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p><p><a href="/json-to-csv/">JSON to CSV Converter</a> &mdash; Turn JSON into a spreadsheet</p><p><a href="/image-compressor/">Image Compressor</a> &mdash; Shrink the image you just made</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+<script>
+function tOut(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+function tSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
+function tEsc(s){return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+var tUrl=null;
+function tDownload(blob,name,grid,note){
+  if(tUrl)URL.revokeObjectURL(tUrl);
+  tUrl=URL.createObjectURL(blob);
+  tOut('<a id="dl" href="'+tUrl+'" download="'+tEsc(name)+'" style="color:#fff;font-weight:700">Download '+tEsc(name)+'</a>',grid,note);
+}
+function toBlobP(c,fmt,q){return new Promise(function(res){c.toBlob(res,fmt,q);});}
+
+document.getElementById('jf').addEventListener('change',function(){var f=this.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){document.getElementById('jin').value=r.result;};r.readAsText(f);});
+function isLottie(o){return o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.fr==='number'&&typeof o.w==='number'&&typeof o.h==='number'&&Array.isArray(o.layers)&&'ip' in o&&'op' in o;}
+function jsonLines(o){
+  var s=JSON.stringify(o,null,2), out=[];
+  s.split('\n').forEach(function(line){
+    var toks=[], re=/("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|\b(true|false|null)\b|([{}\[\],:])|(\s+)/g, m, last=0;
+    while((m=re.exec(line))){
+      if(m.index>last)toks.push(['p',line.slice(last,m.index)]);
+      if(m[1]){toks.push([m[2]?'k':'s',m[1]]);if(m[2])toks.push(['p',m[2]]);}
+      else if(m[3])toks.push(['n',m[3]]); else if(m[4])toks.push(['b',m[4]]); else toks.push(['p',m[0]]);
+      last=re.lastIndex;}
+    if(last<line.length)toks.push(['p',line.slice(last)]);
+    out.push(toks);});
+  return out;}
+var COL={k:'#9cdcfe',s:'#ce9178',n:'#b5cea8',b:'#569cd6',p:'#d4d4d4'};
+async function drawJson(o,fmt){
+  var lines=jsonLines(o), cut=false; if(lines.length>400){lines=lines.slice(0,400);cut=true;}
+  var fs=16,lh=24,pad=28,font=fs+'px "JetBrains Mono", Menlo, Consolas, monospace';
+  var c=document.createElement('canvas'),x=c.getContext('2d');x.font=font;
+  var maxw=0;lines.forEach(function(t){var w=x.measureText(t.map(function(z){return z[1];}).join('')).width;if(w>maxw)maxw=w;});
+  var W=Math.min(4096,Math.ceil(maxw)+pad*2+48),H=lines.length*lh+pad*2;
+  c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#1e1e1e';x.fillRect(0,0,W,H);x.font=font;x.textBaseline='top';
+  lines.forEach(function(t,i){var y=pad+i*lh;x.fillStyle='#6e7681';x.fillText(String(i+1).padStart(3,' '),pad-16,y);
+    var xx=pad+40;t.forEach(function(z){x.fillStyle=COL[z[0]];x.fillText(z[1],xx,y);xx+=x.measureText(z[1]).width;});});
+  var b=await toBlobP(c,fmt,0.92);
+  return {b:b,w:W,h:H,cut:cut,n:lines.length};}
+function renderLottie(o,frame){return new Promise(function(res,rej){
+  if(!window.lottie){rej('The Lottie renderer did not load. Check your connection and reload the page.');return;}
+  var W=Math.round(o.w),H=Math.round(o.h);
+  if(W<1||H<1||W>4096||H>4096){rej('Animation size '+W+'×'+H+' is outside 1–4096 px.');return;}
+  var total=Math.max(1,Math.round(o.op-o.ip));
+  if(frame<0||frame>=total){rej('Frame must be between 0 and '+(total-1)+' for this animation.');return;}
+  var st=document.getElementById('lstage');st.innerHTML='';
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var a;try{a=lottie.loadAnimation({renderer:'canvas',loop:false,autoplay:false,animationData:JSON.parse(JSON.stringify(o)),
+    rendererSettings:{context:c.getContext('2d'),clearCanvas:true,preserveAspectRatio:'xMidYMid meet'}});}catch(e){rej('lottie-web could not read this animation: '+e.message);return;}
+  var done=false;function go(){if(done)return;done=true;try{a.goToAndStop(frame,true);}catch(e){a.destroy();rej('Could not render that frame: '+e.message);return;}
+    setTimeout(function(){a.destroy();res({c:c,W:W,H:H,total:total});},60);}
+  a.addEventListener('DOMLoaded',go);setTimeout(go,1500);});}
+async function doJsonImg(){
+  var txt=document.getElementById('jin').value.trim(),fmt=document.getElementById('jfmt').value;
+  if(!txt){tOut('Paste some JSON or load a .json file first.',[],'',true);return;}
+  var o;try{o=JSON.parse(txt);}catch(e){tOut('This is not valid JSON.',[],tEsc(e.message)+' &mdash; the <a href="/json-formatter/" style="color:inherit">JSON formatter</a> shows the exact position.',true);return;}
+  var ext=fmt==='image/png'?'png':'jpg';
+  if(isLottie(o)){
+    var fr=parseInt(document.getElementById('jframe').value,10)||0, r;
+    try{r=await renderLottie(o,fr);}catch(msg){tOut(tEsc(msg),[],'',true);return;}
+    var out=r.c;
+    if(fmt==='image/jpeg'){out=document.createElement('canvas');out.width=r.W;out.height=r.H;var x=out.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,r.W,r.H);x.drawImage(r.c,0,0);}
+    var b;try{b=await toBlobP(out,fmt,0.92);}catch(e){b=null;}
+    if(!b){tOut('The browser refused to export this frame.',[],'This happens when the animation loads images from another website.',true);return;}
+    tDownload(b,(o.nm?String(o.nm).replace(/[^\w.-]+/g,'-').slice(0,40):'lottie')+'-frame-'+fr+'.'+ext,
+      [['Detected','Lottie animation'],['Size',r.W+' × '+r.H],['Frame',fr+' of '+(r.total-1)],['File',tSize(b.size)]],
+      'Frame rate '+o.fr+' fps, so frame '+fr+' is at '+(fr/o.fr).toFixed(2)+' s. Rendered on your device with lottie-web.'+(fmt==='image/jpeg'?' Transparent areas were filled with white.':''));
+  }else{
+    var j=await drawJson(o,fmt);
+    tDownload(j.b,'json.'+ext,[['Detected','JSON data'],['Size',j.w+' × '+j.h],['Lines',j.n],['File',tSize(j.b.size)]],
+      (j.cut?'Only the first 400 lines are shown in the image. ':'')+'Drawn on your device; nothing was uploaded.');
+  }
+}
+</script>
+</body></html>
+

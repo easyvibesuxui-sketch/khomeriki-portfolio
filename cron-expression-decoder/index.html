@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1B44C4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<title>Cron Expression Decoder — Read Cron Schedules in Plain English</title>
+<meta name="description" content="Free cron expression decoder. Translate a cron schedule into plain English and see when it will next run.">
+<link rel="canonical" href="https://my-toolkits.com/cron-expression-decoder/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Cron Expression Decoder — Read Cron Schedules in Plain English">
+<meta property="og:description" content="Free cron expression decoder. Translate a cron schedule into plain English and see when it will next run.">
+<meta property="og:url" content="https://my-toolkits.com/cron-expression-decoder/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Decode a cron expression", "url": "https://my-toolkits.com/cron-expression-decoder", "description": "Free cron expression decoder. Translate a cron schedule into plain English and see when it will next run.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do the five fields in cron mean?", "acceptedAnswer": {"@type": "Answer", "text": "Minute, hour, day of month, month, and day of week, in that order. Day of week uses 0 for Sunday, with many implementations also accepting 7."}}, {"@type": "Question", "name": "Why does my Friday the 13th cron job run every Friday?", "acceptedAnswer": {"@type": "Answer", "text": "When both day-of-month and day-of-week are restricted, most cron implementations treat them as OR rather than AND. So 0 0 13 * 5 runs on the 13th and also every Friday."}}, {"@type": "Question", "name": "Does */20 mean every 20 minutes?", "acceptedAnswer": {"@type": "Answer", "text": "It means minutes 0, 20, and 40 of each hour, anchored to the top of the hour rather than to when the job last ran. The distinction matters at hour boundaries."}}, {"@type": "Question", "name": "How should I handle daylight saving in cron?", "acceptedAnswer": {"@type": "Answer", "text": "Run cron in UTC and handle local time in the application. A job scheduled during the transition window may be skipped or run twice, and behaviour differs between implementations."}}]}</script>
+<style>:root{
+--blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
+--cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
+--ink:#16161A;--ink-2:#4A4A52;--ink-3:#7D7A72;
+--orange:#E8552A;--grid:rgba(22,22,26,.075);
+--bg:#EDE4CE;--surface:#FDFCF8;--text:#16161A;--text-2:#4A4A52;--text-3:#7D7A72;
+--border:#DFD3B6;--blue-lt:#E4EAFB;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--body:"Hanken Grotesk",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);font-family:var(--body);color:var(--ink);
+font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* the cream sheet every page sits on */
+header,main,footer{max-width:1180px;margin-left:auto;margin-right:auto;background:var(--cream);
+position:relative}
+header{border-radius:12px 12px 0 0;border:1.5px solid var(--ink);border-bottom:none;padding:0}
+main{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+padding:30px 40px 44px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:13px 13px}
+footer{border-radius:0 0 12px 12px;border:1.5px solid var(--ink);border-top:none;
+padding:24px 40px 28px;font-size:13px;color:var(--ink-2)}
+/* NOT a bare .wrap rule: <main class="wrap"> means a class selector would beat
+   the `main` rule above and knock the sheet out of alignment. Scope it. */
+header>.wrap,footer>.wrap{max-width:100%;margin:0}
+
+/* masthead */
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:16px 40px;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.025em;
+color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.logo:hover{text-decoration:none}
+nav a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+letter-spacing:.01em}
+nav a:hover{color:var(--blue);text-decoration:none}
+header .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header nav .nl{font-size:12.5px;font-weight:600;color:var(--ink)}
+header nav .nl.on{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* breadcrumb + page head */
+.bc{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-3);margin-bottom:16px}
+.bc a{color:var(--ink-3)}
+h1.title,.pagehero h1{font-family:var(--disp);font-weight:800;
+font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.035em;
+color:var(--ink);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;background:var(--paper)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 26px;max-width:66ch}
+
+/* the tool panel */
+.tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:24px 0;box-shadow:5px 5px 0 var(--blue)}
+.tool label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:8px}
+.tool textarea,.tool input{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;
+padding:11px 12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);
+background:#fff}
+.tool textarea{min-height:130px;resize:vertical}
+.tool textarea:focus,.tool input:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.tool button{padding:11px 18px;border:1.5px solid var(--ink);border-radius:6px;
+background:var(--blue);color:#fff;font-family:var(--body);font-size:13px;font-weight:600;
+cursor:pointer;transition:background .16s,transform .12s}
+.tool button:hover{background:var(--blue-deep)}
+.tool button:active{transform:translateY(1px)}
+.tool button.sec{background:#fff;color:var(--ink)}
+.tool button.sec:hover{background:var(--cream)}
+.tool .err,.tool .ok{margin-top:12px;padding:11px 13px;border-radius:6px;
+font-family:var(--mono);font-size:12px;line-height:1.55}
+.tool .err{background:#FDECE7;border:1.5px solid var(--orange);color:#8C2F12}
+.tool .ok{background:#E4EAFB;border:1.5px solid var(--blue);color:var(--blue-deep)}
+.tool .out{margin-top:13px}
+.tool pre{margin:0;background:#0F1733;color:#C9D6FF;border:1.5px solid var(--ink);
+border-radius:6px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.65;
+overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.tool code.ua{font-family:var(--mono);font-size:12px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px;word-break:break-all}
+.tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+gap:1px;background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;
+overflow:hidden;margin-top:14px}
+.tool .stat{background:var(--paper);padding:13px 12px}
+.tool .stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.tool .stat b{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.tool table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tool td{padding:9px 10px;border-bottom:1px solid var(--cream-2)}
+.tool td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+text-transform:uppercase;letter-spacing:.07em;width:42%}
+
+/* article body */
+article{max-width:70ch}
+article h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.6vw,27px);
+letter-spacing:-.025em;line-height:1.18;margin:36px 0 12px;color:var(--ink)}
+article h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.015em;
+margin:26px 0 9px}
+article p{margin:0 0 15px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+article li{margin-bottom:7px}
+article strong{color:var(--ink);font-weight:600}
+article code{font-family:var(--mono);font-size:12.5px;background:var(--cream);
+border:1px solid var(--cream-2);border-radius:4px;padding:2px 5px}
+article blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--blue);
+background:var(--paper);color:var(--ink-2);font-size:15px}
+
+/* spec table */
+.spec{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--cream-2)}
+.spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);font-weight:500;background:var(--cream)}
+
+/* related / tool cards */
+.related{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.related h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.025em;
+margin:0 0 18px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.rc{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.rc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.rc h3{font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.018em;
+margin:0 0 7px;line-height:1.22}
+.rc p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.rc .rt{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.tagpill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);border:1px solid var(--cream-2);
+border-radius:3px;padding:4px 7px;margin:0 6px 6px 0;background:var(--paper)}
+
+/* blog list */
+.blist{display:grid;gap:13px;margin-top:22px}
+.bcard{display:block;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:18px 20px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--ink);
+transition:transform .16s,box-shadow .16s}
+.bcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue);text-decoration:none}
+.bcard h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;
+margin:0 0 7px;line-height:1.22}
+.bcard p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.bcard .bm,.bcard .em,.bcard .rt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+text-transform:uppercase;color:var(--ink-3);display:inline-block;margin-top:10px;margin-right:10px}
+.bcard .rt{color:var(--blue)}
+
+/* CTAs */
+.cta,.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:32px 0;color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+.cta-t,.toolcta h2{font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;margin:0 0 8px;color:var(--cream)}
+.cta-t span{color:#fff}
+.toolcta p,.cta p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(237,228,206,.86)}
+.cta a.btn,.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;
+font-family:var(--body);font-size:13.5px;font-weight:600;text-decoration:none;
+transition:transform .14s}
+.cta a.btn:hover,.toolcta a:hover{transform:translateY(-1px);text-decoration:none}
+
+.adwrap{margin:30px 0;min-height:1px}
+
+/* footer */
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+padding:0 0 12px;border-bottom:1px solid var(--cream-2)}
+footer a{color:var(--ink);font-size:12.5px;font-weight:500;margin-right:16px}
+footer a:hover{color:var(--blue)}
+footer .cp{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+.ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
+margin-top:12px;max-width:70ch;letter-spacing:.02em}
+
+@media(max-width:820px){
+body{padding:10px}
+header .wrap{padding:14px 20px;gap:12px}
+header nav,header .nav-links{gap:14px}
+main{padding:24px 20px 34px}
+footer{padding:20px 20px 24px}
+.rg{grid-template-columns:1fr}
+.tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>
+.toolcta{background:var(--blue);border:1.5px solid var(--ink);border-radius:9px;
+padding:24px 26px;margin:28px 0;text-align:left;box-shadow:5px 5px 0 var(--ink)}
+.toolcta h2{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:21px;
+letter-spacing:-.025em;color:var(--cream)}
+.toolcta p{margin:0 0 16px;color:rgba(237,228,206,.86);font-size:14.5px;line-height:1.6}
+.toolcta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);
+color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
+border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
+.toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
+border:1.5px solid var(--ink);background:var(--paper)}
+.spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
+.spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
+letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+</style>
+<style>
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;
+margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select,.tk textarea{width:100%;padding:11px 12px;
+border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;
+font-family:var(--body);background:#fff;color:var(--ink)}
+.tk textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:100px;
+line-height:1.6}
+.tk input:focus,.tk select:focus,.tk textarea:focus{outline:none;border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;
+border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;
+font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep);opacity:1}
+.tk button:active{transform:translateY(1px)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;
+padding:15px 17px;font-family:var(--mono);font-size:14.5px;color:#C9D6FF;
+word-break:break-all;white-space:pre-wrap;line-height:1.6}
+.tk .grid{display:flex;gap:1px;flex-wrap:wrap;margin-top:13px;
+background:var(--cream-2);border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden}
+.tk .grid div{flex:1;min-width:120px;background:var(--paper);border:0;border-radius:0;
+padding:12px 13px}
+.tk .grid .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;
+letter-spacing:.13em;color:var(--ink-3);margin-bottom:5px}
+.tk .grid .v{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);
+word-break:break-all;letter-spacing:-.015em}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
+background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
+padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="bc"><a href="/">Home</a> &rsaquo; Cron Expression Decoder</div>
+<h1 class="title">Cron Expression Decoder</h1>
+<div class="meta"><span>DevOps tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+
+<div class="tk">
+  <h2>Decode a cron expression</h2>
+  <label for="cron">Cron expression</label><input type="text" id="cron" value="0 3 * * 1" placeholder="e.g. */15 * * * *">
+  <button onclick="doCron()">Decode</button>
+  <div class="out" id="out">
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<article>
+<h2>The five fields</h2>
+<p>A standard cron expression has five space-separated fields, in this order:</p>
+<p><code>minute hour day-of-month month day-of-week</code></p>
+<ul><li><strong>Minute</strong> &mdash; 0 to 59</li><li><strong>Hour</strong> &mdash; 0 to 23</li><li><strong>Day of month</strong> &mdash; 1 to 31</li><li><strong>Month</strong> &mdash; 1 to 12</li><li><strong>Day of week</strong> &mdash; 0 to 6, where 0 is Sunday (many implementations also accept 7 for Sunday)</li></ul>
+<p>So <code>0 3 * * 1</code> means minute 0, hour 3, any day of month, any month, Monday &mdash; 3:00am every Monday.</p>
+<h2>The operators</h2>
+<ul><li><code>*</code> &mdash; every value in the field</li><li><code>,</code> &mdash; a list, as in <code>1,15,30</code></li><li><code>-</code> &mdash; a range, as in <code>9-17</code></li><li><code>/</code> &mdash; a step, as in <code>*/15</code> for every 15 units</li></ul>
+<p>Steps combine with ranges: <code>0-30/10</code> means minutes 0, 10, 20, and 30.</p>
+<p>A common misreading is that <code>*/20</code> in the minute field means &ldquo;every 20 minutes&rdquo; in a rolling sense. It does not &mdash; it means minutes 0, 20, and 40 of each hour, anchored to the top of the hour rather than to when the job was last run.</p>
+<h2>The day-of-month and day-of-week trap</h2>
+<p>This is the single most confusing behaviour in cron, and it catches experienced engineers.</p>
+<p>When <strong>both</strong> the day-of-month and day-of-week fields are restricted (neither is <code>*</code>), most cron implementations treat them as <strong>OR</strong>, not AND.</p>
+<p>So <code>0 0 13 * 5</code> does not mean &ldquo;midnight on Friday the 13th&rdquo;. It means &ldquo;midnight on the 13th of any month, <em>and also</em> midnight every Friday&rdquo; &mdash; which is a great deal more often than intended.</p>
+<p>When only one of the two is restricted, the behaviour is intuitive. The OR applies only when both are set. There is no portable way to express AND in standard cron; it usually has to be handled with a condition inside the job itself.</p>
+<h2>Time zones and daylight saving</h2>
+<p>Cron runs in the system's local time zone unless configured otherwise, which produces two predictable failures twice a year.</p>
+<p>On <strong>spring forward</strong>, an hour is skipped. A job scheduled at 2:30am on that day simply does not run. On <strong>autumn back</strong>, an hour repeats, so a 1:30am job may run twice.</p>
+<p>Some implementations attempt to compensate, and behaviour differs between them &mdash; which makes this hard to reason about portably.</p>
+<p>The robust approach is to <strong>run cron in UTC</strong> and handle any local-time presentation inside the application. Where a job must run at a specific local time, schedule it outside the 1am&ndash;3am window where transitions occur.</p>
+<p>Jobs should also be <strong>idempotent</strong> where possible, so running twice is harmless. That removes an entire class of problem rather than working around it.</p>
+<h2>Special strings and extensions</h2>
+<p>Most implementations accept convenience shorthands: <code>@yearly</code>, <code>@monthly</code>, <code>@weekly</code>, <code>@daily</code>, <code>@hourly</code>, and <code>@reboot</code>.</p>
+<p>Extended syntaxes add fields and operators. Quartz, used widely in the Java ecosystem, adds a seconds field at the front and an optional year at the end, plus <code>L</code> for last, <code>W</code> for nearest weekday, and <code>#</code> for &ldquo;nth weekday of the month&rdquo;. AWS EventBridge uses a six-field format with its own rules and requires <code>?</code> in one of the day fields.</p>
+<p>These are not interchangeable. An expression copied from one system frequently means something different or is rejected outright on another &mdash; always check which dialect your scheduler expects.</p>
+<h2>Frequently asked questions</h2>
+<h3>What do the five fields in cron mean?</h3>
+<p>Minute, hour, day of month, month, and day of week, in that order. Day of week uses 0 for Sunday, with many implementations also accepting 7.</p>
+<h3>Why does my Friday the 13th cron job run every Friday?</h3>
+<p>When both day-of-month and day-of-week are restricted, most cron implementations treat them as OR rather than AND. So 0 0 13 * 5 runs on the 13th and also every Friday.</p>
+<h3>Does */20 mean every 20 minutes?</h3>
+<p>It means minutes 0, 20, and 40 of each hour, anchored to the top of the hour rather than to when the job last ran. The distinction matters at hour boundaries.</p>
+<h3>How should I handle daylight saving in cron?</h3>
+<p>Run cron in UTC and handle local time in the application. A job scheduled during the transition window may be skipped or run twice, and behaviour differs between implementations.</p>
+</article>
+<div class="related"><h2>Related tools</h2><p><a href="/unix-timestamp-converter/">Timestamp Converter</a> &mdash; Unix time to readable dates</p><p><a href="/duration-calculator/">Duration Calculator</a> &mdash; Time between two dates</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p><p><a href="/subnet-calculator/">Subnet Calculator</a> &mdash; CIDR ranges and host counts</p></div>
+</main>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+</body></html>
+<script>
+function $g(id){var e=document.getElementById(id);return e?e.value:'';}
+function $n(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function out(big,grid,note,isErr){
+  document.getElementById('out').className='out on';
+  var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
+  document.getElementById('grid').innerHTML=(grid||[]).map(function(x){
+    return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
+  document.getElementById('note').innerHTML=note||'';
+}
+
+var DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function expand(f,min,max){
+  if(f==='*')return null;
+  var out=[];
+  f.split(',').forEach(function(part){
+    var step=1,body=part;
+    if(part.indexOf('/')>-1){var s=part.split('/');body=s[0];step=parseInt(s[1])||1;}
+    var lo,hi;
+    if(body==='*'){lo=min;hi=max;}
+    else if(body.indexOf('-')>-1){var r=body.split('-');lo=parseInt(r[0]);hi=parseInt(r[1]);}
+    else {lo=hi=parseInt(body);}
+    if(isNaN(lo)||isNaN(hi))throw new Error('bad field: '+part);
+    for(var i=lo;i<=hi;i+=step)if(i>=min&&i<=max)out.push(i);
+  });
+  return out.sort(function(a,b){return a-b;});
+}
+function listTxt(a,fmt){
+  if(!a)return null;
+  var s=a.map(fmt||function(x){return x;});
+  if(s.length===1)return s[0];
+  if(s.length===2)return s[0]+' and '+s[1];
+  if(s.length>6)return s.length+' values';
+  return s.slice(0,-1).join(', ')+' and '+s[s.length-1];
+}
+function doCron(){
+  var v=$g('cron').trim().replace(/\s+/g,' ');
+  var shorthand={'@yearly':'0 0 1 1 *','@annually':'0 0 1 1 *','@monthly':'0 0 1 * *',
+    '@weekly':'0 0 * * 0','@daily':'0 0 * * *','@midnight':'0 0 * * *','@hourly':'0 * * * *'};
+  if(shorthand[v.toLowerCase()])v=shorthand[v.toLowerCase()];
+  if(v.toLowerCase()==='@reboot'){
+    out('At system startup',[['Type','@reboot'],['Runs','once per boot']],
+      'The @reboot shorthand runs the job once when the system starts, not on any schedule.');
+    return;
+  }
+  var f=v.split(' ');
+  if(f.length!==5){
+    out('Expected 5 fields, found '+f.length+'.',[],
+      'Standard cron is <code>minute hour day-of-month month day-of-week</code>. '+
+      'Six-field formats (Quartz, AWS EventBridge) use a different dialect.',true);
+    return;
+  }
+  var mins,hrs,dom,mon,dow;
+  try{
+    mins=expand(f[0],0,59); hrs=expand(f[1],0,23); dom=expand(f[2],1,31);
+    mon=expand(f[3],1,12); dow=expand(f[4],0,7);
+    if(dow)dow=dow.map(function(d){return d===7?0:d;}).filter(function(d,i,a){return a.indexOf(d)===i;}).sort();
+  }catch(e){ out('Could not parse: '+e.message,[],'Check the field values and operators.',true); return; }
+  var parts=[];
+  if(!mins&&!hrs)parts.push('Every minute');
+  else if(!hrs)parts.push('At minute '+listTxt(mins)+' of every hour');
+  else if(!mins)parts.push('Every minute during hour '+listTxt(hrs));
+  else {
+    var times=[];
+    hrs.forEach(function(h){ mins.forEach(function(m){
+      if(times.length<8)times.push(String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')); }); });
+    parts.push('At '+(times.length<8?times.join(', '):times.slice(0,6).join(', ')+' and more'));
+  }
+  var dayBits=[];
+  if(dow)dayBits.push('on '+listTxt(dow,function(d){return DOW[d];}));
+  if(dom)dayBits.push('on day '+listTxt(dom)+' of the month');
+  if(dayBits.length===2)parts.push(dayBits.join(' <strong>OR</strong> '));
+  else if(dayBits.length===1)parts.push(dayBits[0]);
+  else parts.push('every day');
+  if(mon)parts.push('in '+listTxt(mon,function(m){return MON[m-1];}));
+  var perDay=(mins?mins.length:60)*(hrs?hrs.length:24);
+  var note='';
+  if(dom&&dow){
+    note+='<strong style="color:#c0392b">Warning: both day-of-month and day-of-week are restricted.</strong> '+
+      'Most cron implementations treat these as <strong>OR</strong>, not AND &mdash; so this runs on the specified '+
+      'days of the month <em>and also</em> on the specified weekdays, which is usually far more often than intended. ';
+  }
+  note+='This fires roughly <strong>'+perDay+' time'+(perDay===1?'':'s')+' per matching day</strong>. ';
+  note+='Cron runs in the system time zone unless configured otherwise &mdash; <strong>run it in UTC</strong> where you can, '+
+    'since jobs scheduled between 1am and 3am can be skipped or run twice at daylight saving transitions. '+
+    'Making jobs idempotent removes that whole class of problem.';
+  out(parts.join(', ').replace(/^./,function(c){return c.toUpperCase();}),
+    [['Minute',f[0]],['Hour',f[1]],['Day of month',f[2]],['Month',f[3]],['Day of week',f[4]],
+     ['Runs/day','~'+perDay]],note);
+}
+</script>
+</body></html>
