@@ -211,31 +211,15 @@ footer{padding:20px 20px 24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 </head>
 <body>
-<header>
-  <nav>
-    <a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a>
-    <div class="nav-links">
-      <a class="nl" href="/">My Tools</a>
-      <a class="nl" href="/#blog">My Blog</a>
-      <a class="nl on" href="/about/">About</a>
-      <a class="nl" href="/privacy/">Privacy</a>
-      <a class="nl" href="/contact/">Contact</a>
-    </div>
-  </nav>
-</header>
+<header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
 
-<main>
-  <nav class="bc" aria-label="Breadcrumb">
-    <a href="/">My ToolKit</a>
-    <span>›</span>
-    <span>About</span>
-  </nav>
+<main class="wrap">
+  <div class="bc"><a href="/">Home</a> &rsaquo; About</div>
 
-  <h1 class="ttl">About My ToolKit</h1>
-  <p class="sub">Why I built these tools, how they work, and what I promise you.</p>
+  <h1 class="title">About My ToolKit</h1>
+  <p class="lead">Why I built these tools, how they work, and what I promise you.</p>
 
-  <div class="pw">
-    <div class="prose">
+  <article>
       <h2>Why I built this</h2>
       <p>I got frustrated. Every time I needed to format a JSON file or convert an iPhone photo, I ended up on some sketchy site that either wanted my email, showed me twenty ads, or uploaded my files to a server I knew nothing about. So I built my own tools — clean, fast, private — and decided to share them.</p>
 
@@ -250,21 +234,10 @@ footer{padding:20px 20px 24px}
 
       <h2>How I keep the lights on</h2>
       <p>My ToolKit is supported by Google AdSense display ads. Ads load asynchronously and never slow my tools. I don't sell your data, show popups, or use autoplay video ads. It's a fair exchange — a small amount of ad real estate in return for completely free tools.</p>
-    </div>
-  </div>
+    </article>
 </main>
 
-<footer>
-  <div class="fi">
-    <a class="fl2" href="/">My&nbsp;Tool<span>Kit</span></a>
-    <div class="fls">
-      <a href="/about/">About</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/contact/">Contact</a>
-    </div>
-    <span class="fc">© 2026 My ToolKit</span>
-  </div>
-<div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+<footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
 
 </body>
 </html>
