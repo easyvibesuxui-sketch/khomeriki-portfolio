@@ -475,7 +475,6 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
           <button class="lang-opt" onclick="setLang('nl')" role="menuitem"><span class="lf">🇳🇱</span><span class="ln">Nederlands</span><span class="lc">NL</span></button>
           <button class="lang-opt" onclick="setLang('pt')" role="menuitem"><span class="lf">🇵🇹</span><span class="ln">Português</span><span class="lc">PT</span></button>
         </div>
-        <div class="lang-detecting" id="langDetectNote">Auto-detected from your location</div>
       </div>
     </div>
   </nav>
@@ -884,16 +883,16 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
 <!-- ═══ CONTACT ═══ -->
 <section class="page" id="page-contact" itemscope itemtype="https://schema.org/ContactPage">
   <h2 class="ttl" style="margin-bottom:8px">Contact Me</h2>
-  <p style="color:var(--text-2);font-size:15px;font-weight:300;margin-bottom:32px">Business inquiries, ad placements, partnerships, and bug reports.</p>
+  <p style="color:var(--text-2);font-size:15px;font-weight:300;margin-bottom:32px">Business inquiries, ad placements, partnerships, and bug reports. Email me at <a href="mailto:admin@my-toolkits.com">admin@my-toolkits.com</a> or use the form below.</p>
   <div style="max-width:520px">
     <div class="tb">
       <div style="display:flex;flex-direction:column;gap:18px">
         <div><label for="cn" data-i18n="con_name">Name</label><input type="text" id="cn" data-i18n-placeholder="con_name_ph" placeholder="Your full name"></div>
         <div><label for="ce" data-i18n="con_email">Email</label><input type="email" id="ce" placeholder="you@example.com"></div>
         <div><label for="cs" data-i18n="con_subj">Subject</label><select id="cs"><option>Business inquiry</option><option>Advertising / Sponsorship</option><option>Bug report</option><option>Partnership</option><option>Feature request</option><option>Other</option></select></div>
-        <div><label for="cm" data-i18n="con_msg">Message</label><textarea id="cm" rows="5" data-i18n-placeholder="con_msg_ph" placeholder="Describe your inquiry…"></textarea></div>
+        <div><label for="cm" data-i18n="con_msg">Message</label><textarea id="cm" rows="5" data-i18n-placeholder="con_msg_ph" placeholder="Describe your inquiry…" required></textarea></div>
         <button class="btn btn-p" onclick="doContact()" style="align-self:flex-start" data-i18n="con_send">Send message</button>
-        <div id="c-al" class="al al-ok" style="display:none" data-i18n="con_thanks">✓ Message received — I'll reply within 2 business days.</div>
+        <div id="c-al" class="al al-ok" style="display:none" role="status" data-i18n="con_thanks">Your email app will open with the message ready to send. If it doesn't, email admin@my-toolkits.com.</div>
       </div>
     </div>
   </div>
@@ -947,7 +946,7 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
 <footer>
   <div class="fi">
     <div class="fl2" onclick="goTo('home')">My&nbsp;Tool<span>Kit</span></div>
-    <div class="fls"><a href="/blog/" style="font-size:13px;color:var(--text-3);text-decoration:none">My Blog</a><button onclick="goTo('about')" data-i18n="nav_about">About</button><button onclick="goTo('privacy')" data-i18n="nav_privacy">Privacy Policy</button><a href="/terms/" style="font-size:13px;color:var(--text-3);text-decoration:none;background:none;border:none;cursor:pointer;padding:0">Terms</a><button onclick="goTo('contact')" data-i18n="nav_contact">Contact</button></div>
+    <div class="fls"><a href="/blog/" style="font-size:13px;color:var(--text-3);text-decoration:none">My Blog</a><button onclick="goTo('about')" data-i18n="nav_about">About</button><button onclick="goTo('privacy')" data-i18n="foot_privacy">Privacy Policy</button><a href="/terms/" style="font-size:13px;color:var(--text-3);text-decoration:none;background:none;border:none;cursor:pointer;padding:0">Terms</a><button onclick="goTo('contact')" data-i18n="nav_contact">Contact</button></div>
     <div class="fc">© 2026 ToolKit · My tools run on your device — your data stays with you.</div>
   </div>
 <div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
@@ -959,32 +958,33 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
 // ══════════════════════════════════════
 const LANGS = {
   en:{flag:'🇺🇸',code:'EN',dir:'ltr',
+    foot_privacy:"Privacy Policy",
     hero_h1:'My browser tools,<br>yours to&nbsp;use free.',
-    hero_p:'Five utilities I built for myself — and now sharing with the world. No account, no upload, no nonsense.',
-    nav_tools:'My Tools',nav_about:'About',nav_privacy:'Privacy',nav_contact:'Contact',
+    hero_p:"Five utilities I built for myself — and decided to share. No account. No upload. No tracking. Everything runs right here in your browser, on your device.",
+    nav_tools:'My Tools',nav_about:'About',nav_privacy:"Privacy",nav_contact:'Contact',
     bc_home:'My ToolKit',
-    trust_1:'No login required',trust_2:'100% client-side',trust_3:'Your data stays with you',trust_4:'Free · No limits',
+    trust_1:"No login, ever",trust_2:"Runs on your device",trust_3:"Zero file uploads",trust_4:"Free · No usage limits",
     search_placeholder:'Search my tools — try "JSON" or "iPhone photo"…',
-    card_ip_title:'My IP Lookup',card_ip_desc:'Find your public IP, ISP, city, and network details instantly.',
-    card_json_title:'My JSON Formatter',card_json_desc:'Let me clean that up for you. Format, validate, or minify any JSON.',
-    card_heic_title:'My HEIC Converter',card_heic_desc:'Convert your iPhone photos to JPG or PNG instantly. No upload.',
-    card_lottie_title:'My Lottie Player',card_lottie_desc:'Preview Lottie JSON animations. Edit speed, colors, and export.',
-    card_wc_title:'My Word Counter',card_wc_desc:'Count your words, characters, and sentences. Get reading time.',
-    home_seo_h2:'My free browser tools — no account needed',
-    home_seo_p1:"I built ToolKit because I was tired of needing a subscription just to format a JSON file or convert an iPhone photo. Everything runs in your browser.",
-    faq1_q:'What can I do with my ToolKit?',faq1_a:'Format JSON, convert HEIC photos, look up IP addresses, preview Lottie animations, and count words.',
-    faq2_q:'Are my files safe?',faq2_a:'Yes — all processing is in your browser. Nothing is uploaded to any server.',
-    faq3_q:'Is there a cost?',faq3_a:'Completely free. No account, no sign-up, no limits.',
+    card_ip_title:'My IP Lookup',card_ip_desc:"One click — instantly see your public IP, ISP, city, timezone, and ASN. Paste any IP to look it up too.",
+    card_json_title:'My JSON Formatter',card_json_desc:"Paste any messy JSON — I'll format it, validate it, and highlight every error. Minify mode included.",
+    card_heic_title:'My HEIC Converter',card_heic_desc:"iPhone photos stuck in HEIC? Drop them here — converted to JPG or PNG in your browser. Zero upload.",
+    card_lottie_title:'My Lottie Player',card_lottie_desc:"Preview any Lottie JSON animation, scrub frames, swap colors live, and export your modified file.",
+    card_wc_title:'My Word Counter',card_wc_desc:"Words, characters, sentences, reading time, speaking time, top keywords — all live as you type.",
+    home_seo_h2:"My free browser tools — built out of frustration",
+    home_seo_p1:"I built ToolKit because I was sick of hitting paywalls for things that should take 5 seconds — formatting a JSON blob, converting an iPhone photo, or checking my public IP. Every tool here runs 100% in your browser. Nothing touches my servers. Nothing touches anyone's servers. Your data is yours.",
+    faq1_q:"What exactly can I do with my ToolKit?",faq1_a:"Five things: (1) Format, validate, or minify any JSON with syntax highlighting. (2) Convert iPhone HEIC/HEIF photos to JPG or PNG without uploading them anywhere. (3) Look up your public IP address — or any IP — for ISP, city, country, timezone, and ASN data. (4) Preview and live-edit Lottie JSON animations, change colors, control speed, and export. (5) Count your words, characters, sentences, and get real-time reading and speaking time estimates.",
+    faq2_q:"Are my files actually private?",faq2_a:"Yes — and I mean it technically, not just as a policy claim. Your HEIC photos are decoded by your device's GPU. Your JSON is parsed in memory. Your text never leaves the textarea. I have no server receiving your data because I deliberately built it that way. The one exception is the IP Lookup tool — looking up an IP address inherently requires an API call, and I use ipapi.co for that.",
+    faq3_q:"Is there really no cost?",faq3_a:"Genuinely free. No credit card, no \"freemium\" tier, no email sign-up, and no usage limits. My tools are ad-supported — you see a few Google ads, and that keeps the lights on. That's the whole deal.",
     modal_title:"",modal_body:"",modal_sub:'',modal_share:'',modal_close:"",
-    cd_msg:'Cooldown: ',ip_title:'My IP Address Lookup',ip_desc:'Instantly see your public IP, ISP, location — or look up any IP.',
+    cd_msg:'Cooldown: ',ip_title:'My IP Address Lookup',ip_desc:"Instantly see your public IP, ISP, location, and network details — or look up any IP address you want.",
     bc_ip:'IP Lookup',ip_label:'IP address (leave blank to detect yours)',ip_input_ph:'e.g. 8.8.8.8 — or leave blank',ip_btn:'Look up IP',
     ip_r1:'IP Address',ip_r2:'ISP / Organisation',ip_r3:'City',ip_r4:'Region / State',ip_r5:'Country',ip_r6:'Timezone',ip_r7:'Coordinates',ip_r9:'Postal Code',
-    json_title:'My JSON Formatter & Validator',json_desc:"Let me clean that up — format, validate, or minify your JSON instantly.",bc_json:'JSON Formatter',
+    json_title:'My JSON Formatter & Validator',json_desc:"Let me clean that up for you — paste any JSON and get it formatted, validated, or minified instantly.",bc_json:'JSON Formatter',
     json_label:'Paste your JSON here',json_tab1:'Format',json_tab2:'Validate',json_tab3:'Minify',json_run:'Run',json_copy:'Copy result',json_clear:'Clear',
-    heic_title:'My HEIC → JPG / PNG Converter',heic_desc:'Convert your iPhone HEIC photos to JPG or PNG. Nothing is uploaded.',bc_heic:'HEIC Converter',
+    heic_title:'My HEIC → JPG / PNG Converter',heic_desc:"Convert your iPhone HEIC photos to JPG or PNG in seconds — nothing is uploaded. Your photos stay on your device.",bc_heic:'HEIC Converter',
     heic_out:'Output:',heic_qual:'Quality:',heic_drop:'Drop your HEIC / HEIF files here',heic_browse:'or click to browse',
-    heic_note:'Multiple files · Nothing is uploaded',heic_converting:'Converting your photos…',heic_compat:'Full HEIC decoding requires Chrome 117+, Safari 17+, or Edge 117+.',heic_dlall:'Download all',
-    lottie_title:'My Lottie Player & Editor',lottie_desc:'Preview your Lottie JSON animations. Edit colors, speed, and export.',bc_lottie:'Lottie Player',
+    heic_note:"Supports .heic and .heif · Multiple files · Nothing is uploaded",heic_converting:'Converting your photos…',heic_compat:"Full HEIC decoding requires Chrome 117+, Safari 17+, or Edge 117+. On supported browsers, your HEIC files convert perfectly.",heic_dlall:'Download all',
+    lottie_title:'My Lottie Player & Editor',lottie_desc:"Preview your Lottie JSON animations with full playback controls. Edit speed, colors, and export your modified animation.",bc_lottie:'Lottie Player',
     lottie_drop:'Drop your Lottie JSON file here, or click to browse',lottie_url_hint:'Or paste a LottieFiles URL below',
     lottie_url_ph:'https://assets.lottiefiles.com/…',lottie_load_url:'Load URL',lottie_sample:'Try my sample',
     lottie_pause:'Pause',lottie_restart:'Restart',lottie_frame:'Frame',
@@ -992,15 +992,16 @@ const LANGS = {
     lottie_pb:'Playback',lottie_spd:'Speed',lottie_loop:'Loop',lottie_dir:'Direction',lottie_fwd:'Forward',lottie_rev:'Reverse',
     lottie_bg:'Canvas background',lottie_live:'(live edit)',lottie_export:'Export',lottie_exp_btn:'Export my modified JSON',lottie_copy_btn:'Copy JSON',
     lottie_no_cols:'Load an animation to see its colors.',
-    wc_title:'My Word & Character Counter',wc_desc:'Instant text analysis for your writing — words, characters, reading time.',bc_wc:'Word Counter',
+    wc_title:'My Word & Character Counter',wc_desc:"Instant text analysis for your writing — words, characters, sentences, reading time, and keyword frequency.",bc_wc:'Word Counter',
     wc_label:'Type or paste your text here',wc_ph:'Start typing or paste your text here…',
     wc_s1:'Words',wc_s2:'Characters',wc_s3:'No spaces',wc_s4:'Sentences',wc_s5:'Paragraphs',wc_s6:'Read time',wc_s7:'Speak time',
     wc_clear:'Clear',wc_copy:'Copy text',wc_kw:'Top keywords (excluding common words)',
     con_name:'Name',con_email:'Email',con_subj:'Subject',con_msg:'Message',con_send:'Send message',
-    con_name_ph:'Your full name',con_msg_ph:'Describe your inquiry…',con_thanks:"✓ Message received — I'll reply within 2 business days.",
+    con_name_ph:'Your full name',con_msg_ph:'Describe your inquiry…',con_thanks:"Your email app will open with the message ready to send. If it doesn't, email admin@my-toolkits.com.",
     lang_auto:'Auto-detected from your location',uses_left:'free uses left',uses_left_one:'free use left'
   },
   es:{flag:'🇪🇸',code:'ES',dir:'ltr',
+    foot_privacy:"Política de privacidad",
     hero_h1:'Mis herramientas,<br>tuyas sin costo.',
     hero_p:'Cinco utilidades que construí para mí — y ahora comparto con el mundo. Sin cuenta, sin subidas, sin complicaciones.',
     nav_tools:'Mis Herramientas',nav_about:'Acerca de',nav_privacy:'Privacidad',nav_contact:'Contacto',bc_home:'Mi ToolKit',
@@ -1037,10 +1038,11 @@ const LANGS = {
     wc_s1:'Palabras',wc_s2:'Caracteres',wc_s3:'Sin espacios',wc_s4:'Oraciones',wc_s5:'Párrafos',wc_s6:'Lectura',wc_s7:'Habla',
     wc_clear:'Limpiar',wc_copy:'Copiar texto',wc_kw:'Palabras clave principales',
     con_name:'Nombre',con_email:'Correo electrónico',con_subj:'Asunto',con_msg:'Mensaje',con_send:'Enviar mensaje',
-    con_name_ph:'Tu nombre completo',con_msg_ph:'Describe tu consulta…',con_thanks:'✓ Mensaje recibido — responderé en 2 días hábiles.',
+    con_name_ph:'Tu nombre completo',con_msg_ph:'Describe tu consulta…',con_thanks:"Tu aplicación de correo se abrirá con el mensaje listo para enviar. Si no se abre, escribe a admin@my-toolkits.com.",
     lang_auto:'Detectado automáticamente',uses_left:'usos gratis restantes',uses_left_one:'uso gratis restante'
   },
   fr:{flag:'🇫🇷',code:'FR',dir:'ltr',
+    foot_privacy:"Politique de confidentialité",
     hero_h1:'Mes outils,<br>gratuits pour vous.',
     hero_p:"Cinq utilitaires que j'ai construits pour moi-même — et que je partage maintenant avec le monde. Sans compte, sans téléchargement.",
     nav_tools:'Mes Outils',nav_about:'À propos',nav_privacy:'Confidentialité',nav_contact:'Contact',bc_home:'Mon ToolKit',
@@ -1077,10 +1079,11 @@ const LANGS = {
     wc_s1:'Mots',wc_s2:'Caractères',wc_s3:'Sans espaces',wc_s4:'Phrases',wc_s5:'Paragraphes',wc_s6:'Lecture',wc_s7:'Parole',
     wc_clear:'Effacer',wc_copy:'Copier le texte',wc_kw:'Mots-clés principaux',
     con_name:'Nom',con_email:'Email',con_subj:'Sujet',con_msg:'Message',con_send:'Envoyer',
-    con_name_ph:'Votre nom complet',con_msg_ph:'Décrivez votre demande…',con_thanks:'✓ Message reçu — je répondrai sous 2 jours.',
+    con_name_ph:'Votre nom complet',con_msg_ph:'Décrivez votre demande…',con_thanks:"Votre application de messagerie va s'ouvrir avec le message prêt à envoyer. Sinon, écrivez à admin@my-toolkits.com.",
     lang_auto:'Détecté automatiquement',uses_left:'utilisations restantes',uses_left_one:'utilisation restante'
   },
   de:{flag:'🇩🇪',code:'DE',dir:'ltr',
+    foot_privacy:"Datenschutzerklärung",
     hero_h1:'Meine Browser-Tools,<br>kostenlos für Sie.',
     hero_p:'Fünf Hilfsmittel, die ich für mich selbst gebaut habe — und jetzt mit der Welt teile. Kein Account, kein Upload.',
     nav_tools:'Meine Tools',nav_about:'Über mich',nav_privacy:'Datenschutz',nav_contact:'Kontakt',bc_home:'Mein ToolKit',
@@ -1117,10 +1120,11 @@ const LANGS = {
     wc_s1:'Wörter',wc_s2:'Zeichen',wc_s3:'Ohne Leerzeichen',wc_s4:'Sätze',wc_s5:'Absätze',wc_s6:'Lesezeit',wc_s7:'Sprechzeit',
     wc_clear:'Löschen',wc_copy:'Text kopieren',wc_kw:'Top-Schlüsselwörter',
     con_name:'Name',con_email:'E-Mail',con_subj:'Betreff',con_msg:'Nachricht',con_send:'Nachricht senden',
-    con_name_ph:'Ihr vollständiger Name',con_msg_ph:'Beschreiben Sie Ihre Anfrage…',con_thanks:'✓ Nachricht erhalten — ich antworte innerhalb von 2 Werktagen.',
+    con_name_ph:'Ihr vollständiger Name',con_msg_ph:'Beschreiben Sie Ihre Anfrage…',con_thanks:"Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Falls nicht, schreiben Sie an admin@my-toolkits.com.",
     lang_auto:'Automatisch erkannt',uses_left:'kostenlose Nutzungen übrig',uses_left_one:'kostenlose Nutzung übrig'
   },
   ar:{flag:'🇸🇦',code:'AR',dir:'rtl',
+    foot_privacy:"سياسة الخصوصية",
     hero_h1:'أدواتي،<br>مجانية لك.',
     hero_p:'خمس أدوات بنيتها لنفسي — والآن أشاركها مع العالم. بدون حساب، بدون رفع ملفات.',
     nav_tools:'أدواتي',nav_about:'عن الموقع',nav_privacy:'الخصوصية',nav_contact:'اتصل بي',bc_home:'مجموعتي',
@@ -1157,10 +1161,11 @@ const LANGS = {
     wc_s1:'كلمات',wc_s2:'أحرف',wc_s3:'بدون مسافات',wc_s4:'جمل',wc_s5:'فقرات',wc_s6:'وقت القراءة',wc_s7:'وقت الكلام',
     wc_clear:'مسح',wc_copy:'نسخ النص',wc_kw:'أبرز الكلمات المفتاحية',
     con_name:'الاسم',con_email:'البريد الإلكتروني',con_subj:'الموضوع',con_msg:'الرسالة',con_send:'إرسال الرسالة',
-    con_name_ph:'اسمك الكامل',con_msg_ph:'صف استفسارك…',con_thanks:'✓ تم استلام رسالتك — سأرد خلال يومي عمل.',
+    con_name_ph:'اسمك الكامل',con_msg_ph:'صف استفسارك…',con_thanks:"سيفتح تطبيق البريد لديك والرسالة جاهزة للإرسال. إن لم يفتح، راسلنا على admin@my-toolkits.com.",
     lang_auto:'تم الكشف تلقائياً',uses_left:'استخدامات مجانية متبقية',uses_left_one:'استخدام مجاني متبقٍ'
   },
   zh:{flag:'🇨🇳',code:'ZH',dir:'ltr',
+    foot_privacy:"隐私政策",
     hero_h1:'我的浏览器工具，<br>免费供您使用。',
     hero_p:'我为自己开发的五款工具 — 现在与全世界分享。无需账号，无需上传。',
     nav_tools:'我的工具',nav_about:'关于',nav_privacy:'隐私',nav_contact:'联系',bc_home:'我的工具集',
@@ -1197,10 +1202,11 @@ const LANGS = {
     wc_s1:'词数',wc_s2:'字符数',wc_s3:'不含空格',wc_s4:'句子',wc_s5:'段落',wc_s6:'阅读时间',wc_s7:'朗读时间',
     wc_clear:'清除',wc_copy:'复制文字',wc_kw:'高频关键词（排除常用词）',
     con_name:'姓名',con_email:'邮箱',con_subj:'主题',con_msg:'消息',con_send:'发送消息',
-    con_name_ph:'您的全名',con_msg_ph:'描述您的问题…',con_thanks:'✓ 消息已收到 — 我将在2个工作日内回复。',
+    con_name_ph:'您的全名',con_msg_ph:'描述您的问题…',con_thanks:"您的邮件应用将打开，消息已准备好发送。如未打开，请发送邮件至 admin@my-toolkits.com。",
     lang_auto:'根据您的位置自动检测',uses_left:'次免费使用剩余',uses_left_one:'次免费使用剩余'
   },
   tr:{flag:'🇹🇷',code:'TR',dir:'ltr',
+    foot_privacy:"Gizlilik Politikası",
     hero_h1:'Benim araçlarım,<br>sizin için ücretsiz.',
     hero_p:'Kendim için geliştirdiğim beş araç — şimdi dünyayla paylaşıyorum. Hesap yok, yükleme yok.',
     nav_tools:'Araçlarım',nav_about:'Hakkında',nav_privacy:'Gizlilik',nav_contact:'İletişim',bc_home:'Benim ToolKit\'im',
@@ -1237,10 +1243,11 @@ const LANGS = {
     wc_s1:'Kelimeler',wc_s2:'Karakterler',wc_s3:'Boşluksuz',wc_s4:'Cümleler',wc_s5:'Paragraflar',wc_s6:'Okuma süresi',wc_s7:'Konuşma süresi',
     wc_clear:'Temizle',wc_copy:'Metni kopyala',wc_kw:'En çok kullanılan anahtar kelimeler',
     con_name:'Ad Soyad',con_email:'E-posta',con_subj:'Konu',con_msg:'Mesaj',con_send:'Mesaj gönder',
-    con_name_ph:'Tam adınız',con_msg_ph:'Sorgunuzu açıklayın…',con_thanks:'✓ Mesajınız alındı — 2 iş günü içinde yanıtlarım.',
+    con_name_ph:'Tam adınız',con_msg_ph:'Sorgunuzu açıklayın…',con_thanks:"E-posta uygulamanız mesaj gönderilmeye hazır şekilde açılacak. Açılmazsa admin@my-toolkits.com adresine yazın.",
     lang_auto:'Konumunuzdan otomatik algılandı',uses_left:'ücretsiz kullanım kaldı',uses_left_one:'ücretsiz kullanım kaldı'
   },
   nl:{flag:'🇳🇱',code:'NL',dir:'ltr',
+    foot_privacy:"Privacybeleid",
     hero_h1:'Mijn browsertools,<br>gratis voor jou.',
     hero_p:'Vijf tools die ik voor mezelf bouwde — en nu deel met de wereld. Geen account, geen upload, geen gedoe.',
     nav_tools:'Mijn Tools',nav_about:'Over mij',nav_privacy:'Privacy',nav_contact:'Contact',bc_home:'Mijn ToolKit',
@@ -1278,10 +1285,11 @@ const LANGS = {
     wc_s1:'Woorden',wc_s2:'Tekens',wc_s3:'Zonder spaties',wc_s4:'Zinnen',wc_s5:"Alinea's",wc_s6:'Leestijd',wc_s7:'Spreektijd',
     wc_clear:'Wissen',wc_copy:'Tekst kopiëren',wc_kw:'Meest voorkomende trefwoorden (zonder stopwoorden)',
     con_name:'Naam',con_email:'E-mail',con_subj:'Onderwerp',con_msg:'Bericht',con_send:'Bericht versturen',
-    con_name_ph:'Je volledige naam',con_msg_ph:'Beschrijf je vraag…',con_thanks:'✓ Bericht ontvangen — ik reageer binnen 2 werkdagen.',
+    con_name_ph:'Je volledige naam',con_msg_ph:'Beschrijf je vraag…',con_thanks:"Je e-mailapp opent met het bericht klaar om te verzenden. Lukt dat niet, mail dan naar admin@my-toolkits.com.",
     lang_auto:'Automatisch gedetecteerd op basis van je locatie',uses_left:'gratis gebruik over',uses_left_one:'gratis gebruik over'
   },
   pt:{flag:'🇵🇹',code:'PT',dir:'ltr',
+    foot_privacy:"Política de Privacidade",
     hero_h1:'As minhas ferramentas de browser,<br>gratuitas para ti.',
     hero_p:'Cinco ferramentas que criei para mim — e agora partilho com o mundo. Sem conta, sem upload, sem complicações.',
     nav_tools:'As Minhas Ferramentas',nav_about:'Sobre mim',nav_privacy:'Privacidade',nav_contact:'Contacto',bc_home:'O Meu ToolKit',
@@ -1319,23 +1327,12 @@ const LANGS = {
     wc_s1:'Palavras',wc_s2:'Caracteres',wc_s3:'Sem espaços',wc_s4:'Frases',wc_s5:'Parágrafos',wc_s6:'Tempo de leitura',wc_s7:'Tempo de fala',
     wc_clear:'Limpar',wc_copy:'Copiar texto',wc_kw:'Palavras-chave mais frequentes (sem palavras de paragem)',
     con_name:'Nome',con_email:'E-mail',con_subj:'Assunto',con_msg:'Mensagem',con_send:'Enviar mensagem',
-    con_name_ph:'O teu nome completo',con_msg_ph:'Descreve a tua questão…',con_thanks:'✓ Mensagem recebida — responderei em 2 dias úteis.',
+    con_name_ph:'O teu nome completo',con_msg_ph:'Descreve a tua questão…',con_thanks:"A tua aplicação de e-mail vai abrir com a mensagem pronta a enviar. Se não abrir, escreve para admin@my-toolkits.com.",
     lang_auto:'Detetado automaticamente com base na tua localização',uses_left:'utilizações grátis restantes',uses_left_one:'utilização grátis restante'
   }
 };
 
 // IP → country → language mapping (covers top traffic countries)
-const COUNTRY_LANG = {
-  US:'en',GB:'en',AU:'en',CA:'en',NZ:'en',IE:'en',ZA:'en',IN:'en',NG:'en',PH:'en',
-  ES:'es',MX:'es',AR:'es',CO:'es',PE:'es',VE:'es',CL:'es',EC:'es',GT:'es',CU:'es',
-  FR:'fr',BE:'fr',CH:'fr',CD:'fr',CI:'fr',CM:'fr',SN:'fr',
-  DE:'de',AT:'de',
-  SA:'ar',AE:'ar',EG:'ar',IQ:'ar',SY:'ar',JO:'ar',LB:'ar',KW:'ar',QA:'ar',BH:'ar',OM:'ar',YE:'ar',LY:'ar',TN:'ar',DZ:'ar',MA:'ar',SD:'ar',
-  CN:'zh',TW:'zh',HK:'zh',SG:'zh',
-  TR:'tr',
-  NL:'nl',SR:'nl',
-  PT:'pt',BR:'pt',AO:'pt',MZ:'pt',CV:'pt',GW:'pt',ST:'pt',TL:'pt'
-};
 
 let CL = 'en'; // current language
 
@@ -1355,8 +1352,6 @@ function applyLang(lang){
     const ol = o.getAttribute('onclick').match(/setLang\('(\w+)'\)/)?.[1];
     o.classList.toggle('active', ol===lang);
   });
-  // Update detect note
-  document.getElementById('langDetectNote').textContent = L.lang_auto || 'Auto-detected from your location';
   // Apply all data-i18n elements
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key = el.getAttribute('data-i18n');
@@ -1389,30 +1384,10 @@ document.addEventListener('click',e=>{
   }
 });
 
-async function detectLang(){
-  // 1. Check saved preference
-  try{const saved=localStorage.getItem('tk_lang');if(saved&&LANGS[saved]){applyLang(saved);return}}catch{}
-  // 2. Check URL param ?lang=
-  const urlLang=new URLSearchParams(location.search).get('lang');
-  if(urlLang&&LANGS[urlLang]){applyLang(urlLang);return}
-  // 3. Try browser language
-  const bLang=(navigator.language||'en').slice(0,2).toLowerCase();
-  if(LANGS[bLang]){applyLang(bLang);
-    document.getElementById('langDetectNote').textContent=(LANGS[bLang].lang_auto||'Auto-detected');}
-  else{applyLang('en')}
-  // 4. Also use IP geolocation to confirm/override
-  try{
-    const r=await fetch('https://ipapi.co/json/');
-    const d=await r.json();
-    if(d.country_code && COUNTRY_LANG[d.country_code]){
-      const detected=COUNTRY_LANG[d.country_code];
-      // Only auto-switch if user hasn't manually set a language
-      const saved=localStorage.getItem('tk_lang');
-      if(!saved) applyLang(detected);
-      const dn=document.getElementById('langDetectNote');
-      if(dn) dn.textContent=(LANGS[detected]?.lang_auto||'Auto-detected')+' ('+d.country_name+')';
-    }
-  }catch{}
+// No automatic language detection (AIL-90 F5): the page stays in the static
+// English HTML unless the visitor picked a language from the switcher earlier.
+function detectLang(){
+  try{const saved=localStorage.getItem('tk_lang');if(saved&&saved!=='en'&&LANGS[saved])applyLang(saved)}catch{}
 }
 
 // ══════════════════════════════════════
@@ -1688,7 +1663,7 @@ function doWC(){
 // ══════════════════════════════════════
 // CONTACT
 // ══════════════════════════════════════
-function doContact(){const n=document.getElementById('cn').value.trim(),e=document.getElementById('ce').value.trim(),m=document.getElementById('cm').value.trim();if(!n||!e||!m){alert('Please fill in all fields.');return}document.getElementById('c-al').style.display='flex';['cn','ce','cm'].forEach(id=>document.getElementById(id).value='')}
+function doContact(){const g=id=>document.getElementById(id).value.trim(),cm=document.getElementById('cm');if(!g('cm')){cm.value='';cm.reportValidity();cm.focus();return}const who=[g('cn')&&'Name: '+g('cn'),g('ce')&&'Email: '+g('ce')].filter(Boolean);const body=g('cm').replace(/\r?\n/g,'\r\n')+(who.length?'\r\n\r\n--\r\n'+who.join('\r\n'):'');location.href='mailto:admin@my-toolkits.com?subject='+encodeURIComponent('My ToolKit: '+g('cs'))+'&body='+encodeURIComponent(body);document.getElementById('c-al').style.display='flex'}
 
 // ══════════════════════════════════════
 // INIT
