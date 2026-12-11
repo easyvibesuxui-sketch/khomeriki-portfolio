@@ -209,6 +209,20 @@ footer{padding:20px 20px 24px}
 .tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<style>/* AIL-90 contact form on the shared .tool panel */
+.tool .cf{margin-bottom:16px}
+.tool .cf-2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.tool label .opt{text-transform:none;letter-spacing:0;color:var(--ink-3);font-weight:400}
+.tool select{width:100%;border:1.5px solid var(--cream-2);border-radius:6px;padding:11px 12px;
+font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);background:#fff}
+.tool select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tool .row{margin-top:4px;align-items:center}
+.tool .cf-hint{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.contact-direct{font-size:15px;color:var(--ink-2);margin:0 0 6px;max-width:66ch}
+.contact-direct a{font-weight:600;word-break:break-all}
+.ctwrap{max-width:640px}
+@media(max-width:560px){.tool .cf-2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
@@ -219,51 +233,68 @@ footer{padding:20px 20px 24px}
   <h1 class="title">Contact Me</h1>
   <p class="lead">Business inquiries, ad placements, partnerships, and bug reports.</p>
 
-  <div class="tb">
-    <div class="form-row">
-      <div>
-        <label for="cn">Name</label>
-        <input type="text" id="cn" placeholder="Your full name">
+  <p class="contact-direct">Email me directly at <a href="mailto:admin@my-toolkits.com">admin@my-toolkits.com</a> &mdash; or fill in the form below.</p>
+
+  <div class="ctwrap">
+  <form class="tool" id="cform" action="mailto:admin@my-toolkits.com" method="post" enctype="text/plain">
+    <div class="cf-2">
+      <div class="cf">
+        <label for="cn">Name <span class="opt">(optional)</span></label>
+        <input type="text" id="cn" name="name" autocomplete="name" placeholder="Your full name">
       </div>
-      <div>
-        <label for="ce">Email</label>
-        <input type="email" id="ce" placeholder="you@example.com">
+      <div class="cf">
+        <label for="ce">Email <span class="opt">(optional)</span></label>
+        <input type="email" id="ce" name="email" autocomplete="email" placeholder="you@example.com">
       </div>
-      <div>
-        <label for="cs">Subject</label>
-        <select id="cs">
-          <option>Business inquiry</option>
-          <option>Advertising / Sponsorship</option>
-          <option>Bug report</option>
-          <option>Partnership</option>
-          <option>Feature request</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div>
-        <label for="cm">Message</label>
-        <textarea id="cm" rows="5" placeholder="Describe your inquiry…"></textarea>
-      </div>
-      <div>
-        <button class="btn btn-p" onclick="doSend()">Send message</button>
-      </div>
-      <div id="c-al" class="al al-ok" style="display:none">✓ Message received — I'll reply within 2 business days.</div>
     </div>
+    <div class="cf">
+      <label for="cs">Subject</label>
+      <select id="cs" name="subject">
+        <option>Business inquiry</option>
+        <option>Advertising / Sponsorship</option>
+        <option>Bug report</option>
+        <option>Partnership</option>
+        <option>Feature request</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="cf">
+      <label for="cm">Message</label>
+      <textarea id="cm" name="message" rows="5" placeholder="Describe your inquiry…" required></textarea>
+    </div>
+    <div class="row"><button type="submit">Send message</button></div>
+    <p class="cf-hint">Your email app will open with the message ready to send.</p>
+    <div id="c-al" class="ok" role="status" hidden>Opening your email app&hellip; If nothing opened, copy your message and send it to admin@my-toolkits.com.</div>
+  </form>
   </div>
 </main>
 
 <footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
 
 <script>
-function doSend() {
-  const name = document.getElementById('cn').value.trim();
-  const email = document.getElementById('ce').value.trim();
-  const msg = document.getElementById('cm').value.trim();
-  if (!name || !email || !msg) { alert('Please fill in all fields.'); return; }
-  // Show success state (form submission logic goes here)
-  document.getElementById('c-al').style.display = 'flex';
-  document.querySelector('.btn-p').disabled = true;
-}
+(function(){
+  var TO = 'admin@my-toolkits.com';
+  var f = document.getElementById('cform');
+  function v(id){ return document.getElementById(id).value.trim(); }
+  // Build a mailto: link from the form. Nothing is sent from this page;
+  // the visitor's own email app sends it.
+  window.buildMailto = function(){
+    var name = v('cn'), email = v('ce'), subj = v('cs'), msg = v('cm');
+    var body = msg.replace(/\r?\n/g, '\r\n');
+    var from = [];
+    if (name) from.push('Name: ' + name);
+    if (email) from.push('Email: ' + email);
+    if (from.length) body += '\r\n\r\n--\r\n' + from.join('\r\n');
+    return 'mailto:' + TO + '?subject=' + encodeURIComponent('My ToolKit: ' + subj) +
+      '&body=' + encodeURIComponent(body);
+  };
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    window.location.href = window.buildMailto();
+    document.getElementById('c-al').hidden = false;
+  });
+})();
 </script>
 
 </body>
