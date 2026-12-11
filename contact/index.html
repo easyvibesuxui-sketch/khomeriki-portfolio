@@ -290,9 +290,15 @@ font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink);backgrou
   };
   f.addEventListener('submit', function(e){
     e.preventDefault();
+    // A message of only spaces passes `required`; clear it so the browser
+    // shows its normal "fill out this field" prompt instead.
+    var cm = document.getElementById('cm');
+    if (!cm.value.trim()) cm.value = '';
     if (!f.reportValidity()) return;
     window.location.href = window.buildMailto();
-    document.getElementById('c-al').hidden = false;
+    var al = document.getElementById('c-al');
+    al.hidden = false;
+    al.scrollIntoView({block: 'nearest'});
   });
 })();
 </script>

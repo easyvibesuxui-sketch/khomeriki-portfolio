@@ -193,14 +193,6 @@ textarea{min-height:160px}
 .btn-p{background:var(--blue);color:white}.btn-p:hover{background:var(--blue-dk)}.btn-p:active{transform:scale(.98)}
 .btn-s{background:var(--surface);color:var(--text);border:1px solid var(--border-s)}.btn-s:hover{background:var(--bg)}
 
-/* USAGE / COOLDOWN */
-.ub{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:40px;padding:8px 14px 8px 10px;margin-bottom:18px;font-size:13px;gap:10px;box-shadow:var(--sh)}
-.ud{display:flex;gap:5px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--border);transition:background .25s,transform .2s}
-.dot.on{background:var(--blue);transform:scale(1.15)}
-.utx{color:var(--text-2);font-size:12px}
-.cd-timer{font-size:11px;color:var(--amber);font-weight:600;background:var(--amber-bg);border:1px solid #FDE68A;border-radius:10px;padding:1px 7px;letter-spacing:.02em}
-
 /* RESULTS */
 .rb{background:#0F172A;color:#E2E8F0;border-radius:var(--r);padding:18px 20px;font-family:'Courier New',monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin-top:20px}
 .jk{color:#60A5FA}.js{color:#34D399}.jn{color:#FBBF24}.jb{color:#F87171}.jnu{color:#A78BFA}
@@ -259,21 +251,6 @@ textarea{min-height:160px}
 #ldrop{border:2px dashed var(--border-s);border-radius:var(--rl);padding:48px 24px;text-align:center;color:var(--text-3);cursor:pointer;transition:all .15s;background:var(--bg)}
 #ldrop:hover,#ldrop.dov{border-color:var(--blue);background:var(--blue-lt);color:var(--blue)}
 .lpb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
-
-/* MODAL */
-.mbg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
-.mbg.open{display:flex}
-.md{background:var(--surface);border-radius:20px;padding:40px 32px 32px;max-width:400px;width:92%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.22);border:1px solid var(--border)}
-.md-icon-wrap{width:72px;height:72px;background:var(--amber-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px;border:2px solid #FDE68A}
-.md h2{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;color:var(--text)}
-.md .md-sub{color:var(--text-2);font-size:14px;line-height:1.65;margin-bottom:20px}
-.cd-display{font-size:36px;font-weight:300;color:var(--amber);letter-spacing:.06em;font-family:'DM Serif Display',serif;background:var(--amber-bg);border:1px solid #FDE68A;border-radius:12px;padding:10px 24px;display:inline-block;margin-bottom:6px}
-.cd-hint{font-size:11px;color:var(--text-3);margin-bottom:24px;letter-spacing:.02em}
-.mdbs{display:flex;flex-direction:column;gap:10px}
-.bsh{padding:13px;border-radius:var(--r);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;background:var(--blue);color:white;border:none;transition:all .15s;letter-spacing:.01em}
-.bsh:hover{background:var(--blue-dk);transform:translateY(-1px)}
-.bcm{padding:10px;border-radius:var(--r);font-family:inherit;font-size:13px;cursor:pointer;background:none;border:1px solid var(--border);color:var(--text-2);transition:all .15s}
-.bcm:hover{background:var(--bg);border-color:var(--border-s)}
 
 /* PROSE */
 .pw{max-width:640px}
@@ -441,9 +418,6 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
 </head>
 <body>
 
-<!-- legacy usage modal removed — all tools run free with no usage limits -->
-<div class="mbg" id="lm" style="display:none" aria-hidden="true"><div class="md"><div class="cd-display" id="cd-clock"></div></div></div>
-
 <!-- HEADER -->
 <header>
   <nav>
@@ -574,7 +548,6 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
     <h2 class="ttl" data-i18n="ip_title">My IP Address Lookup</h2>
     <p class="tdsc" data-i18n="ip_desc">Instantly see your public IP, ISP, location, and network details — or look up any IP address you want.</p>
   </div>
-  <div id="ip-ub"></div>
   <div class="tb">
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:flex-end">
       <div style="flex:1;min-width:200px">
@@ -624,7 +597,6 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
     <h2 class="ttl" data-i18n="json_title">My JSON Formatter &amp; Validator</h2>
     <p class="tdsc" data-i18n="json_desc">Let me clean that up for you — paste any JSON and get it formatted, validated, or minified instantly.</p>
   </div>
-  <div id="json-ub"></div>
   <div class="tb">
     <div class="tabs" id="jtabs" role="tablist">
       <button class="tab on" onclick="setJM('format')" role="tab" data-i18n="json_tab1">Format</button>
@@ -665,7 +637,6 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
     <h2 class="ttl" data-i18n="heic_title">My HEIC → JPG / PNG Converter</h2>
     <p class="tdsc" data-i18n="heic_desc">Convert your iPhone HEIC photos to JPG or PNG in seconds — nothing is uploaded. Your photos stay on your device.</p>
   </div>
-  <div id="heic-ub"></div>
   <div class="tb">
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:20px">
       <div style="display:flex;align-items:center;gap:8px">
@@ -720,7 +691,6 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
     <h2 class="ttl" data-i18n="lottie_title">My Lottie Player &amp; Editor</h2>
     <p class="tdsc" data-i18n="lottie_desc">Preview your Lottie JSON animations with full playback controls. Edit speed, colors, and export your modified animation.</p>
   </div>
-  <div id="lot-ub"></div>
   <div class="tb">
     <div id="ldrop" ondragover="lDO(event)" ondragleave="lDL()" ondrop="lDD(event)" onclick="document.getElementById('lf').click()">
       <input type="file" id="lf" accept=".json" style="display:none" onchange="doLFile(this.files[0])">
@@ -811,7 +781,6 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
     <h2 class="ttl" data-i18n="wc_title">My Word &amp; Character Counter</h2>
     <p class="tdsc" data-i18n="wc_desc">Instant text analysis for your writing — words, characters, sentences, reading time, and keyword frequency.</p>
   </div>
-  <div id="wc-ub"></div>
   <div class="tb">
     <label for="wci" data-i18n="wc_label">Type or paste your text here</label>
     <textarea id="wci" rows="10" data-i18n-placeholder="wc_ph" placeholder="Start typing or paste your text here…" oninput="doWC()" style="min-height:220px" aria-label="Text input"></textarea>
@@ -873,7 +842,7 @@ footer{border-left:none;border-right:none;border-radius:0;padding:22px 18px 26px
   <div class="pw"><div class="prose">
     <h2>What I collect</h2><p>Nothing personal. All tool processing is 100% client-side. I have no user accounts, no sign-ups, and no backend database of user activity.</p>
     <h2>My IP Lookup tool</h2><p>This tool queries ipapi.co with your IP address — that's inherent to how any IP lookup works. Please review ipapi.co's privacy policy for their data handling. I don't log or store the IP addresses you look up.</p>
-    <h2>My localStorage usage</h2><p>I store a small preference object in your browser's localStorage (language choice, referral flag). This data never leaves your device and I cannot access it. Clear it any time via your browser's storage settings.</p>
+    <h2>My localStorage usage</h2><p>I store one small value in your browser's localStorage: your language choice, only if you pick one. This data never leaves your device and I cannot access it. Clear it any time via your browser's storage settings.</p>
     <h2>Google AdSense</h2><p>I use Google AdSense for display ads. AdSense may set cookies and use browsing data to serve relevant ads. EU users are covered by Google's Consent Mode framework.</p>
     <h2>My analytics</h2><p>I use anonymised, cookieless page-view analytics. No user IDs, IP addresses, or personal data are collected in my analytics.</p>
     <h2>Contact me</h2><p>For privacy questions: <a href="mailto:privacy@my-toolkits.com">privacy@my-toolkits.com</a></p>
@@ -975,8 +944,7 @@ const LANGS = {
     faq1_q:"What exactly can I do with my ToolKit?",faq1_a:"Five things: (1) Format, validate, or minify any JSON with syntax highlighting. (2) Convert iPhone HEIC/HEIF photos to JPG or PNG without uploading them anywhere. (3) Look up your public IP address — or any IP — for ISP, city, country, timezone, and ASN data. (4) Preview and live-edit Lottie JSON animations, change colors, control speed, and export. (5) Count your words, characters, sentences, and get real-time reading and speaking time estimates.",
     faq2_q:"Are my files actually private?",faq2_a:"Yes — and I mean it technically, not just as a policy claim. Your HEIC photos are decoded by your device's GPU. Your JSON is parsed in memory. Your text never leaves the textarea. I have no server receiving your data because I deliberately built it that way. The one exception is the IP Lookup tool — looking up an IP address inherently requires an API call, and I use ipapi.co for that.",
     faq3_q:"Is there really no cost?",faq3_a:"Genuinely free. No credit card, no \"freemium\" tier, no email sign-up, and no usage limits. My tools are ad-supported — you see a few Google ads, and that keeps the lights on. That's the whole deal.",
-    modal_title:"",modal_body:"",modal_sub:'',modal_share:'',modal_close:"",
-    cd_msg:'Cooldown: ',ip_title:'My IP Address Lookup',ip_desc:"Instantly see your public IP, ISP, location, and network details — or look up any IP address you want.",
+    ip_title:'My IP Address Lookup',ip_desc:"Instantly see your public IP, ISP, location, and network details — or look up any IP address you want.",
     bc_ip:'IP Lookup',ip_label:'IP address (leave blank to detect yours)',ip_input_ph:'e.g. 8.8.8.8 — or leave blank',ip_btn:'Look up IP',
     ip_r1:'IP Address',ip_r2:'ISP / Organisation',ip_r3:'City',ip_r4:'Region / State',ip_r5:'Country',ip_r6:'Timezone',ip_r7:'Coordinates',ip_r9:'Postal Code',
     json_title:'My JSON Formatter & Validator',json_desc:"Let me clean that up for you — paste any JSON and get it formatted, validated, or minified instantly.",bc_json:'JSON Formatter',
@@ -998,7 +966,7 @@ const LANGS = {
     wc_clear:'Clear',wc_copy:'Copy text',wc_kw:'Top keywords (excluding common words)',
     con_name:'Name',con_email:'Email',con_subj:'Subject',con_msg:'Message',con_send:'Send message',
     con_name_ph:'Your full name',con_msg_ph:'Describe your inquiry…',con_thanks:"Your email app will open with the message ready to send. If it doesn't, email admin@my-toolkits.com.",
-    lang_auto:'Auto-detected from your location',uses_left:'free uses left',uses_left_one:'free use left'
+    lang_auto:'Auto-detected from your location'
   },
   es:{flag:'🇪🇸',code:'ES',dir:'ltr',
     foot_privacy:"Política de privacidad",
@@ -1017,7 +985,6 @@ const LANGS = {
     faq1_q:'¿Qué puedo hacer con mi ToolKit?',faq1_a:'Formatear JSON, convertir fotos HEIC, buscar IPs, reproducir animaciones Lottie y contar palabras.',
     faq2_q:'¿Están seguros mis archivos?',faq2_a:'Sí — todo el procesamiento ocurre en tu navegador. Nada se sube a ningún servidor.',
     faq3_q:'¿Tiene algún costo?',faq3_a:'Completamente gratis. Sin cuenta, sin registro y sin límites de uso.',
-    modal_title:'Mis herramientas necesitan un descanso',modal_body:'Has usado los 3 usos gratis. Comparte ToolKit para saltarte la espera.',modal_sub:'El contador se reinicia automáticamente',modal_share:'Compartir mi ToolKit → Saltar la espera',modal_close:'Esperaré',
     ip_title:'Mi Búsqueda de IP',ip_desc:'Ve tu IP pública, ISP y ubicación — o busca cualquier IP.',bc_ip:'IP Lookup',ip_label:'Dirección IP (deja en blanco para detectar la tuya)',ip_input_ph:'ej. 8.8.8.8 — o déjalo en blanco',ip_btn:'Buscar IP',
     ip_r1:'Dirección IP',ip_r2:'ISP / Organización',ip_r3:'Ciudad',ip_r4:'Región / Estado',ip_r5:'País',ip_r6:'Zona horaria',ip_r7:'Coordenadas',ip_r9:'Código postal',
     json_title:'Mi Formateador y Validador JSON',json_desc:'Déjame ordenarlo — formatea, valida o minifica tu JSON al instante.',bc_json:'Formateador JSON',
@@ -1039,7 +1006,7 @@ const LANGS = {
     wc_clear:'Limpiar',wc_copy:'Copiar texto',wc_kw:'Palabras clave principales',
     con_name:'Nombre',con_email:'Correo electrónico',con_subj:'Asunto',con_msg:'Mensaje',con_send:'Enviar mensaje',
     con_name_ph:'Tu nombre completo',con_msg_ph:'Describe tu consulta…',con_thanks:"Tu aplicación de correo se abrirá con el mensaje listo para enviar. Si no se abre, escribe a admin@my-toolkits.com.",
-    lang_auto:'Detectado automáticamente',uses_left:'usos gratis restantes',uses_left_one:'uso gratis restante'
+    lang_auto:'Detectado automáticamente'
   },
   fr:{flag:'🇫🇷',code:'FR',dir:'ltr',
     foot_privacy:"Politique de confidentialité",
@@ -1058,7 +1025,6 @@ const LANGS = {
     faq1_q:'Que puis-je faire avec mon ToolKit?',faq1_a:'Formater JSON, convertir des photos HEIC, rechercher des IPs, lire des animations Lottie et compter des mots.',
     faq2_q:'Mes fichiers sont-ils sécurisés?',faq2_a:"Oui — tout le traitement se fait dans votre navigateur. Rien n'est téléchargé.",
     faq3_q:'Y a-t-il un coût?',faq3_a:'Entièrement gratuit. Sans compte, sans inscription et sans limite d\'utilisation.',
-    modal_title:'Mes outils ont besoin d\'une pause',modal_body:'Vous avez utilisé les 3 essais gratuits. Partagez ToolKit pour passer l\'attente.',modal_sub:'Le délai se réinitialise automatiquement',modal_share:'Partager mon ToolKit → Passer l\'attente',modal_close:'J\'attendrai',
     ip_title:'Mon IP Lookup',ip_desc:'Voyez votre IP publique, FAI et localisation instantanément.',bc_ip:'IP Lookup',ip_label:'Adresse IP (laissez vide pour détecter la vôtre)',ip_input_ph:'ex. 8.8.8.8 — ou laissez vide',ip_btn:'Rechercher IP',
     ip_r1:'Adresse IP',ip_r2:'FAI / Organisation',ip_r3:'Ville',ip_r4:'Région / État',ip_r5:'Pays',ip_r6:'Fuseau horaire',ip_r7:'Coordonnées',ip_r9:'Code postal',
     json_title:'Mon Formateur et Validateur JSON',json_desc:'Laissez-moi arranger ça — formatez, validez ou minifiez votre JSON.',bc_json:'Formateur JSON',
@@ -1080,7 +1046,7 @@ const LANGS = {
     wc_clear:'Effacer',wc_copy:'Copier le texte',wc_kw:'Mots-clés principaux',
     con_name:'Nom',con_email:'Email',con_subj:'Sujet',con_msg:'Message',con_send:'Envoyer',
     con_name_ph:'Votre nom complet',con_msg_ph:'Décrivez votre demande…',con_thanks:"Votre application de messagerie va s'ouvrir avec le message prêt à envoyer. Sinon, écrivez à admin@my-toolkits.com.",
-    lang_auto:'Détecté automatiquement',uses_left:'utilisations restantes',uses_left_one:'utilisation restante'
+    lang_auto:'Détecté automatiquement'
   },
   de:{flag:'🇩🇪',code:'DE',dir:'ltr',
     foot_privacy:"Datenschutzerklärung",
@@ -1099,7 +1065,6 @@ const LANGS = {
     faq1_q:'Was kann ich mit meinem ToolKit tun?',faq1_a:'JSON formatieren, HEIC-Fotos konvertieren, IPs nachschlagen, Lottie-Animationen abspielen und Wörter zählen.',
     faq2_q:'Sind meine Dateien sicher?',faq2_a:'Ja — alles wird in Ihrem Browser verarbeitet. Nichts wird hochgeladen.',
     faq3_q:'Gibt es Kosten?',faq3_a:'Völlig kostenlos. Kein Konto, keine Anmeldung, keine Nutzungslimits.',
-    modal_title:'Meine Tools brauchen eine kurze Pause',modal_body:'Sie haben alle 3 kostenlosen Nutzungen verbraucht.',modal_sub:'Abkühlung wird automatisch zurückgesetzt',modal_share:'Mein ToolKit teilen → Warten überspringen',modal_close:'Ich warte',
     ip_title:'Mein IP-Lookup',ip_desc:'Ihre öffentliche IP, ISP und Standort sofort sehen.',bc_ip:'IP-Lookup',ip_label:'IP-Adresse (leer lassen für Ihre eigene)',ip_input_ph:'z.B. 8.8.8.8 — oder leer lassen',ip_btn:'IP nachschlagen',
     ip_r1:'IP-Adresse',ip_r2:'ISP / Organisation',ip_r3:'Stadt',ip_r4:'Region / Bundesland',ip_r5:'Land',ip_r6:'Zeitzone',ip_r7:'Koordinaten',ip_r9:'Postleitzahl',
     json_title:'Mein JSON-Formatierer und Validator',json_desc:'Lassen Sie mich das bereinigen — JSON sofort formatieren, validieren oder minimieren.',bc_json:'JSON-Formatierer',
@@ -1121,7 +1086,7 @@ const LANGS = {
     wc_clear:'Löschen',wc_copy:'Text kopieren',wc_kw:'Top-Schlüsselwörter',
     con_name:'Name',con_email:'E-Mail',con_subj:'Betreff',con_msg:'Nachricht',con_send:'Nachricht senden',
     con_name_ph:'Ihr vollständiger Name',con_msg_ph:'Beschreiben Sie Ihre Anfrage…',con_thanks:"Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Falls nicht, schreiben Sie an admin@my-toolkits.com.",
-    lang_auto:'Automatisch erkannt',uses_left:'kostenlose Nutzungen übrig',uses_left_one:'kostenlose Nutzung übrig'
+    lang_auto:'Automatisch erkannt'
   },
   ar:{flag:'🇸🇦',code:'AR',dir:'rtl',
     foot_privacy:"سياسة الخصوصية",
@@ -1140,7 +1105,6 @@ const LANGS = {
     faq1_q:'ماذا يمكنني فعله بأدواتي؟',faq1_a:'تنسيق JSON، تحويل صور HEIC، البحث عن IPs، تشغيل رسوم Lottie، وعدّ الكلمات.',
     faq2_q:'هل ملفاتي آمنة؟',faq2_a:'نعم — كل المعالجة تتم في متصفحك. لا شيء يُرفع إلى أي خادم.',
     faq3_q:'هل هناك تكلفة؟',faq3_a:'مجاني تماماً. بدون حساب، بدون تسجيل، وبدون حدود للاستخدام.',
-    modal_title:'أدواتي تحتاج استراحة قصيرة',modal_body:'لقد استخدمت الـ3 استخدامات المجانية. شارك الموقع للتخطي.',modal_sub:'يُعاد التعيين تلقائياً',modal_share:'شارك أدواتي → تخطَّ الانتظار',modal_close:'سأنتظر',
     ip_title:'بحث عن عنوان IP',ip_desc:'اعرف IP العام والموقع الجغرافي فوراً.',bc_ip:'بحث IP',ip_label:'عنوان IP (اتركه فارغاً للكشف التلقائي)',ip_input_ph:'مثل 8.8.8.8 أو اتركه فارغاً',ip_btn:'ابحث عن IP',
     ip_r1:'عنوان IP',ip_r2:'مزود الإنترنت',ip_r3:'المدينة',ip_r4:'المنطقة',ip_r5:'الدولة',ip_r6:'المنطقة الزمنية',ip_r7:'الإحداثيات',ip_r9:'الرمز البريدي',
     json_title:'منسق JSON والتحقق منه',json_desc:'اتركني أرتب ذلك — نسّق أو تحقق أو صغّر JSON فوراً.',bc_json:'منسق JSON',
@@ -1162,7 +1126,7 @@ const LANGS = {
     wc_clear:'مسح',wc_copy:'نسخ النص',wc_kw:'أبرز الكلمات المفتاحية',
     con_name:'الاسم',con_email:'البريد الإلكتروني',con_subj:'الموضوع',con_msg:'الرسالة',con_send:'إرسال الرسالة',
     con_name_ph:'اسمك الكامل',con_msg_ph:'صف استفسارك…',con_thanks:"سيفتح تطبيق البريد لديك والرسالة جاهزة للإرسال. إن لم يفتح، راسلنا على admin@my-toolkits.com.",
-    lang_auto:'تم الكشف تلقائياً',uses_left:'استخدامات مجانية متبقية',uses_left_one:'استخدام مجاني متبقٍ'
+    lang_auto:'تم الكشف تلقائياً'
   },
   zh:{flag:'🇨🇳',code:'ZH',dir:'ltr',
     foot_privacy:"隐私政策",
@@ -1181,7 +1145,6 @@ const LANGS = {
     faq1_q:'我的工具集能做什么？',faq1_a:'格式化JSON、转换HEIC照片、查询IP地址、播放Lottie动画和统计字数。',
     faq2_q:'我的文件安全吗？',faq2_a:'是的——所有处理都在您的浏览器中进行。没有任何内容上传到服务器。',
     faq3_q:'需要付费吗？',faq3_a:'不需要。每2小时3次免费使用，完全免费。',
-    modal_title:'我的工具需要短暂休息',modal_body:'您已使用了全部3次免费使用。分享工具集以跳过等待。',modal_sub:'冷却时间自动重置',modal_share:'分享我的工具集 → 跳过等待',modal_close:'我等待',
     ip_title:'IP地址查询',ip_desc:'立即查看您的公共IP和地理位置。',bc_ip:'IP查询',ip_label:'IP地址（留空检测您的IP）',ip_input_ph:'例如 8.8.8.8 — 或留空',ip_btn:'查询IP',
     ip_r1:'IP地址',ip_r2:'ISP / 组织',ip_r3:'城市',ip_r4:'地区 / 省份',ip_r5:'国家',ip_r6:'时区',ip_r7:'坐标',ip_r9:'邮政编码',
     json_title:'JSON格式化与验证工具',json_desc:'让我来整理 — 立即格式化、验证或压缩您的JSON。',bc_json:'JSON格式化',
@@ -1203,7 +1166,7 @@ const LANGS = {
     wc_clear:'清除',wc_copy:'复制文字',wc_kw:'高频关键词（排除常用词）',
     con_name:'姓名',con_email:'邮箱',con_subj:'主题',con_msg:'消息',con_send:'发送消息',
     con_name_ph:'您的全名',con_msg_ph:'描述您的问题…',con_thanks:"您的邮件应用将打开，消息已准备好发送。如未打开，请发送邮件至 admin@my-toolkits.com。",
-    lang_auto:'根据您的位置自动检测',uses_left:'次免费使用剩余',uses_left_one:'次免费使用剩余'
+    lang_auto:'根据您的位置自动检测'
   },
   tr:{flag:'🇹🇷',code:'TR',dir:'ltr',
     foot_privacy:"Gizlilik Politikası",
@@ -1222,7 +1185,6 @@ const LANGS = {
     faq1_q:'ToolKit\'imle ne yapabilirim?',faq1_a:'JSON biçimlendirme, HEIC fotoğraf dönüştürme, IP sorgulama, Lottie animasyonları ve kelime sayma.',
     faq2_q:'Dosyalarım güvende mi?',faq2_a:'Evet — tüm işlemler tarayıcınızda yapılır. Hiçbir şey yüklenmez.',
     faq3_q:'Ücretli mi?',faq3_a:'Tamamen ücretsiz. Hesap yok, kayıt yok, kullanım sınırı yok.',
-    modal_title:'Araçlarım kısa bir mola istiyor',modal_body:'3 ücretsiz kullanımınızı tükettiniz. ToolKit\'i paylaşarak beklemeyi atlayın.',modal_sub:'Soğuma süresi otomatik sıfırlanır',modal_share:'ToolKit\'imi paylaş → Atla',modal_close:'Bekleyeceğim',
     ip_title:'IP Adresi Sorgulama',ip_desc:'Genel IP\'nizi ve coğrafi konumunuzu anında görün.',bc_ip:'IP Sorgulama',ip_label:'IP adresi (otomatik algılama için boş bırakın)',ip_input_ph:'örn. 8.8.8.8 — veya boş bırakın',ip_btn:'IP Sorgula',
     ip_r1:'IP Adresi',ip_r2:'ISP / Kuruluş',ip_r3:'Şehir',ip_r4:'Bölge / Eyalet',ip_r5:'Ülke',ip_r6:'Saat Dilimi',ip_r7:'Koordinatlar',ip_r9:'Posta Kodu',
     json_title:'JSON Biçimleyici ve Doğrulayıcı',json_desc:'Halledelim — JSON\'unuzu anında biçimlendirin, doğrulayın veya küçültün.',bc_json:'JSON Biçimleyici',
@@ -1244,7 +1206,7 @@ const LANGS = {
     wc_clear:'Temizle',wc_copy:'Metni kopyala',wc_kw:'En çok kullanılan anahtar kelimeler',
     con_name:'Ad Soyad',con_email:'E-posta',con_subj:'Konu',con_msg:'Mesaj',con_send:'Mesaj gönder',
     con_name_ph:'Tam adınız',con_msg_ph:'Sorgunuzu açıklayın…',con_thanks:"E-posta uygulamanız mesaj gönderilmeye hazır şekilde açılacak. Açılmazsa admin@my-toolkits.com adresine yazın.",
-    lang_auto:'Konumunuzdan otomatik algılandı',uses_left:'ücretsiz kullanım kaldı',uses_left_one:'ücretsiz kullanım kaldı'
+    lang_auto:'Konumunuzdan otomatik algılandı'
   },
   nl:{flag:'🇳🇱',code:'NL',dir:'ltr',
     foot_privacy:"Privacybeleid",
@@ -1263,8 +1225,7 @@ const LANGS = {
     faq1_q:'Wat kan ik doen met mijn ToolKit?',faq1_a:"JSON formatteren, HEIC-foto's converteren, IP-adressen opzoeken, Lottie-animaties afspelen en woorden tellen.",
     faq2_q:'Zijn mijn bestanden veilig?',faq2_a:'Ja — alle verwerking gebeurt in jouw browser. Er wordt niets naar een server geüpload.',
     faq3_q:'Kost het iets?',faq3_a:'Volledig gratis. Geen account, geen registratie en geen gebruikslimiet.',
-    modal_title:'Mijn tools hebben even pauze nodig',modal_body:'Je hebt alle 3 gratis beurten gebruikt. Deel ToolKit om de wachttijd over te slaan.',modal_sub:'Wachttijd wordt automatisch gereset',modal_share:'Mijn ToolKit delen → Wachttijd overslaan',modal_close:'Ik wacht wel',
-    cd_msg:'Wachttijd: ',ip_title:'Mijn IP-adres opzoeker',ip_desc:'Zie direct je publieke IP, internetprovider en locatie — of zoek elk IP-adres op.',
+    ip_title:'Mijn IP-adres opzoeker',ip_desc:'Zie direct je publieke IP, internetprovider en locatie — of zoek elk IP-adres op.',
     bc_ip:'IP-opzoeker',ip_label:'IP-adres (leeg laten om je eigen IP te detecteren)',ip_input_ph:'bijv. 8.8.8.8 — of laat leeg',ip_btn:'IP opzoeken',
     ip_r1:'IP-adres',ip_r2:'ISP / Organisatie',ip_r3:'Stad',ip_r4:'Regio / Provincie',ip_r5:'Land',ip_r6:'Tijdzone',ip_r7:'Coördinaten',ip_r9:'Postcode',
     json_title:'Mijn JSON-formatter & Validator',json_desc:'Laat mij dat opruimen — formatteer, valideer of minimaliseer je JSON direct.',bc_json:'JSON-formatter',
@@ -1286,7 +1247,7 @@ const LANGS = {
     wc_clear:'Wissen',wc_copy:'Tekst kopiëren',wc_kw:'Meest voorkomende trefwoorden (zonder stopwoorden)',
     con_name:'Naam',con_email:'E-mail',con_subj:'Onderwerp',con_msg:'Bericht',con_send:'Bericht versturen',
     con_name_ph:'Je volledige naam',con_msg_ph:'Beschrijf je vraag…',con_thanks:"Je e-mailapp opent met het bericht klaar om te verzenden. Lukt dat niet, mail dan naar admin@my-toolkits.com.",
-    lang_auto:'Automatisch gedetecteerd op basis van je locatie',uses_left:'gratis gebruik over',uses_left_one:'gratis gebruik over'
+    lang_auto:'Automatisch gedetecteerd op basis van je locatie'
   },
   pt:{flag:'🇵🇹',code:'PT',dir:'ltr',
     foot_privacy:"Política de Privacidade",
@@ -1305,8 +1266,7 @@ const LANGS = {
     faq1_q:'O que posso fazer com o meu ToolKit?',faq1_a:'Formatar JSON, converter fotos HEIC, pesquisar endereços IP, reproduzir animações Lottie e contar palavras.',
     faq2_q:'Os meus ficheiros estão seguros?',faq2_a:'Sim — todo o processamento acontece no teu browser. Nada é enviado para um servidor.',
     faq3_q:'Tem algum custo?',faq3_a:'Totalmente gratuito. Sem conta, sem registo e sem limites de utilização.',
-    modal_title:'As minhas ferramentas precisam de uma pausa',modal_body:'Usaste as 3 utilizações gratuitas. Partilha o ToolKit para saltar a espera.',modal_sub:'O tempo de espera é reposto automaticamente',modal_share:'Partilhar o Meu ToolKit → Saltar a espera',modal_close:'Vou esperar',
-    cd_msg:'Tempo de espera: ',ip_title:'O Meu Pesquisador de Endereço IP',ip_desc:'Vê o teu IP público, fornecedor e localização instantaneamente — ou pesquisa qualquer endereço IP.',
+    ip_title:'O Meu Pesquisador de Endereço IP',ip_desc:'Vê o teu IP público, fornecedor e localização instantaneamente — ou pesquisa qualquer endereço IP.',
     bc_ip:'Pesquisador de IP',ip_label:'Endereço IP (deixa em branco para detetar o teu próprio IP)',ip_input_ph:'ex: 8.8.8.8 — ou deixa em branco',ip_btn:'Pesquisar IP',
     ip_r1:'Endereço IP',ip_r2:'ISP / Organização',ip_r3:'Cidade',ip_r4:'Região / Distrito',ip_r5:'País',ip_r6:'Fuso horário',ip_r7:'Coordenadas',ip_r9:'Código postal',
     json_title:'O Meu Formatador & Validador JSON',json_desc:'Deixa-me tratar disso — formata, valida ou minifica o teu JSON instantaneamente.',bc_json:'Formatador JSON',
@@ -1328,7 +1288,7 @@ const LANGS = {
     wc_clear:'Limpar',wc_copy:'Copiar texto',wc_kw:'Palavras-chave mais frequentes (sem palavras de paragem)',
     con_name:'Nome',con_email:'E-mail',con_subj:'Assunto',con_msg:'Mensagem',con_send:'Enviar mensagem',
     con_name_ph:'O teu nome completo',con_msg_ph:'Descreve a tua questão…',con_thanks:"A tua aplicação de e-mail vai abrir com a mensagem pronta a enviar. Se não abrir, escreve para admin@my-toolkits.com.",
-    lang_auto:'Detetado automaticamente com base na tua localização',uses_left:'utilizações grátis restantes',uses_left_one:'utilização grátis restante'
+    lang_auto:'Detetado automaticamente com base na tua localização'
   }
 };
 
@@ -1363,7 +1323,6 @@ function applyLang(lang){
   });
   // Save preference
   try{localStorage.setItem('tk_lang', lang)}catch{}
-  rbars();
 }
 
 function setLang(lang){
@@ -1391,84 +1350,6 @@ function detectLang(){
 }
 
 // ══════════════════════════════════════
-// COOLDOWN (2-hour window, 3 uses)
-// ══════════════════════════════════════
-const LIMIT = 9999;
-const WINDOW_MS = 2 * 60 * 60 * 1000; // 2 hours
-
-function getUD(){
-  try{
-    const d=JSON.parse(localStorage.getItem('tk_u')||'null');
-    if(!d) return {ts:0,n:0,sh:false};
-    return d;
-  }catch{return{ts:0,n:0,sh:false}}
-}
-function saveUD(d){try{localStorage.setItem('tk_u',JSON.stringify(d))}catch{}}
-
-function resetIfExpired(){
-  const d=getUD();
-  const now=Date.now();
-  if(now - d.ts >= WINDOW_MS){d.ts=now;d.n=0;d.sh=false;saveUD(d)}
-  return getUD();
-}
-
-function canUse(){const d=resetIfExpired();return d.n<LIMIT+(d.sh?1:0)}
-function recUse(){const d=resetIfExpired();d.n++;saveUD(d);rbars()}
-
-function getRemainingMs(){
-  const d=getUD();
-  return Math.max(0, WINDOW_MS-(Date.now()-d.ts));
-}
-
-function formatCountdown(ms){
-  const s=Math.ceil(ms/1000);
-  const m=Math.floor(s/60),sec=s%60;
-  const h=Math.floor(m/60),min=m%60;
-  if(h>0) return `${h}h ${min.toString().padStart(2,'0')}m ${sec.toString().padStart(2,'0')}s`;
-  return `${min.toString().padStart(2,'0')}m ${sec.toString().padStart(2,'0')}s`;
-}
-
-let cdInterval=null;
-function startCdTimer(){
-  clearInterval(cdInterval);
-  const el=document.getElementById('cd-clock');
-  function tick(){
-    const ms=getRemainingMs();
-    if(el) el.textContent=formatCountdown(ms);
-    const ub=document.querySelectorAll('.cd-timer');
-    ub.forEach(u=>u.textContent=formatCountdown(ms));
-    if(ms<=0){clearInterval(cdInterval);closeM();rbars()}
-  }
-  tick();
-  cdInterval=setInterval(tick,1000);
-}
-
-function check(cb){
-  if(canUse()){recUse();cb()}
-  else{document.getElementById('lm').classList.add('open');startCdTimer()}
-}
-function closeM(){document.getElementById('lm').classList.remove('open');clearInterval(cdInterval)}
-function shareUnlock(){
-  const d=resetIfExpired();
-  if(!d.sh){d.sh=true;saveUD(d);rbars()}
-  const msg='Check out my ToolKit — free browser tools with no login! JSON formatter, HEIC converter, IP lookup & more.';
-  if(navigator.share)navigator.share({title:'My ToolKit',text:msg,url:location.href});
-  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent(location.href),'_blank');
-  closeM();
-}
-
-function rbar(id){
-  const el=document.getElementById(id);if(!el)return;
-  const d=resetIfExpired(),lim=LIMIT+(d.sh?1:0),rem=Math.max(0,lim-d.n);
-  const dots=Array.from({length:lim},(_,i)=>`<div class="dot ${i<d.n?'on':''}"></div>`).join('');
-  const remText=rem===1?(t('uses_left_one')):(rem+' '+(t('uses_left')));
-  const cdMs=getRemainingMs();
-  const cdStr=cdMs>0&&rem===0?`<span class="cd-timer">${formatCountdown(cdMs)}</span>`:'';
-  el.innerHTML=`<div class="ub"><span class="utx">${remText}${cdStr?'&nbsp;·&nbsp;'+cdStr:''}</span><div class="ud">${dots}</div></div>`;
-}
-function rbars(){['ip-ub','json-ub','heic-ub','lot-ub','wc-ub'].forEach(rbar)}
-
-// ══════════════════════════════════════
 // NAVIGATION
 // ══════════════════════════════════════
 const PAGES=['home','ip-lookup','json-formatter','heic-to-jpg','lottie-player','word-counter','about','privacy','contact','blog','blog-post'];
@@ -1478,7 +1359,7 @@ function goTo(id){
   if(['home','ip-lookup','json-formatter','heic-to-jpg','lottie-player','word-counter'].includes(id))document.getElementById('nav-home')?.classList.add('on');
   if(['about','privacy','contact'].includes(id))document.getElementById('nav-'+id)?.classList.add('on');
   if(['blog','blog-post'].includes(id))document.getElementById('nav-blog')?.classList.add('on');
-  window.scrollTo(0,0);rbars();
+  window.scrollTo(0,0);
   if(id==='word-counter')doWC();
   if(id==='blog')initBlog();
   try{history.replaceState(null,'',id==='home'?location.pathname:'#'+id)}catch(e){}
@@ -1492,7 +1373,6 @@ function ftools(q){document.querySelectorAll('.tc').forEach(c=>{c.style.display=
 // IP LOOKUP
 // ══════════════════════════════════════
 async function doIP(){
-  check(async()=>{
     const btn=document.getElementById('ipbtn'),sp=document.getElementById('ipspin');
     btn.disabled=true;sp.style.display='inline-block';
     const ip=document.getElementById('cip').value.trim();
@@ -1517,7 +1397,6 @@ async function doIP(){
       al.className='al al-er';al.style.display='flex';al.textContent='✗ '+e.message;
     }
     btn.disabled=false;sp.style.display='none';
-  });
 }
 
 // ══════════════════════════════════════
@@ -1527,7 +1406,6 @@ let jm='format';
 function setJM(m){jm=m;document.querySelectorAll('#jtabs .tab').forEach((tab,i)=>tab.classList.toggle('on',['format','validate','minify'][i]===m))}
 function hl(j){return j.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,m=>{if(/^"/.test(m))return/:$/.test(m)?`<span class="jk">${m}</span>`:`<span class="js">${m}</span>`;if(/true|false/.test(m))return`<span class="jb">${m}</span>`;if(/null/.test(m))return`<span class="jnu">${m}</span>`;return`<span class="jn">${m}</span>`})}
 function doJSON(){
-  check(()=>{
     const raw=document.getElementById('ji').value.trim(),al=document.getElementById('j-al'),out=document.getElementById('jo');
     if(!raw){al.className='al al-er';al.style.display='flex';al.textContent=t('json_label');out.style.display='none';return}
     try{
@@ -1538,7 +1416,6 @@ function doJSON(){
       al.className='al al-ok';al.style.display='flex';al.textContent='✓ '+f.split('\n').length+' lines';
       out.style.display='block';out.innerHTML=hl(f);
     }catch(e){al.className='al al-er';al.style.display='flex';al.textContent='✗ '+e.message;out.style.display='none'}
-  });
 }
 function copyJ(){navigator.clipboard.writeText(document.getElementById('jo').textContent||'').then(()=>{const a=document.getElementById('j-al');a.className='al al-ok';a.style.display='flex';a.textContent='✓ Copied'})}
 function clearJ(){document.getElementById('ji').value='';document.getElementById('jo').style.display='none';document.getElementById('j-al').style.display='none'}
@@ -1552,7 +1429,6 @@ function hDL(){document.getElementById('hd').classList.remove('dov')}
 function hDD(e){e.preventDefault();document.getElementById('hd').classList.remove('dov');doHEIC(e.dataTransfer.files)}
 async function doHEIC(files){
   if(!files.length)return;
-  check(async()=>{
     hConv=[];const fmt=document.getElementById('hf').value,qual=parseInt(document.getElementById('hq').value)/100;
     const prog=document.getElementById('hp'),fill=document.getElementById('hpf'),pct=document.getElementById('hpp'),lbl=document.getElementById('hpl');
     prog.style.display='block';const arr=Array.from(files);
@@ -1566,7 +1442,6 @@ async function doHEIC(files){
     document.getElementById('hdl').textContent=hConv.length+' file(s) converted';
     document.getElementById('hg').innerHTML=hConv.map(f=>`<div class="ip2"><img src="${f.url}" alt="${f.name}" loading="lazy"><div class="ipl">${f.name}<br><a href="${f.url}" download="${f.name}" style="color:var(--blue);font-size:11px;font-weight:500;text-decoration:none">↓ Download</a></div></div>`).join('');
     document.getElementById('hr').style.display='block';
-  });
 }
 async function convH(file,fmt,qual){return new Promise((res,rej)=>{const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth||800;c.height=img.naturalHeight||600;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>b?res(b):rej(),fmt,qual)};img.onerror=()=>{const c=document.createElement('canvas');c.width=480;c.height=360;const ctx=c.getContext('2d');ctx.fillStyle='#E2E8F0';ctx.fillRect(0,0,480,360);ctx.fillStyle='#64748B';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText('HEIC: needs Chrome 117+, Safari 17+, Edge 117+',240,180);c.toBlob(res,fmt,qual)};img.src=e.target.result};reader.readAsDataURL(file)})}
 function dlAll(){hConv.forEach(f=>{const a=document.createElement('a');a.href=f.url;a.download=f.name;a.click()})}
@@ -1578,15 +1453,15 @@ let lanim=null,ldata=null,lplay=true,ltotal=0,lcols=[];
 function lDO(e){e.preventDefault();document.getElementById('ldrop').classList.add('dov')}
 function lDL(){document.getElementById('ldrop').classList.remove('dov')}
 function lDD(e){e.preventDefault();document.getElementById('ldrop').classList.remove('dov');if(e.dataTransfer.files[0])doLFile(e.dataTransfer.files[0])}
-function doLFile(file){if(!file)return;check(()=>{const r=new FileReader();r.onload=e=>{try{loadL(JSON.parse(e.target.result))}catch{alert('Invalid Lottie JSON.')}};r.readAsText(file)})}
-function doLURL(){const url=document.getElementById('lurl').value.trim();if(!url)return;check(()=>{fetch(url).then(r=>r.json()).then(loadL).catch(()=>alert('Could not load URL.'))})}
+function doLFile(file){if(!file)return;const r=new FileReader();r.onload=e=>{try{loadL(JSON.parse(e.target.result))}catch{alert('Invalid Lottie JSON.')}};r.readAsText(file)}
+function doLURL(){const url=document.getElementById('lurl').value.trim();if(!url)return;fetch(url).then(r=>r.json()).then(loadL).catch(()=>alert('Could not load URL.'))}
 function doLSample(){
-  check(()=>{loadL({"v":"5.7.4","fr":30,"ip":0,"op":90,"w":300,"h":300,"nm":"My Sample","ddd":0,"assets":[],"layers":[
+  loadL({"v":"5.7.4","fr":30,"ip":0,"op":90,"w":300,"h":300,"nm":"My Sample","ddd":0,"assets":[],"layers":[
     {"ddd":0,"ind":1,"ty":4,"nm":"Blue ring","sr":1,"ks":{"o":{"a":0,"k":100},"r":{"a":1,"k":[{"i":{"x":[0.5],"y":[1]},"o":{"x":[0.5],"y":[0]},"t":0,"s":[0]},{"t":90,"s":[360]}]},"p":{"a":0,"k":[150,150,0]},"a":{"a":0,"k":[0,0,0]},"s":{"a":0,"k":[100,100,100]}},"ao":0,
      "shapes":[{"ty":"gr","it":[{"ty":"el","s":{"a":0,"k":[120,120]},"p":{"a":0,"k":[0,0]}},{"ty":"st","c":{"a":0,"k":[0.145,0.388,0.922,1]},"nm":"Blue stroke","o":{"a":0,"k":100},"w":{"a":0,"k":12},"lc":2,"lj":2},{"ty":"fl","c":{"a":0,"k":[0.145,0.388,0.922,0.12]},"nm":"Blue fill","o":{"a":0,"k":100},"r":1},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":90,"st":0,"bm":0},
     {"ddd":0,"ind":2,"ty":4,"nm":"Orange dot","sr":1,"ks":{"o":{"a":0,"k":100},"r":{"a":0,"k":0},"p":{"a":0,"k":[150,90,0]},"a":{"a":0,"k":[0,0,0]},"s":{"a":0,"k":[100,100,100]}},"ao":0,
      "shapes":[{"ty":"gr","it":[{"ty":"el","s":{"a":0,"k":[24,24]},"p":{"a":0,"k":[0,0]}},{"ty":"fl","c":{"a":0,"k":[1,0.5,0.1,1]},"nm":"Orange","o":{"a":0,"k":100},"r":1},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":90,"st":0,"bm":0}
-  ]})});
+  ]});
 }
 function loadL(data){
   if(lanim){lanim.destroy();lanim=null}
@@ -1663,7 +1538,7 @@ function doWC(){
 // ══════════════════════════════════════
 // CONTACT
 // ══════════════════════════════════════
-function doContact(){const g=id=>document.getElementById(id).value.trim(),cm=document.getElementById('cm');if(!g('cm')){cm.value='';cm.reportValidity();cm.focus();return}const who=[g('cn')&&'Name: '+g('cn'),g('ce')&&'Email: '+g('ce')].filter(Boolean);const body=g('cm').replace(/\r?\n/g,'\r\n')+(who.length?'\r\n\r\n--\r\n'+who.join('\r\n'):'');location.href='mailto:admin@my-toolkits.com?subject='+encodeURIComponent('My ToolKit: '+g('cs'))+'&body='+encodeURIComponent(body);document.getElementById('c-al').style.display='flex'}
+function doContact(){const g=id=>document.getElementById(id).value.trim(),cm=document.getElementById('cm'),ce=document.getElementById('ce');if(!g('cm')){cm.value='';cm.reportValidity();cm.focus();return}if(!ce.reportValidity())return;const who=[g('cn')&&'Name: '+g('cn'),g('ce')&&'Email: '+g('ce')].filter(Boolean);const body=g('cm').replace(/\r?\n/g,'\r\n')+(who.length?'\r\n\r\n--\r\n'+who.join('\r\n'):'');location.href='mailto:admin@my-toolkits.com?subject='+encodeURIComponent('My ToolKit: '+g('cs'))+'&body='+encodeURIComponent(body);const al=document.getElementById('c-al');al.style.display='flex';al.scrollIntoView({block:'nearest'})}
 
 // ══════════════════════════════════════
 // INIT
@@ -2551,7 +2426,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   detectLang();
   // Pre-render blog grid so crawlers see content immediately
   renderBlogGrid('all'); postsLoaded=true;
-  rbars();
   const h=location.hash.replace('#','');
   if(h&&PAGES.includes(h))goTo(h);
   else if(h==='blog')initBlog();
