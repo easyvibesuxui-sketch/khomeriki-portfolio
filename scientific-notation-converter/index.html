@@ -301,6 +301,11 @@ padding:10px 12px;margin-top:12px}
 <p><strong>Division:</strong> divide the coefficients and subtract the exponents.</p>
 <p><strong>Addition and subtraction</strong> require the exponents to match first. (2 &times; 10&sup3;) + (3 &times; 10&#8308;) becomes (0.2 &times; 10&#8308;) + (3 &times; 10&#8308;) = 3.2 &times; 10&#8308;.</p>
 <p>After any operation, renormalise so the coefficient falls between 1 and 10 &mdash; and round to the number of significant figures justified by your least precise input, since arithmetic cannot create precision that was not in the measurements.</p>
+<h2>Worked example: one light-year in metres</h2>
+<p>A light-year is the distance light travels in one Julian year, and both inputs are exact by definition. The speed of light is 299,792,458 m/s. A Julian year is 365.25 days &times; 86,400 s = 31,557,600 s.</p>
+<p>In scientific notation the calculation is (2.99792458 &times; 10&#8312;) &times; (3.15576 &times; 10&#8311;). Multiply the coefficients: 2.99792458 &times; 3.15576 = 9.4607304725808. Add the exponents: 8 + 7 = 15. The answer is 9.4607304725808 &times; 10&sup1;&#8309; m, or 9.461 &times; 10&sup1;&#8309; m to four significant figures.</p>
+<p>Now the rounding trap. Round the inputs to four figures first and you get 2.998 &times; 3.156 = 9.461688, which rounds to 9.462 &times; 10&sup1;&#8309;. The last digit is wrong. Carry one extra digit through the calculation instead (2.9979 &times; 3.1558 = 9.46077&hellip;, which gives 9.461 &times; 10&sup1;&#8309;) and round only at the end.</p>
+<p>The exact value, 9,460,730,472,580,800, also shows the floating-point limit from the section above. It is larger than JavaScript&rsquo;s <code>Number.MAX_SAFE_INTEGER</code> (9,007,199,254,740,991), so not every whole number near it can be stored: type <code>9460730472580801</code> into a browser console and you get back 9460730472580800. Paste the value into the converter above with 4 significant figures and it returns <code>9.461e+15</code>, or 9.461 peta in engineering form.</p>
 <h2>Frequently asked questions</h2>
 <h3>What is scientific notation?</h3>
 <p>Writing a number as a coefficient between 1 and 10 multiplied by a power of ten. 123,000,000 becomes 1.23 times 10 to the 8th, usually written 1.23e8 in code.</p>

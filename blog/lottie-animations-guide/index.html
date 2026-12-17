@@ -7,7 +7,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Lottie Animations: The Complete Guide for Designers in 2026","description":"Lottie is the standard for web and mobile animations in 2026. Here's everything designers need to know — from creation to production.","datePublished":"2026-05-03","dateModified":"2026-05-03","author":{"@type":"Organization","name":"My ToolKit"},"publisher":{"@type":"Organization","name":"My ToolKit","url":"https://my-toolkits.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://my-toolkits.com/blog/lottie-animations-guide/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Lottie Animations: The Complete Guide for Designers in 2026","description":"Lottie is the standard for web and mobile animations in 2026. Here's everything designers need to know — from creation to production.","datePublished":"2026-05-03","dateModified":"2026-12-17","author":{"@type":"Organization","name":"My ToolKit"},"publisher":{"@type":"Organization","name":"My ToolKit","url":"https://my-toolkits.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://my-toolkits.com/blog/lottie-animations-guide/"}}</script>
 <style>:root{
 --blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
 --cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
@@ -203,7 +203,7 @@ footer{padding:20px 20px 24px}
 <div class="bc"><a href="/">Home</a> › <a href="/blog/">Blog</a> › Lottie Animations: The Complete Guide fo…</div>
 <span class="tagpill">design</span>
 <h1 class="title">Lottie Animations: The Complete Guide for Designers in 2026</h1>
-<div class="meta"><span>May 3, 2026</span><span>7 min read</span><span>By My ToolKit</span></div>
+<div class="meta"><span>May 3, 2026</span><span>Updated December 2026</span><span>8 min read</span><span>By My ToolKit</span></div>
 <article>
 <h2>What is Lottie and why does it matter?</h2>
 <p>Lottie is an open-source animation format created by Airbnb's design team in 2017. It renders Adobe After Effects animations in real time using JSON data — producing vector animations that are small, scalable, and interactive. In 2026, Lottie is the standard animation format for web, iOS, and Android applications.</p><p class="trytool"><span>Try it:</span><a href="/lottie-player/">Lottie Player &rarr;</a></p>
@@ -234,6 +234,13 @@ footer{padding:20px 20px 24px}
 
 <h2>Getting free Lottie animations</h2>
 <p>LottieFiles.com is the largest community with thousands of free animations. You can download any animation as a .json file and preview it directly in my Lottie player — which also lets you edit colors and control playback before adding it to your project.</p>
+
+<h2>Worked example: reading the numbers inside a Lottie file</h2>
+<p>A Lottie file is plain JSON, and five top-level fields tell you most of what you need: <code>fr</code> (frame rate), <code>ip</code> and <code>op</code> (the in and out frames), and <code>w</code> and <code>h</code> (the canvas size in pixels). The duration is (op &minus; ip) &divide; fr.</p>
+<p>Take a loader with <code>"fr": 30, "ip": 0, "op": 90, "w": 512, "h": 512</code>. It runs for 90 frames, which is 3 seconds at 30 fps. In lottie-web, <code>anim.goToAndStop(45, true)</code> jumps to frame 45, the 1.5-second mark. <code>anim.setSpeed(2)</code> plays the whole loop in 1.5 seconds, and <code>anim.playSegments([0, 30], true)</code> plays only the first second.</p>
+<p>Now export the same loader as a GIF. A GIF stores every frame as a bitmap. 512 &times; 512 is 262,144 pixels, and with GIF&rsquo;s palette of up to 256 colours each pixel takes one byte, so that is 262,144 bytes per frame before compression, or 23,592,960 bytes (about 23.6 MB) of raw pixel data for 90 frames. LZW compression shrinks that a lot, but the cost still grows with every frame and every pixel. The Lottie file stores shapes and keyframes instead, so a 1024 &times; 1024 canvas barely changes its size.</p>
+<p>Timing differs too. GIF frame delays are set in hundredths of a second, so 30 fps (3.33 hundredths per frame) can only be approximated with delays of 3 or 4. Lottie keeps the exact frame rate.</p>
+<p>Drop a file into my <a href="/lottie-player/">Lottie player</a> and the metadata panel shows the frame count, frame rate, duration and dimensions, so you can check these numbers without opening the JSON.</p>
 
 <h2>Performance considerations</h2>
 <p>Lottie animations are generally performant, but complex animations with many layers can impact performance on low-end devices. Best practices: use the Canvas renderer for complex animations (better GPU acceleration), avoid animations that run continuously in the background, and keep layer counts under 30 for smooth performance on all devices.</p>
