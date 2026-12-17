@@ -4,5 +4,5 @@
 // apiBase: where the free page check API runs (our Hetzner server).
 window.NORMA = {
   checkoutUrl: "",
-  apiBase: "https://portfolio.23-88-49-185.sslip.io"
+  apiBase: "https://api.my-toolkits.com"
 };

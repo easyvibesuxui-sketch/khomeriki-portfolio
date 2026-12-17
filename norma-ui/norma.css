@@ -168,7 +168,7 @@ label{display:block;font-weight:600;font-size:16px}
   .ctas a.text{text-align:center}
   .stack{padding:40px 0 64px 24px}
   .card{padding:24px}.card dl{grid-template-columns:1fr}.card dt{padding-bottom:0;border:0}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;padding-right:40px;scroll-padding-inline:0 40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
   [role=tab]{flex:none}
   footer{padding:24px 20px;flex-direction:column;gap:8px}
   .amount{font-size:40px}

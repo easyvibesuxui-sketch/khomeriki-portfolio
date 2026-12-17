@@ -139,7 +139,7 @@
   function title(f) {
     var n = f.count, r = f.rule || '';
     switch (f.id) {
-      case 'C1': { var m = /(\d+) of (\d+)/.exec(f.message); return f.status === 'fail' && m ? m[1] + ' of ' + m[2] + ' text elements are below 4.5:1' : 'Text on images or gradients'; }
+      case 'C1': { var m = /(\d+) of (\d+)/.exec(f.message); return f.status === 'fail' && m ? m[1] + ' of ' + m[2] + (m[1] === '1' ? ' text elements is' : ' text elements are') + ' below 4.5:1' : 'Text on images or gradients'; }
       case 'C2': return 'Field borders are too faint to see';
       case 'L4': return 'The page scrolls sideways';
       case 'A1': return 'Keyboard focus is invisible';
@@ -148,7 +148,8 @@
       case 'S3': return /^Visible labels/.test(r) ? plural(n, 'field has no visible label', 'fields have no visible label') : r;
       case 'S4': return /^Targets/.test(r) ? plural(n, 'click target is', 'click targets are') + ' smaller than 24 × 24 px' : r;
       case 'T1': return /^Two type/.test(r) ? n + ' font families on one page' : r;
-      case 'T2': return /^Body text/.test(r) ? 'Body text is smaller than 14 px' : r;
+      case 'L1': return /spacing scale/i.test(r) ? 'Spacing is off the 4 px scale' : r;
+      case 'T2': return /^Body text/.test(r) ? 'Body text is smaller than 14 px' : /^Line height/.test(r) ? 'Line height is outside 1.45–1.65' : r;
       case 'T3': return 'Headings and buttons in Title Case';
       case 'W1': return plural(n, 'hype word', 'hype words');
       case 'W2': return /^Errors/.test(r) ? 'Vague error messages' : r;
