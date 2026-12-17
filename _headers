@@ -1,0 +1,7 @@
+# Keep the Cloudflare Pages copies of the site out of search engines.
+# Only my-toolkits.com should be indexed (Bing was indexing the pages.dev duplicate instead).
+https://my-toolkit-1qm.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.my-toolkit-1qm.pages.dev/*
+  X-Robots-Tag: noindex
