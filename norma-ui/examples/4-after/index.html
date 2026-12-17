@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><title>Create your Ledgerly account</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EC;--surface:#fff;--ink:#1B1A17;--ink-2:#55514A;--line:#D9D3C7;--field:#77716A;--accent:#1E5B43;--err:#A3261A;--err-bg:#FBEFEC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--surface);font-size:16px;line-height:1.5;display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:40px 80px;display:flex;flex-direction:column}
+.mark{font-family:Newsreader,serif;font-size:24px;font-weight:500;text-decoration:none;color:inherit}
+form{max-width:400px;margin-top:32px}
+h1{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.alt{margin-top:8px;color:var(--ink-2)}
+.alt a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+.field{margin-top:20px}
+label{display:block;font-weight:500;font-size:15px}
+.hint{font-size:14px;color:var(--ink-2);margin-top:4px}
+input{display:block;width:100%;height:48px;margin-top:8px;padding:0 16px;border:1px solid var(--field);border-radius:8px;font:16px "Instrument Sans";color:var(--ink);background:var(--surface)}
+input.focus{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+input[aria-invalid=true]{border-color:var(--err);border-width:2px;padding:0 15px}
+.error{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px;color:var(--err)}
+.error svg{flex:none;width:16px;height:16px;margin-top:2px}
+.error a{color:var(--err);font-weight:600;text-underline-offset:3px}
+.pw{position:relative}
+.pw button{position:absolute;right:4px;top:4px;height:40px;padding:0 12px;border:0;background:none;font:500 14px "Instrument Sans";color:var(--ink);cursor:pointer;border-radius:6px}
+.rules{list-style:none;margin-top:8px;font-size:14px;color:var(--ink-2);display:flex;gap:16px}
+.rules li{display:flex;gap:6px;align-items:center}
+.rules li.ok{color:var(--accent)}
+.rules svg{width:14px;height:14px}
+.primary{width:100%;height:48px;margin-top:28px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:600 16px "Instrument Sans";cursor:pointer;transition:background-color .15s ease-out}
+.primary:hover{background:#174835}
+.or{display:flex;align-items:center;gap:16px;margin:16px 0;font-size:14px;color:var(--ink-2)}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.secondary{width:100%;height:48px;border:1px solid var(--field);border-radius:8px;background:var(--surface);font:500 16px "Instrument Sans";color:var(--ink);display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer}
+.legal{margin-top:24px;font-size:14px;color:var(--ink-2)}
+.legal a{color:var(--ink-2)}
+aside{background:var(--paper);padding:112px 72px 48px;border-left:1px solid var(--line)}
+aside h2{font-family:Newsreader,serif;font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.015em;max-width:14em;text-wrap:balance}
+aside ol{list-style:none;margin-top:32px;counter-reset:s}
+aside li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+aside li:before{content:counter(s);font-family:Newsreader,serif;font-size:20px;line-height:1.3}
+aside li b{display:block;font-weight:600}
+aside li span{color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main><a class="mark" href="#">Ledgerly</a>
+<form novalidate>
+<h1 data-issue="1">Create your account</h1>
+<p class="alt">Already have one? <a href="#">Sign in</a></p>
+<div class="field" data-issue="2"><label for="name">Your name</label><p class="hint" id="name-h">Clients see it on invoices.</p><input id="name" name="name" autocomplete="name" aria-describedby="name-h" value="Nino Beridze"></div>
+<div class="field" data-issue="3"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" value="nino@studio.ge" aria-invalid="true" aria-describedby="email-e">
+<p class="error" id="email-e" data-issue="6"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8.5M8 11v.5"/></svg><span>This email already has an account. <a href="#">Sign in</a> or use a different email.</span></p></div>
+<div class="field"><label for="pw">Password</label><div class="pw"><input id="pw" name="password" type="password" autocomplete="new-password" class="focus" value="nino2024stud" aria-describedby="pw-r"><button type="button" aria-pressed="false">Show</button></div>
+<ul class="rules" id="pw-r"><li class="ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>10 or more characters</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg>Not a common password</li></ul></div>
+<button class="primary" type="submit" data-issue="4">Create account</button>
+<div class="or">or</div>
+<button class="secondary" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg>Continue with Google</button>
+<p class="legal" data-issue="5">By creating an account you agree to the <a href="#">Terms</a> and <a href="#">Privacy policy</a>.</p>
+</form></main>
+<aside><h2>Your first reminder can go out today</h2>
+<ol><li><div><b>Add a client</b><span>Name and email. You can import a CSV later.</span></div></li>
+<li><div><b>Send or upload an invoice</b><span>Ledgerly reads the due date from the PDF.</span></div></li>
+<li><div><b>Check the reminder wording</b><span>Three emails, from your address. Edit or switch off any of them.</span></div></li></ol></aside>
+</body></html>

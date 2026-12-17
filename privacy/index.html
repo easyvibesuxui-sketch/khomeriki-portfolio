@@ -231,7 +231,11 @@ footer{padding:20px 20px 24px}
 
       <h2>What I collect</h2>
       <p>Nothing that identifies you. There are no user accounts, no sign-ups and no newsletter. The tools (the JSON formatter, the image compressor, the HEIC converter, the Base64 encoder and the rest) run as JavaScript in your browser. Text you paste and files you drop stay on your device. They are not uploaded to me or to anyone else.</p>
-      <p>I don't run a server or a database of my own, so I have nowhere to keep what you type, even if I wanted to.</p>
+      <p>The one exception is the UI slop check, described below. For every other tool I have no server that could keep what you type.</p>
+
+      <h2>UI slop check</h2>
+      <p>The <a href="/slop-check/">UI slop check</a> is the only tool that uses a server of mine. When you paste a link, the server opens that page in a headless browser, the way any visitor would, and scores it. It keeps the link, the score and the findings for 24 hours, so the result link you can share keeps working, and then deletes them.</p>
+      <p>To allow each visitor 10 checks an hour, the server holds your IP address in memory for one hour. The check doesn't write your IP address to disk and doesn't store it with the result.</p>
 
       <h2>Hosting</h2>
       <p>The site is hosted on Cloudflare. Like any web host, Cloudflare receives your IP address, your browser's user agent and the address of the page when your browser requests a page, and uses them to deliver the page and to block attacks. How Cloudflare handles that data is set out in the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare privacy policy</a>.</p>

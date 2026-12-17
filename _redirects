@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects (AIL-158): the working name of the Norma UI pack
+/no-slop-ui /norma-ui/ 301
+/no-slop-ui/ /norma-ui/ 301

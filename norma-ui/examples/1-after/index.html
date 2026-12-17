@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><title>Ledgerly: invoices that follow up for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EC;--surface:#FFFFFF;--ink:#1B1A17;--ink-2:#4F4B44;--line:#D9D3C7;--line-strong:#8C857A;--accent:#1E5B43;--accent-ink:#FFFFFF;--late:#A3361F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+header{display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid var(--line)}
+.mark{font-family:Newsreader,serif;font-size:24px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+nav ul{display:flex;gap:32px;list-style:none;font-size:16px;align-items:center}
+nav a{text-decoration:none;padding:12px 0;display:inline-block}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+main{display:block}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:72px 0 64px}
+h1{font-family:Newsreader,serif;font-weight:500;font-size:60px;line-height:1.04;letter-spacing:-.025em}
+.lede{margin-top:24px;font-size:19px;line-height:1.55;color:var(--ink-2);max-width:31em}
+.actions{display:flex;gap:24px;align-items:center;margin-top:32px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;font-size:16px;transition:background-color .15s ease-out}
+.btn:hover{background:#174835}
+.link{font-weight:500;text-underline-offset:4px;padding:12px 0}
+.note{margin-top:20px;font-size:16px;color:var(--ink-2)}
+/* product shot */
+.app{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(27,26,23,.06),0 12px 32px -12px rgba(27,26,23,.18);overflow:hidden}
+.app-h{display:flex;justify-content:space-between;align-items:baseline;padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.app-h h2{font-size:16px;font-weight:600}
+.app-h span{font-size:14px;color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--ink-2);padding:12px 20px;border-bottom:1px solid var(--line);font-size:13px}
+td{padding:16px 20px;border-bottom:1px solid #ECE7DD;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.who{font-weight:500}.sub{color:var(--ink-2);font-size:13px;white-space:nowrap}
+.status{display:inline-flex;gap:8px;align-items:center;font-weight:500}
+.late{color:var(--late)}.paid{color:var(--accent)}
+.status svg{width:14px;height:14px}
+.trail{display:flex;gap:8px;margin-top:8px}
+.dot{font-size:13px;color:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:0 8px;line-height:24px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot.sent{border-color:var(--line-strong);color:var(--ink)}
+/* how it works */
+.how{border-top:1px solid var(--line);padding:56px 0 72px;display:grid;grid-template-columns:5fr 6fr;gap:64px}
+.how h2{font-family:Newsreader,serif;font-weight:500;font-size:34px;line-height:1.1;letter-spacing:-.015em}
+.how p.intro{margin-top:16px;color:var(--ink-2);max-width:28em}
+ol{list-style:none;counter-reset:d}
+ol li{display:grid;grid-template-columns:96px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+ol li:first-child{padding-top:0}
+.day{font-family:Newsreader,serif;font-size:24px;font-variant-numeric:tabular-nums}
+ol h3{font-size:16px;font-weight:600}
+ol p{color:var(--ink-2);margin-top:4px;max-width:34em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div class="wrap">
+<header><a class="mark" href="#" data-issue="1">Ledgerly</a>
+<nav aria-label="Main"><ul><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#signin">Sign in</a></li></ul></nav></header>
+<main>
+<section class="hero">
+<div>
+<h1 data-issue="3">Invoices that follow up for you.</h1>
+<p class="lede" data-issue="4">Ledgerly emails your client a polite reminder 3, 7 and 14 days after the due date, and stops the moment they pay. You stop writing awkward emails.</p>
+<div class="actions"><a class="btn" href="#new" data-issue="2">Create an invoice</a><a class="link" href="#sample">See a sample reminder</a></div>
+<p class="note" data-issue="5">Free for your first 3 clients. No card needed.</p>
+</div>
+<div class="app" data-issue="6" aria-label="Example: open invoices in Ledgerly" role="img">
+<div class="app-h"><h2>Open invoices</h2><span>4 invoices, €6,920.00</span></div>
+<table><thead><tr><th>Client</th><th>Status</th><th class="num">Amount</th></tr></thead>
+<tbody>
+<tr><td><div class="who">Marta Kowalski Studio</div><div class="sub">INV-0142, due 2 Dec</div></td><td><span class="status late"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8.5M8 11v.5"/></svg>15 days late</span><div class="trail"><span class="dot sent">Day 3 sent</span><span class="dot sent">Day 7 sent</span><span class="dot">Day 14: 16 Dec</span></div></td><td class="num">€1,840.00</td></tr>
+<tr><td><div class="who">Oduya &amp; Partners</div><div class="sub">INV-0145, due 12 Dec</div></td><td><span class="status late"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8.5M8 11v.5"/></svg>5 days late</span><div class="trail"><span class="dot sent">Day 3 sent</span><span class="dot">Day 7: 19 Dec</span></div></td><td class="num">€3,200.00</td></tr>
+<tr><td><div class="who">Fernhill Bakery</div><div class="sub">INV-0147, due 30 Dec</div></td><td><span class="status">Due in 13 days</span></td><td class="num">€480.00</td></tr>
+<tr><td><div class="who">Lukas Brenner</div><div class="sub">INV-0139, due 28 Nov</div></td><td><span class="status paid"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2 2 4-4.2"/></svg>Paid 9 Dec, reminders stopped</span></td><td class="num">€1,400.00</td></tr>
+</tbody></table></div>
+</section>
+<section class="how" id="how">
+<div><h2>What your client receives</h2><p class="intro">Three short emails, sent from your address, with the invoice attached. You can edit the wording or switch any of them off.</p></div>
+<ol>
+<li><span class="day">Day 3</span><div><h3>A friendly nudge</h3><p>“Hi Marta, a quick reminder that invoice 0142 was due on 2 December. Here it is again.”</p></div></li>
+<li><span class="day">Day 7</span><div><h3>A second copy with a pay link</h3><p>Card and bank transfer in one click, so there is no reason to wait for the accountant.</p></div></li>
+<li><span class="day">Day 14</span><div><h3>A late-fee notice, if you want one</h3><p>Off by default. You choose the amount and the tone.</p></div></li>
+</ol>
+</section>
+</main>
+</div>
+</body></html>
