@@ -3,7 +3,7 @@
 > Free browser-based tools for developers, designers and writers: JSON formatter, HEIC to JPG, IP lookup, Lottie player, word counter, encoders, converters and calculators. No login, no uploads: everything runs locally in your browser.
 
 - Made by Nodari Khomeriki (https://www.khomeriki.design/).
-- Privacy: files and text are processed in the browser and never uploaded; only the IP lookup calls an external geolocation API, and the UI slop check opens the link you give it on our server.
+- Privacy: files and text are processed in the browser and never uploaded; only the IP lookup calls an external geolocation API.
 - Every tool is free. The site is supported by ads.
 
 ## Tools
@@ -48,11 +48,6 @@
 - [UUID Generator](https://my-toolkits.com/uuid-generator/): Free UUID generator. Create cryptographically random version 4 UUIDs in your browser, one or many at a time.
 - [WebP to PNG / JPG Converter](https://my-toolkits.com/webp-converter/): Convert WebP to PNG or JPG in your browser, or PNG and JPG to WebP. Nothing is uploaded, no sign-up, original dimensions kept.
 - [Word & Character Counter](https://my-toolkits.com/word-counter/): Free word counter. Get words, characters with and without spaces, sentences, paragraphs, reading time, speaking time, and keyword frequency as you type.
-- [UI Slop Check](https://my-toolkits.com/slop-check/): Free check for any public page. It opens the page at desktop and phone width, runs 25 design checks and gives a score out of 100 with the fixes that matter most.
-
-## Norma UI
-
-- [Norma UI](https://my-toolkits.com/norma-ui/): 40 design rules for AI coding agents (Claude Code, Cursor, Codex and any agent that reads AGENTS.md) and a checker that scores a page out of 100. A paid pack, $29 once.
 
 ## Blog
 
