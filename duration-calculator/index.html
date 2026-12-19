@@ -261,6 +261,7 @@ word-break:break-all;letter-spacing:-.015em}
 .tk .err{color:#8C2F12;font-weight:600;font-family:var(--mono);font-size:12.5px;
 background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
 padding:10px 12px;margin-top:12px}
+.tk .big.err{word-break:normal;overflow-wrap:anywhere}
 </style>
 <style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style><style>/* AIL-194 direct answer */.lede{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 16px;max-width:68ch}</style></head>
 <body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
@@ -344,10 +345,17 @@ function parseDT(v){
   }
   // a bare date would be read as UTC midnight; add a time so it is local midnight like every other input
   if(/^\d{4}-\d{2}-\d{2}$/.test(v))v+='T00:00';
+  // Date() rolls an impossible day over (2026-02-30 becomes 2 March), so reject it here
+  var ymd=/^(\d{4})-(\d{2})-(\d{2})/.exec(v);
+  if(ymd){
+    var yy=+ymd[1], mo=+ymd[2], dd=+ymd[3], leap=(yy%4===0&&yy%100!==0)||yy%400===0;
+    if(mo<1||mo>12||dd<1||dd>[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][mo-1])return bad;
+  }
   var c=/^\d{4}-\d{2}-\d{2}[T ](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(v);
   if(c&&(+c[1]>23||+c[2]>59||(c[3]&&+c[3]>59)))return bad;
   return {d:new Date(v),timeOnly:false};
 }
+function unit(n,word){return n.toLocaleString('en-US')+' '+word+(n===1?'':'s');}
 function tod(x){return ((x.getHours()*60+x.getMinutes())*60+x.getSeconds())*1000+x.getMilliseconds();}
 function wall(x){return Date.UTC(x.getFullYear(),x.getMonth(),x.getDate(),x.getHours(),x.getMinutes(),x.getSeconds(),x.getMilliseconds());}
 function calYMD(lo,hi){
@@ -380,13 +388,13 @@ function doDur(){
   var big, note;
   if(days===0){
     var hm=(hrs?hrs+' h ':'')+(mins%60)+' min'+(secs%60?' '+(secs%60)+' s':'');
-    big=(neg?'−':'')+hm+'\n'+mins.toLocaleString('en-US')+' minutes total';
+    big=(neg?'−':'')+hm+'\n'+unit(mins,'minute')+' total';
     note=(overnight?'The end time is earlier on the clock, so it is counted on the next day (the span crosses midnight). ':'')+
       'In decimal hours that is '+(Math.round(ms/36e3)/100).toLocaleString('en-US')+' h. ';
   } else {
-    big=(neg?'−':'')+cal+'\n'+days.toLocaleString('en-US')+' days total';
-    note='<strong>Absolute:</strong> '+days.toLocaleString('en-US')+' days ('+hrs.toLocaleString('en-US')+
-      ' hours). <strong>Calendar:</strong> '+cal+'. These differ because calendar months have different lengths &mdash; '+
+    big=(neg?'−':'')+cal+'\n'+unit(days,'day')+' total';
+    note='<strong>Absolute:</strong> '+unit(days,'day')+' ('+unit(hrs,'hour')+
+      '). <strong>Calendar:</strong> '+cal+'. These differ because calendar months have different lengths &mdash; '+
       'use the absolute figure for billing and timeouts, and the calendar figure for ages and anniversaries. ';
     if(days>60)note+='Days are counted by calendar date, so a 23- or 25-hour daylight saving day still counts as one day; the hour, minute and second totals are the exact elapsed time. ';
   }
