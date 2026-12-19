@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://my-toolkits.com/duration-calculator/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Time between two dates","url":"https://my-toolkits.com/duration-calculator/","description":"Free duration calculator. Work out the exact time between two dates and times in days, hours, minutes and seconds.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/","sameAs":["https://www.khomeriki.design/","https://www.linkedin.com/in/nodari-khomeriki-401151b2/"]}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do date calculators disagree about the number of months?","acceptedAnswer":{"@type":"Answer","text":"Because month arithmetic is ambiguous. Adding a month to 31 January has no correct answer, so different tools clamp to 28 February, roll over to March, or error. There is no universal convention."}},{"@type":"Question","name":"Is every day 24 hours long?","acceptedAnswer":{"@type":"Answer","text":"No. On daylight saving transition days a local day has 23 or 25 hours. Code that adds 86,400 seconds to get the same time tomorrow is wrong twice a year."}},{"@type":"Question","name":"How do I calculate business days?","acceptedAnswer":{"@type":"Answer","text":"You need a holiday calendar for the specific jurisdiction and year, since holidays vary by country, by region, and can move between years. Use a maintained data source rather than a hard-coded list."}},{"@type":"Question","name":"What date format should I use in an API?","acceptedAnswer":{"@type":"Answer","text":"ISO 8601, such as 2025-01-01T09:00:00Z. It sorts correctly as a string and is parsed consistently. Formats like 01/02/2025 are ambiguous between regions."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do date calculators disagree about the number of months?","acceptedAnswer":{"@type":"Answer","text":"Because month arithmetic is ambiguous. Adding a month to 31 January has no correct answer, so different tools clamp to 28 February, roll over to March, or error. There is no universal convention."}},{"@type":"Question","name":"Is every day 24 hours long?","acceptedAnswer":{"@type":"Answer","text":"No. On daylight saving transition days a local day has 23 or 25 hours. Code that adds 86,400 seconds to get the same time tomorrow is wrong twice a year."}},{"@type":"Question","name":"How do I calculate business days?","acceptedAnswer":{"@type":"Answer","text":"You need a holiday calendar for the specific jurisdiction and year, since holidays vary by country, by region, and can move between years. Use a maintained data source rather than a hard-coded list."}},{"@type":"Question","name":"What date format should I use in an API?","acceptedAnswer":{"@type":"Answer","text":"ISO 8601, such as 2025-01-01T09:00:00Z. It sorts correctly as a string and is parsed consistently. Formats like 01/02/2025 are ambiguous between regions."}},{"@type":"Question","name":"How do I calculate hours worked overnight?","acceptedAnswer":{"@type":"Answer","text":"Split the shift at midnight. From 22:00 to 06:30 is 2 hours before midnight plus 6 hours 30 minutes after, so 8 hours 30 minutes. In the calculator, give the end time the next day's date, for example 2026-12-19T22:00 to 2026-12-20T06:30, and read Total minutes (510)."}},{"@type":"Question","name":"How do I convert minutes to hours and minutes?","acceptedAnswer":{"@type":"Answer","text":"Divide by 60. The whole number is the hours and the remainder is the minutes: 505 minutes is 8 hours 25 minutes, because 8 × 60 = 480 and 505 − 480 = 25. For a timesheet in decimal hours, divide the leftover minutes by 60: 25 ÷ 60 = 0.42, so 8.42 hours."}},{"@type":"Question","name":"How do I count the days between two dates?","acceptedAnswer":{"@type":"Answer","text":"Enter both dates with the same time, for example 2026-01-01T00:00 and 2026-02-15T00:00, and read Total days (45). The count leaves out the end date, so add 1 if you want to include both the first and the last day. The calculator also shows the gap in years, months and days."}}]}</script>
 <style>:root{
 --blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
 --cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
@@ -262,16 +262,17 @@ word-break:break-all;letter-spacing:-.015em}
 background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
 padding:10px 12px;margin-top:12px}
 </style>
-<style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style></head>
+<style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style><style>/* AIL-194 direct answer */.lede{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 16px;max-width:68ch}</style></head>
 <body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
 <main class="wrap">
 <div class="bc"><a href="/">Home</a> &rsaquo; Duration Calculator</div>
 <h1 class="title">Duration Calculator</h1>
+<p class="lede">Subtract the start time from the end time. If the end time is earlier on the clock, the period crosses midnight, so add 24 hours. Example: 9:15 to 17:40 is 8 hours 25 minutes. For longer spans, enter both as a date and time (2026-12-19T09:15) and the calculator returns the total in days, hours, minutes and seconds.</p>
 <div class="meta"><span>Utility</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
 
 <div class="tk">
   <h2>Time between two dates</h2>
-  <label for="start">Start</label><input type="text" id="start" value="2025-01-01T09:00" placeholder="YYYY-MM-DDTHH:MM"><label for="end">End</label><input type="text" id="end" value="2026-03-15T17:30" placeholder="YYYY-MM-DDTHH:MM">
+  <label for="start">Start</label><input type="text" id="start" value="2025-01-01T09:00" placeholder="YYYY-MM-DDTHH:MM or HH:MM"><label for="end">End</label><input type="text" id="end" value="2026-03-15T17:30" placeholder="YYYY-MM-DDTHH:MM or HH:MM">
   <button onclick="doDur()">Calculate</button>
   <div class="out" id="out">
     <div class="big" id="big"></div>
@@ -311,6 +312,12 @@ padding:10px 12px;margin-top:12px}
 <p>You need a holiday calendar for the specific jurisdiction and year, since holidays vary by country, by region, and can move between years. Use a maintained data source rather than a hard-coded list.</p>
 <h3>What date format should I use in an API?</h3>
 <p>ISO 8601, such as 2025-01-01T09:00:00Z. It sorts correctly as a string and is parsed consistently. Formats like 01/02/2025 are ambiguous between regions.</p>
+<h3>How do I calculate hours worked overnight?</h3>
+<p>Split the shift at midnight. From 22:00 to 06:30 is 2 hours before midnight plus 6 hours 30 minutes after, so 8 hours 30 minutes. In the calculator, give the end time the next day's date, for example 2026-12-19T22:00 to 2026-12-20T06:30, and read Total minutes (510).</p>
+<h3>How do I convert minutes to hours and minutes?</h3>
+<p>Divide by 60. The whole number is the hours and the remainder is the minutes: 505 minutes is 8 hours 25 minutes, because 8 × 60 = 480 and 505 − 480 = 25. For a timesheet in decimal hours, divide the leftover minutes by 60: 25 ÷ 60 = 0.42, so 8.42 hours.</p>
+<h3>How do I count the days between two dates?</h3>
+<p>Enter both dates with the same time, for example 2026-01-01T00:00 and 2026-02-15T00:00, and read Total days (45). The count leaves out the end date, so add 1 if you want to include both the first and the last day. The calculator also shows the gap in years, months and days.</p>
 </article>
 <div class="related"><h2>Related tools</h2><p><a href="/unix-timestamp-converter/">Timestamp Converter</a> &mdash; Unix time to readable dates</p><p><a href="/cron-expression-decoder/">Cron Decoder</a> &mdash; Read cron schedules in English</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p><p><a href="/lottie-player/">Lottie Player</a> &mdash; Preview Lottie animations</p></div>
 </main>
@@ -327,26 +334,51 @@ function out(big,grid,note,isErr){
   document.getElementById('note').innerHTML=note||'';
 }
 
+function parseDT(v){
+  v=(v||'').trim();
+  var t=/^(\d{1,2}):(\d{2})$/.exec(v);
+  if(t){var n=new Date();n.setHours(+t[1],+t[2],0,0);return {d:n,timeOnly:true};}
+  return {d:new Date(v),timeOnly:false};
+}
+function tod(x){return ((x.getHours()*60+x.getMinutes())*60+x.getSeconds())*1000+x.getMilliseconds();}
+function calDays(lo,hi){
+  // whole days by calendar date, so a 23- or 25-hour daylight saving day still counts as one day
+  var d=Math.round((Date.UTC(hi.getFullYear(),hi.getMonth(),hi.getDate())-Date.UTC(lo.getFullYear(),lo.getMonth(),lo.getDate()))/864e5);
+  if(tod(hi)<tod(lo))d--;
+  return d;
+}
 function doDur(){
-  var a=new Date($g('start')), b=new Date($g('end'));
+  var pa=parseDT($g('start')), pb=parseDT($g('end')), a=pa.d, b=pb.d;
   if(isNaN(a)||isNaN(b)){out('Could not parse one of the dates.',[],
-    'Use a format like <code>2025-01-01T09:00</code>.',true);return;}
+    'Use a format like <code>2025-01-01T09:00</code>, or two clock times such as <code>09:15</code> and <code>17:40</code>.',true);return;}
+  var overnight=false;
+  if(pa.timeOnly&&pb.timeOnly&&b<a){b=new Date(b.getTime()+864e5);overnight=true;}
   var ms=b-a, neg=ms<0; ms=Math.abs(ms);
-  var secs=Math.floor(ms/1000), mins=Math.floor(secs/60), hrs=Math.floor(mins/60), days=Math.floor(hrs/24);
-  var wks=Math.floor(days/7);
+  var secs=Math.floor(ms/1000), mins=Math.floor(secs/60), hrs=Math.floor(mins/60);
   var lo=neg?b:a, hi=neg?a:b;
+  var days=calDays(lo,hi), wks=Math.floor(days/7);
   var y=hi.getFullYear()-lo.getFullYear();
   var mo=hi.getMonth()-lo.getMonth();
   var dy=hi.getDate()-lo.getDate();
+  if(tod(hi)<tod(lo))dy--;
   if(dy<0){ mo--; dy+=new Date(hi.getFullYear(),hi.getMonth(),0).getDate(); }
   if(mo<0){ y--; mo+=12; }
   var cal=(y?y+'y ':'')+(mo?mo+'m ':'')+dy+'d';
-  var note='<strong>Absolute:</strong> '+days.toLocaleString('en-US')+' days ('+hrs.toLocaleString('en-US')+
-    ' hours). <strong>Calendar:</strong> '+cal+'. These differ because calendar months have different lengths &mdash; '+
-    'use the absolute figure for billing and timeouts, and the calendar figure for ages and anniversaries. ';
-  if(days>60)note+='Note that not every day in this span is 24 hours: daylight saving transitions make some local days 23 or 25 hours long. ';
+  var big, note;
+  if(ms<864e5){
+    var hm=(hrs?hrs+' h ':'')+(mins%60)+' min'+(secs%60?' '+(secs%60)+' s':'');
+    big=(neg?'−':'')+hm+'\n'+mins.toLocaleString('en-US')+' minutes total';
+    note=(overnight?'The end time is earlier on the clock, so it is counted on the next day (the span crosses midnight). ':'')+
+      'In decimal hours that is '+(Math.round(ms/36e3)/100).toLocaleString('en-US')+' h. ';
+  } else {
+    big=(neg?'−':'')+cal+'\n'+days.toLocaleString('en-US')+' days total';
+    note='<strong>Absolute:</strong> '+days.toLocaleString('en-US')+' days ('+hrs.toLocaleString('en-US')+
+      ' hours). <strong>Calendar:</strong> '+cal+'. These differ because calendar months have different lengths &mdash; '+
+      'use the absolute figure for billing and timeouts, and the calendar figure for ages and anniversaries. ';
+    if(days>60)note+='Days are counted by calendar date, so a 23- or 25-hour daylight saving day still counts as one day; the hour, minute and second totals are the exact elapsed time. ';
+  }
   note+='For anything stored or transmitted, use ISO 8601 and keep it in UTC.';
-  out((neg?'−':'')+cal+'\n'+days.toLocaleString('en-US')+' days total',
+  out(big,
     [['Years/Months/Days',cal],['Total days',days.toLocaleString('en-US')],
      ['Total weeks',wks.toLocaleString('en-US')],['Total hours',hrs.toLocaleString('en-US')],
      ['Total minutes',mins.toLocaleString('en-US')],['Total seconds',secs.toLocaleString('en-US')]],note);
