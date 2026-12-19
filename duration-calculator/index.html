@@ -336,16 +336,34 @@ function out(big,grid,note,isErr){
 
 function parseDT(v){
   v=(v||'').trim();
+  var bad={d:new Date(NaN),timeOnly:false};
   var t=/^(\d{1,2}):(\d{2})$/.exec(v);
-  if(t){var n=new Date();n.setHours(+t[1],+t[2],0,0);return {d:n,timeOnly:true};}
+  if(t){
+    if(+t[1]>23||+t[2]>59)return bad;
+    var n=new Date();n.setHours(+t[1],+t[2],0,0);return {d:n,timeOnly:true};
+  }
+  // a bare date would be read as UTC midnight; add a time so it is local midnight like every other input
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v))v+='T00:00';
+  var c=/^\d{4}-\d{2}-\d{2}[T ](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(v);
+  if(c&&(+c[1]>23||+c[2]>59||(c[3]&&+c[3]>59)))return bad;
   return {d:new Date(v),timeOnly:false};
 }
 function tod(x){return ((x.getHours()*60+x.getMinutes())*60+x.getSeconds())*1000+x.getMilliseconds();}
+function wall(x){return Date.UTC(x.getFullYear(),x.getMonth(),x.getDate(),x.getHours(),x.getMinutes(),x.getSeconds(),x.getMilliseconds());}
+function calYMD(lo,hi){
+  // whole months from lo, then the days left from that anchor (31 Jan + 1 month = 28 Feb), so no part is ever negative
+  var m=(hi.getFullYear()-lo.getFullYear())*12+hi.getMonth()-lo.getMonth(), anchor;
+  function at(k){var y=lo.getFullYear(), mm=lo.getMonth()+k, last=new Date(y,mm+1,0).getDate();
+    return Date.UTC(y,mm,Math.min(lo.getDate(),last),lo.getHours(),lo.getMinutes(),lo.getSeconds(),lo.getMilliseconds());}
+  anchor=at(m);
+  while(m>0&&anchor>wall(hi)){m--;anchor=at(m);}
+  return {y:Math.floor(m/12),mo:m%12,dy:Math.max(0,Math.floor((wall(hi)-anchor)/864e5))};
+}
 function calDays(lo,hi){
   // whole days by calendar date, so a 23- or 25-hour daylight saving day still counts as one day
   var d=Math.round((Date.UTC(hi.getFullYear(),hi.getMonth(),hi.getDate())-Date.UTC(lo.getFullYear(),lo.getMonth(),lo.getDate()))/864e5);
   if(tod(hi)<tod(lo))d--;
-  return d;
+  return Math.max(0,d); // only goes below 0 inside the repeated hour when clocks go back
 }
 function doDur(){
   var pa=parseDT($g('start')), pb=parseDT($g('end')), a=pa.d, b=pb.d;
@@ -357,15 +375,10 @@ function doDur(){
   var secs=Math.floor(ms/1000), mins=Math.floor(secs/60), hrs=Math.floor(mins/60);
   var lo=neg?b:a, hi=neg?a:b;
   var days=calDays(lo,hi), wks=Math.floor(days/7);
-  var y=hi.getFullYear()-lo.getFullYear();
-  var mo=hi.getMonth()-lo.getMonth();
-  var dy=hi.getDate()-lo.getDate();
-  if(tod(hi)<tod(lo))dy--;
-  if(dy<0){ mo--; dy+=new Date(hi.getFullYear(),hi.getMonth(),0).getDate(); }
-  if(mo<0){ y--; mo+=12; }
+  var ymd=calYMD(lo,hi), y=ymd.y, mo=ymd.mo, dy=ymd.dy;
   var cal=(y?y+'y ':'')+(mo?mo+'m ':'')+dy+'d';
   var big, note;
-  if(ms<864e5){
+  if(days===0){
     var hm=(hrs?hrs+' h ':'')+(mins%60)+' min'+(secs%60?' '+(secs%60)+' s':'');
     big=(neg?'−':'')+hm+'\n'+mins.toLocaleString('en-US')+' minutes total';
     note=(overnight?'The end time is earlier on the clock, so it is counted on the next day (the span crosses midnight). ':'')+
