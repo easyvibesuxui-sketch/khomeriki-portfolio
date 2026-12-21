@@ -263,7 +263,7 @@ word-break:break-all;letter-spacing:-.015em}
 background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
 padding:10px 12px;margin-top:12px}
 </style>
-<style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style><style>/* AIL-247 input hint */.inhint{font-size:14px;line-height:1.55;color:var(--ink-2);margin:-6px 0 18px;max-width:70ch}.inhint code{font-family:var(--mono);font-size:12.5px;background:var(--paper);border:1px solid var(--cream-2);border-radius:4px;padding:1px 5px}</style></head>
+<style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style><style>/* AIL-251 error text wraps at spaces */.tk .big.err{word-break:normal;overflow-wrap:anywhere}.tk .note code{white-space:nowrap}/* AIL-247 input hint */.inhint{font-size:14px;line-height:1.55;color:var(--ink-2);margin:-6px 0 18px;max-width:70ch}.inhint code{font-family:var(--mono);font-size:12.5px;background:var(--paper);border:1px solid var(--cream-2);border-radius:4px;padding:1px 5px}</style></head>
 <body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
 <main class="wrap">
 <div class="bc"><a href="/">Home</a> &rsaquo; Scientific Notation Converter</div>
@@ -272,14 +272,14 @@ padding:10px 12px;margin-top:12px}
 
 <div class="tk">
   <h2>Convert notation</h2>
-  <label for="val">Number</label><input type="text" id="val" value="0.000000123" placeholder="e.g. 123000000 or 1.23e-7"><label for="sig">Significant figures</label><input type="number" id="sig" value="4" step="any">
+  <label for="val">Number</label><input type="text" id="val" value="0.000000123" placeholder="e.g. 123000000 or 1.23e-7" inputmode="text" autocomplete="off" spellcheck="false"><label for="sig">Significant figures</label><input type="number" id="sig" min="1" max="30" step="1" placeholder="as entered">
   <button onclick="doSci()">Convert</button>
   <div class="out" id="out">
     <div class="big" id="big"></div>
     <div class="grid" id="grid"></div>
     <div class="note" id="note"></div>
   </div>
-</div><p class="inhint">Type a plain number (<code>0.00179</code>, <code>12000000</code>) or e notation (<code>1.23e-4</code>, <code>9.461e12</code>). Write the power of ten with <code>e</code> and no spaces; the converter does not read &times; or ^ yet. Set <strong>Significant figures</strong> to the number of digits you want to keep: 3 for 0.00179, 4 for 482.3.</p><p class="nextrow"><span>Next:</span><a href="/number-base-converter/">Base Converter</a><a href="/data-size-converter/">Data Size Converter</a><a href="/json-formatter/">JSON Formatter</a></p>
+</div><p class="inhint">Type the number the way you would write it: <code>0.00179</code>, <code>12,000,000</code>, <code>1.23e-4</code>, <code>9.461 e 12</code>, <code>4.823 &times; 10^2</code>, <code>3.5x10^-12</code> and <code>4.823 &times; 10&sup2;</code> all work. Press Enter to convert. The result keeps the significant figures you typed (0.00179 has 3); enter a number under <strong>Significant figures</strong> to round or pad.</p><p class="nextrow"><span>Next:</span><a href="/number-base-converter/">Base Converter</a><a href="/data-size-converter/">Data Size Converter</a><a href="/json-formatter/">JSON Formatter</a></p>
 
 <article>
 <h2>How to write a number in scientific notation</h2>
@@ -346,10 +346,8 @@ padding:10px 12px;margin-top:12px}
 <div class="related"><h2>Related tools</h2><p><a href="/number-base-converter/">Base Converter</a> &mdash; Binary, hex and decimal</p><p><a href="/data-size-converter/">Data Size Converter</a> &mdash; Bytes, KB, MB and GB</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p><p><a href="/bitwise-calculator/">Bitwise Calculator</a> &mdash; AND, OR, XOR and shifts</p></div>
 </main>
 <footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
-</body></html>
 <script>
 function $g(id){var e=document.getElementById(id);return e?e.value:'';}
-function $n(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
 function out(big,grid,note,isErr){
   document.getElementById('out').className='out on';
   var b=document.getElementById('big'); b.innerHTML=big; b.className=isErr?'big err':'big';
@@ -357,39 +355,89 @@ function out(big,grid,note,isErr){
     return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('');
   document.getElementById('note').innerHTML=note||'';
 }
-
+function sciEsc(s){return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+/* Read every common way of writing a number: 9.461e12, 9.461 e 12, 9.461E+12, 4.823 × 10^2,
+   4.823 x 10^2, 4.823*10^2, 3.5x10^-12, 4.823 × 10², 12,000,000, 12 000 000, -0.00179.
+   Returns {neg, digits, exp, zero} with the digits exactly as typed (no binary floating point),
+   or null when the text is not a number. */
+var SCI_SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+function parseSci(raw){
+  var s=String(raw).replace(/[\u00A0\u2007\u2009\u202F]/g,' ').trim()
+    .replace(/[\u2212\u2012\u2013\u2014\uFE63\uFF0D]/g,'-')
+    .replace(/[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(m){return '^'+m.split('').map(function(c){return SCI_SUP[c];}).join('');})
+    .replace(/\^\s*\^/g,'^');
+  var MANT='(\\d{1,3}(?:,\\d{3})+(?:\\.\\d*)?|\\d{1,3}(?: \\d{3})+(?:\\.\\d*)?|\\d+(?:\\.\\d*)?|\\.\\d+)';
+  var EXP='([+-]?)\\s*(\\d{1,6})';
+  var TIMES='\\s*(?:[x×*·⋅]|\\\\times)\\s*10\\s*(?:\\^|\\*\\*)\\s*';
+  var m=new RegExp('^([+-]?)\\s*'+MANT+'(?:\\s*e\\s*'+EXP+'|'+TIMES+EXP+')?$','i').exec(s);
+  var sign,mant,es;
+  if(m){sign=m[1];mant=m[2];es=m[3]!==undefined?[m[3],m[4]]:(m[5]!==undefined?[m[5],m[6]]:['','0']);}
+  else{
+    m=new RegExp('^([+-]?)\\s*10\\s*\\^\\s*'+EXP+'$').exec(s); /* a bare power of ten: 10^6 */
+    if(!m)return null;
+    sign=m[1];mant='1';es=[m[2],m[3]];
+  }
+  mant=mant.replace(/[, ]/g,'');
+  var dot=mant.indexOf('.'),ip=dot<0?mant:mant.slice(0,dot),fp=dot<0?'':mant.slice(dot+1);
+  var all=ip+fp,f=all.search(/[1-9]/);
+  if(f<0)return {zero:true};
+  var d=all.slice(f);
+  /* trailing zeros count only when a decimal point was typed (1.20e7); in 12000000 they hold places */
+  if(dot<0)d=d.replace(/0+$/,'')||'0';
+  var e10=parseInt(es[1],10)*(es[0]==='-'?-1:1);
+  return {neg:sign==='-',digits:d,exp:ip.length-f-1+e10};
+}
+function roundDigits(d,exp,n){
+  if(d.length<=n){while(d.length<n)d+='0';return {d:d,exp:exp};}
+  var a=d.slice(0,n).split('').map(Number);
+  if(+d.charAt(n)>=5){
+    var i=n-1;
+    while(i>=0){if(a[i]<9){a[i]++;break;}a[i]=0;i--;}
+    if(i<0){a.unshift(1);a.pop();exp++;}
+  }
+  return {d:a.join(''),exp:exp};
+}
+function sciSup(e){return String(e).replace(/./g,function(c){return c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+c);});}
+function group3(s){return s.replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function doSci(){
-  var raw=$g('val').trim().replace(/,/g,'');
-  var n=parseFloat(raw);
-  if(isNaN(n)){out('Enter a valid number.',[],'Accepts <code>123000</code> or <code>1.23e5</code>.',true);return;}
-  var sig=Math.max(1,Math.min(15,Math.floor($n('sig'))||4));
-  if(n===0){ out('0 × 10⁰',[['Scientific','0e+0'],['Decimal','0']],'Zero has no exponent in scientific notation.'); return; }
-  var exp=Math.floor(Math.log10(Math.abs(n)));
-  var coef=n/Math.pow(10,exp);
-  if(Math.abs(coef)>=10){coef/=10;exp++;}
-  if(Math.abs(coef)<1){coef*=10;exp--;}
-  var sciCoef=coef.toPrecision(sig);
-  var engExp=Math.floor(exp/3)*3;
-  var engCoef=n/Math.pow(10,engExp);
+  var raw=$g('val').trim();
+  if(!raw){out('Enter a number.',[],'For example <code>0.00179</code>, <code>12,000,000</code> or <code>9.461 e 12</code>.',true);return;}
+  var p=parseSci(raw);
+  if(!p){out('Could not read &ldquo;'+sciEsc(raw)+'&rdquo; as a number.',[],
+    'Write it like <code>0.00179</code>, <code>12,000,000</code>, <code>1.23e-4</code>, <code>9.461 e 12</code>, '+
+    '<code>4.823 &times; 10^2</code> or <code>3.5x10^-12</code>. Use a point for decimals and commas or spaces only between groups of three digits.',true);return;}
+  if(p.zero){out('0 × 10⁰',[['Scientific','0e0'],['Decimal','0']],'Zero has no exponent in scientific notation.');return;}
+  var sigIn=$g('sig').trim(),want=sigIn===''?0:Math.floor(parseFloat(sigIn));
+  var r=want>=1?roundDigits(p.digits,p.exp,Math.min(30,want)):{d:p.digits,exp:p.exp};
+  var d=r.d,exp=r.exp,sig=d.length,sg=p.neg?'-':'';
+  var sciCoef=sg+d.charAt(0)+(d.length>1?'.'+d.slice(1):'');
+  var engExp=Math.floor(exp/3)*3,sh=exp-engExp,ed=d;
+  while(ed.length<sh+1)ed+='0';
+  var engCoef=sg+ed.slice(0,sh+1)+(ed.length>sh+1?'.'+ed.slice(sh+1):'');
   var PREF={'-12':'pico','-9':'nano','-6':'micro','-3':'milli','0':'—','3':'kilo','6':'mega',
     '9':'giga','12':'tera','15':'peta'};
   var pref=PREF[String(engExp)]||'—';
   var plain;
-  if(Math.abs(exp)<21) plain=n.toLocaleString('en-US',{maximumSignificantDigits:sig,useGrouping:true});
-  else plain=n.toExponential(sig-1);
-  var sup=function(e){return String(e).replace(/-/g,'−');};
-  out(sciCoef+' × 10^'+sup(exp)+'\n'+sciCoef+'e'+(exp>=0?'+':'')+exp+'\n\nEngineering  '+
-      engCoef.toPrecision(sig)+' × 10^'+sup(engExp)+(pref!=='—'?'  ('+pref+')':'')+
+  if(Math.abs(exp)<21){
+    if(exp>=0){var id=d.slice(0,exp+1);while(id.length<exp+1)id+='0';
+      plain=sg+group3(id)+(d.length>exp+1?'.'+d.slice(exp+1):'');}
+    else plain=sg+'0.'+new Array(-exp).join('0')+d;
+  } else plain=sciCoef+'e'+exp;
+  out(sciCoef+' × 10'+sciSup(exp)+'\n'+sciCoef+'e'+exp+'\n\nEngineering  '+
+      engCoef+' × 10'+sciSup(engExp)+(pref!=='—'?'  ('+pref+')':'')+
       '\nDecimal      '+plain,
-    [['Scientific',sciCoef+'e'+(exp>=0?'+':'')+exp],['Exponent',exp],
-     ['Coefficient',sciCoef],['Engineering',engCoef.toPrecision(sig)+'e'+engExp],
+    [['Scientific',sciCoef+'e'+exp],['Exponent',exp],
+     ['Coefficient',sciCoef],['Engineering',engCoef+'e'+engExp],
      ['SI prefix',pref],['Sig. figures',sig]],
     'Scientific notation makes magnitude and precision both explicit &mdash; <strong>'+sciCoef+
-    '</strong> states '+sig+' significant figures, which a string of zeros could not. '+
+    '</strong> states '+sig+' significant figure'+(sig===1?'':'s')+', which a string of zeros could not. '+
     '<strong>Engineering notation</strong> restricts the exponent to multiples of three so it maps onto SI prefixes'+
     (pref!=='—'?(', here <strong>'+pref+'</strong>'):'')+' &mdash; which is why electronics uses 4.7 kΩ rather than 4700 Ω. '+
     'Note that computers store numbers in binary floating point, which is why 0.1 + 0.2 gives 0.30000000000000004: '+
     'never compare floats with equality, and never store money as a float.');
 }
+['val','sig'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();doSci();}});});
+doSci();
 </script>
 </body></html>

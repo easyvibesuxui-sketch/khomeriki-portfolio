@@ -297,7 +297,7 @@ padding:10px 12px;margin-top:12px}
 <tr><td>Drop metadata</td><td>EXIF data (camera, date, GPS location, thumbnails) is removed when the image is re-encoded.</td><td>Anything you share publicly</td></tr>
 </tbody></table>
 <h2>Compress to a specific size (e.g. under 200 KB)</h2>
-<p>Upload forms often have a limit such as 100 KB, 200 KB or 1 MB. Enter the limit in <strong>Target size</strong> and the tool searches for the highest quality that fits. If even quality 5 is too big, it scales the image down step by step until it fits, and tells you the final dimensions. Targets only apply to JPG and WebP; PNG is lossless and has no quality setting.</p>
+<p>Upload forms often have a limit such as 100 KB, 200 KB or 1 MB. Enter the limit in <strong>Target size</strong> and the tool searches for the highest quality that fits. If the quality would have to drop below 40, where photos turn blocky, it scales the image down step by step (2560, 1920, 1600, 1280, 1024&nbsp;px and smaller) until it fits, and tells you the final dimensions. Targets only apply to JPG and WebP; PNG is lossless and has no quality setting.</p>
 <h2>Which format to choose</h2>
 <p><strong>JPG</strong> for photographs that must open everywhere (email, documents, upload forms). <strong>WebP</strong> for images on a website you control &mdash; every current browser shows it. <strong>PNG</strong> for screenshots, logos and anything with transparency or sharp text; converting a photo to PNG makes it <em>larger</em>, not smaller.</p>
 <p>When a transparent image is saved as JPG, the transparent areas are filled with white, because JPG has no transparency.</p>
@@ -344,12 +344,21 @@ function draw(img,w,fmt){var h=Math.max(1,Math.round(img.naturalHeight*w/img.nat
   var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');
   if(fmt==='image/jpeg'){x.fillStyle='#ffffff';x.fillRect(0,0,w,h);}
   x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);return c;}
-async function fitQuality(c,fmt,limit){
-  var lo=5,hi=95,best=null;
+/* Highest quality in [minQ, 95] that fits the limit at this canvas size, or null. */
+async function fitQuality(c,fmt,limit,minQ){
+  var lo=minQ,hi=95,best=null;
   var b=await toBlobP(c,fmt,lo/100); if(!b||b.size>limit)return null; best={b:b,q:lo};
+  b=await toBlobP(c,fmt,hi/100); if(b&&b.size<=limit)return {b:b,q:hi};
   while(hi-lo>2){var m=Math.floor((lo+hi)/2);b=await toBlobP(c,fmt,m/100);
-    if(b.size<=limit){best={b:b,q:m};lo=m;}else{hi=m;}}
+    if(b&&b.size<=limit){best={b:b,q:m};lo=m;}else{hi=m;}}
   return best;}
+/* Below about quality 40 JPG and WebP turn blocky, so to hit a target size the tool
+   steps the width down first (2560, 1920, 1600, 1280, 1024 px, then 15% at a time)
+   and keeps the quality at 40 or more. Quality only goes lower for tiny images. */
+var MIN_Q=40,WIDTH_STEPS=[2560,1920,1600,1280,1024];
+function nextWidth(w){
+  for(var i=0;i<WIDTH_STEPS.length;i++)if(WIDTH_STEPS[i]<w)return WIDTH_STEPS[i];
+  return Math.floor(w*0.85);}
 async function doCompress(){
   var f=document.getElementById('cf').files[0];
   if(!f){tOut('Choose an image file first.',[],'',true);return;}
@@ -364,9 +373,9 @@ async function doCompress(){
   var w=(mw>=16&&mw<W)?mw:W, blob=null, used=q, note='';
   if(tk>0&&fmt!=='image/png'){
     var limit=tk*1024, r=null;
-    for(var i=0;i<25&&w>=16;i++){
-      r=await fitQuality(draw(img,w,fmt),fmt,limit);
-      if(r)break; w=Math.floor(w*0.85);
+    for(var i=0;i<40&&w>=16;i++){
+      r=await fitQuality(draw(img,w,fmt),fmt,limit,w>160?MIN_Q:5);
+      if(r)break; w=nextWidth(w);
     }
     if(!r){tOut('Could not get the image under '+tk+' KB.',[],'Try a larger target.',true);return;}
     blob=r.b;used=r.q;

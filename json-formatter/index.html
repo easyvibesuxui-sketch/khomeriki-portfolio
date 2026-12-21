@@ -224,7 +224,7 @@ letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500
 <div class="out"><pre id="jsout" hidden></pre></div></div><p class="nextrow"><span>Next:</span><a href="/json-to-csv/">JSON to CSV Converter</a><a href="/jwt-decoder/">JWT Decoder</a><a href="/base64/">Base64 Encoder</a></p>
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
-function where(t,msg){var m=/position (\d+)/.exec(msg);if(!m)return msg;var pos=+m[1],pre=t.slice(0,pos),line=pre.split('\n').length,col=pos-pre.lastIndexOf('\n');return msg+' (line '+line+', column '+col+')'}
+function where(t,msg){var m=/position (\d+)/.exec(msg);if(!m||/line \d+,? column \d+/.test(msg))return msg;var pos=+m[1],pre=t.slice(0,pos),line=pre.split('\n').length,col=pos-pre.lastIndexOf('\n');return msg+' (line '+line+', column '+col+')'}
 function parse(){var t=$('jsin').value;$('js-err').hidden=true;$('js-ok').hidden=true;if(!t.trim()){$('js-err').textContent='Paste some JSON first.';$('js-err').hidden=false;return null}
 try{return {v:JSON.parse(t)}}catch(e){$('js-err').textContent='Invalid JSON: '+where(t,e.message);$('js-err').hidden=false;$('jsout').hidden=true;return null}}
 function out(x){$('jsout').textContent=x;$('jsout').hidden=false}
