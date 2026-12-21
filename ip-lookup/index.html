@@ -230,7 +230,10 @@ letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
 function val(x){return (x===undefined||x===null||x==='')?'—':String(x)}
-function ok(ip){return !ip||/^[0-9]{1,3}(\.[0-9]{1,3}){3}$/.test(ip)||/^[0-9a-fA-F:]+$/.test(ip)&&ip.indexOf(':')>-1}
+function v4(ip){return /^[0-9]{1,3}(\.[0-9]{1,3}){3}$/.test(ip)}
+function ok(ip){return !ip||v4(ip)&&ip.split('.').every(function(x){return +x<=255})||/^[0-9a-fA-F:]+$/.test(ip)&&ip.indexOf(':')>-1}
+function priv(ip){if(ip.indexOf(':')>-1){var l=ip.toLowerCase();return l==='::1'||/^f[cd]/.test(l)||/^fe[89ab]/.test(l)}
+var p=ip.split('.').map(Number);return p[0]===10||p[0]===127||p[0]===0||p[0]===172&&p[1]>=16&&p[1]<=31||p[0]===192&&p[1]===168||p[0]===169&&p[1]===254||p[0]===100&&p[1]>=64&&p[1]<=127}
 function show(d){$('o-ip').textContent=val(d.ip);$('o-isp').textContent=val(d.isp);$('o-org').textContent=val(d.org);
 $('o-asn').textContent=val(d.asn);$('o-city').textContent=[d.city,d.region].filter(Boolean).join(', ')||'—';
 $('o-cc').textContent=val(d.country);$('o-tz').textContent=val(d.tz);$('o-ll').textContent=val(d.ll);$('o-src').textContent=d.src;
@@ -240,8 +243,9 @@ async function viaIpwho(ip){var r=await fetch('https://ipwho.is/'+(ip||''));var 
 var c=d.connection||{};return{ip:d.ip,isp:c.isp,org:c.org,asn:c.asn?('AS'+c.asn):'',city:d.city,region:d.region,country:d.country?(d.country+' ('+d.country_code+')'):'',tz:d.timezone&&d.timezone.id,ll:(d.latitude!=null)?(d.latitude.toFixed(3)+', '+d.longitude.toFixed(3)):'',src:'ipwho.is'}}
 async function viaIpapi(ip){var r=await fetch(ip?'https://ipapi.co/'+ip+'/json/':'https://ipapi.co/json/');var d=await r.json();if(d.error)throw new Error(d.reason||'Lookup failed');
 return{ip:d.ip,isp:d.org,org:d.org,asn:d.asn,city:d.city,region:d.region,country:d.country_name?(d.country_name+' ('+d.country_code+')'):'',tz:d.timezone,ll:(d.latitude!=null)?(Number(d.latitude).toFixed(3)+', '+Number(d.longitude).toFixed(3)):'',src:'ipapi.co'}}
-async function run(ip){ip=(ip||'').trim();if(!ok(ip)){fail('That does not look like an IPv4 or IPv6 address.');return}
-$('ipgo').disabled=true;try{var d;try{d=await viaIpapi(ip)}catch(e){d=await viaIpwho(ip)}show(d)}catch(e){fail('Lookup failed: '+e.message+'. Private addresses (192.168.x.x, 10.x.x.x) cannot be looked up.')}
+async function run(ip){ip=(ip||'').trim();if(!ok(ip)){fail(v4(ip)?ip+' is not a valid IPv4 address: each of the four numbers must be between 0 and 255.':'That does not look like an IPv4 or IPv6 address.');return}
+if(ip&&priv(ip)){fail(ip+' is a private address. Private addresses (192.168.x.x, 10.x.x.x, 172.16-31.x.x and similar) are used only inside local networks, so no lookup service has data for them. Leave the box empty to see your public IP.');return}
+$('ipgo').disabled=true;try{var d;try{d=await viaIpapi(ip)}catch(e){d=await viaIpwho(ip)}show(d)}catch(e){fail('Lookup failed: '+e.message.replace(/\.$/,'')+'.')}
 $('ipgo').disabled=false}
 $('ipgo').addEventListener('click',function(){run($('ipq').value)});
 $('ipme').addEventListener('click',function(){$('ipq').value='';run('')});

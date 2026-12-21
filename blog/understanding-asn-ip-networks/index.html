@@ -193,6 +193,17 @@ color:var(--ink-3);text-transform:uppercase;margin-top:10px}
 .ai-notice{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);
 margin-top:12px;max-width:70ch;letter-spacing:.02em}
 
+/* ASN table (AIL-254): at phone width each row becomes a labelled card, so all 5 columns stay readable */
+@media(max-width:720px){
+.spec.asn{display:block;overflow:visible}
+.spec.asn thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.spec.asn tbody,.spec.asn tr{display:block}
+.spec.asn tr{padding:11px 13px;border-bottom:1px solid var(--cream-2)}
+.spec.asn tr:last-child{border-bottom:0}
+.spec.asn td{display:grid;grid-template-columns:8.6em 1fr;gap:10px;padding:3px 0;border:0}
+.spec.asn td::before{content:attr(data-label);font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+}
 @media(max-width:820px){
 body{padding:10px}
 header .wrap{padding:14px 20px;gap:12px}
@@ -214,10 +225,10 @@ footer{padding:20px 20px 24px}
 <article><h2>An ASN in one real lookup</h2>
 <p>On 21 December 2026 we typed 8.8.8.8 into our <a href="/ip-lookup/">IP Lookup</a>. It returned ISP <strong>Google LLC</strong>, ASN <strong>AS15169</strong>, location Mountain View, California. RIPEstat, RIPE NCC&rsquo;s public network data service, gives the full picture: 8.8.8.8 is inside the block 8.8.8.0/24 (256 addresses, 8.8.8.0 to 8.8.8.255), and AS15169 is the network that announces that block to the rest of the internet.</p>
 <p>That block is one of many. On 20 December 2026, RIPEstat listed 1,451 blocks announced by AS15169. Smaller networks announce far fewer:</p>
-<table class="spec"><thead><tr><th>IP address</th><th>Block (prefix)</th><th>ASN</th><th>Network</th><th>Blocks this ASN announces</th></tr></thead><tbody>
-<tr><td>8.8.8.8</td><td>8.8.8.0/24</td><td>AS15169</td><td>Google LLC</td><td>1,451 (1,275 IPv4, 176 IPv6)</td></tr>
-<tr><td>1.1.1.1</td><td>1.1.1.0/24</td><td>AS13335</td><td>Cloudflare, Inc.</td><td>5,950 (2,734 IPv4, 3,216 IPv6)</td></tr>
-<tr><td>9.9.9.9</td><td>9.9.9.0/24</td><td>AS19281</td><td>Quad9</td><td>6 (5 IPv4, 1 IPv6)</td></tr>
+<table class="spec asn"><thead><tr><th>IP address</th><th>Block (prefix)</th><th>ASN</th><th>Network</th><th>Blocks this ASN announces</th></tr></thead><tbody>
+<tr><td data-label="IP address">8.8.8.8</td><td data-label="Block">8.8.8.0/24</td><td data-label="ASN">AS15169</td><td data-label="Network">Google LLC</td><td data-label="Blocks announced">1,451 (1,275 IPv4, 176 IPv6)</td></tr>
+<tr><td data-label="IP address">1.1.1.1</td><td data-label="Block">1.1.1.0/24</td><td data-label="ASN">AS13335</td><td data-label="Network">Cloudflare, Inc.</td><td data-label="Blocks announced">5,950 (2,734 IPv4, 3,216 IPv6)</td></tr>
+<tr><td data-label="IP address">9.9.9.9</td><td data-label="Block">9.9.9.0/24</td><td data-label="ASN">AS19281</td><td data-label="Network">Quad9</td><td data-label="Blocks announced">6 (5 IPv4, 1 IPv6)</td></tr>
 </tbody></table>
 <p>Source: RIPEstat prefix overview and announced prefixes, data as of 20 December 2026 16:00 UTC. Counts change from day to day as networks add and withdraw routes.</p>
 
