@@ -1,43 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://my-toolkits.com/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://my-toolkits.com/blog/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
-  <url><loc>https://my-toolkits.com/about/</loc><lastmod>2026-10-18</lastmod><priority>0.5</priority></url>
+  <url><loc>https://my-toolkits.com/blog/</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
+  <url><loc>https://my-toolkits.com/about/</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority></url>
   <url><loc>https://my-toolkits.com/contact/</loc><lastmod>2026-12-17</lastmod><priority>0.4</priority></url>
   <url><loc>https://my-toolkits.com/privacy/</loc><lastmod>2026-12-17</lastmod><priority>0.3</priority></url>
   <url><loc>https://my-toolkits.com/terms/</loc><lastmod>2026-10-18</lastmod><priority>0.3</priority></url>
-  <url><loc>https://my-toolkits.com/blog/heic-vs-jpg/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://my-toolkits.com/blog/heic-vs-jpg/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://my-toolkits.com/blog/json-errors-explained/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/ip-address-explained/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url><loc>https://my-toolkits.com/blog/lottie-animations-guide/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/word-count-seo-2026/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/css-animations-vs-lottie/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/file-formats-guide/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://my-toolkits.com/blog/file-formats-guide/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://my-toolkits.com/blog/reduce-image-file-size/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/heic-vs-jpeg-complete-comparison/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url><loc>https://my-toolkits.com/blog/what-is-json-complete-guide/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/how-to-find-isp-of-an-ip-address/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/what-ip-address-reveals/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://my-toolkits.com/blog/what-ip-address-reveals/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://my-toolkits.com/blog/webp-image-format-guide/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/lottie-after-effects-to-web/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/why-json-formatter-matters/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url><loc>https://my-toolkits.com/blog/understanding-asn-ip-networks/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/css-units-explained/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-  <url><loc>https://my-toolkits.com/blog/how-heic-converter-works-browser/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url>
     <loc>https://my-toolkits.com/base64/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://my-toolkits.com/blog/base64-encoding-explained/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://my-toolkits.com/blog/url-encoding-explained/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://my-toolkits.com/blog/hex-color-codes-explained/</loc>
@@ -51,11 +32,6 @@
   </url>
   <url>
     <loc>https://my-toolkits.com/blog/how-to-minify-json/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://my-toolkits.com/blog/png-vs-svg-when-to-use/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.6</priority>
   </url>
@@ -84,12 +60,12 @@
   </url>
   <url>
     <loc>https://my-toolkits.com/heic-converter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://my-toolkits.com/ip-lookup/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -99,20 +75,20 @@
   </url>
   <url>
     <loc>https://my-toolkits.com/word-counter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.9</priority>
   </url>
   <url><loc>https://my-toolkits.com/hash-generator/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/uuid-generator/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/password-generator/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://my-toolkits.com/url-encoder/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://my-toolkits.com/url-encoder/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/html-entity-encoder/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/number-base-converter/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/jwt-decoder/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/hex-rgb-converter/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/color-contrast-checker/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/aspect-ratio-calculator/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://my-toolkits.com/px-rem-converter/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://my-toolkits.com/px-rem-converter/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/unix-timestamp-converter/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/duration-calculator/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://my-toolkits.com/cron-expression-decoder/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>

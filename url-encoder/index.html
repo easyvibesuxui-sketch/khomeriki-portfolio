@@ -16,7 +16,7 @@
 <meta property="og:description" content="Free URL encoder and decoder. Percent-encode text for query strings and URLs, or decode encoded URLs back to readable text.">
 <meta property="og:url" content="https://my-toolkits.com/url-encoder/">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Encode or decode a URL","url":"https://my-toolkits.com/url-encoder/","description":"Free URL encoder and decoder. Percent-encode text for query strings and URLs, or decode encoded URLs back to readable text.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/","sameAs":["https://www.khomeriki.design/","https://www.linkedin.com/in/nodari-khomeriki-401151b2/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Encode or decode a URL","url":"https://my-toolkits.com/url-encoder/","dateModified":"2026-12-21","description":"Free URL encoder and decoder. Percent-encode text for query strings and URLs, or decode encoded URLs back to readable text.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/","sameAs":["https://www.khomeriki.design/","https://www.linkedin.com/in/nodari-khomeriki-401151b2/"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between encodeURI and encodeURIComponent?","acceptedAnswer":{"@type":"Answer","text":"encodeURIComponent encodes almost everything including & = ? / and is used for individual values. encodeURI leaves structural characters intact and is used for a complete URL. Using the wrong one silently truncates values containing ampersands."}},{"@type":"Question","name":"Why is a space sometimes %20 and sometimes +?","acceptedAnswer":{"@type":"Answer","text":"Standard percent-encoding uses %20. HTML form submissions use application/x-www-form-urlencoded, which uses +. This is why a literal plus must be encoded as %2B in form data."}},{"@type":"Question","name":"What causes double encoding?","acceptedAnswer":{"@type":"Answer","text":"Encoding a string that was already encoded, turning %20 into %2520. It usually happens when a value passes through two layers that each apply encoding. The fix is deciding which layer owns it."}},{"@type":"Question","name":"Which characters never need encoding?","acceptedAnswer":{"@type":"Answer","text":"The unreserved set: A-Z, a-z, 0-9, hyphen, period, underscore, and tilde. Everything else either has structural meaning or is outside the permitted ASCII range."}}]}</script>
 <style>:root{
 --blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
@@ -285,6 +285,28 @@ padding:10px 12px;margin-top:12px}
 <p>URLs may only contain a limited set of ASCII characters. Anything outside that set &mdash; spaces, accented letters, most symbols, any non-Latin script &mdash; must be percent-encoded: replaced by <code>%</code> followed by the byte's hexadecimal value.</p>
 <p>A space becomes <code>%20</code>. An ampersand becomes <code>%26</code>. The letter &eacute;, which is two bytes in UTF-8, becomes <code>%C3%A9</code>.</p>
 <p>Without this, a value containing <code>&amp;</code> or <code>=</code> would be misread as a parameter separator, silently corrupting the request.</p>
+<h2>Worked example: caf&eacute; &amp; croissants</h2>
+<p>Say the text <code>caf&eacute; &amp; croissants</code> has to go into a query string. Pick &ldquo;Encode (encodeURIComponent)&rdquo; above and the tool does this:</p>
+<ol>
+<li><code>c</code>, <code>a</code> and <code>f</code> are plain letters, so they stay as they are.</li>
+<li>&eacute; is not ASCII. In UTF-8 it takes two bytes, C3 and A9, and each byte gets its own escape: <code>%C3%A9</code>.</li>
+<li>The space is byte 20 in hex, so it becomes <code>%20</code>.</li>
+<li>The ampersand is byte 26, so it becomes <code>%26</code>.</li>
+<li>The rest is letters and one more space.</li>
+</ol>
+<p>The result is <code>caf%C3%A9%20%26%20croissants</code>. Decoding runs the same steps backwards: every <code>%XX</code> becomes one byte, everything else stays, and the bytes are read as UTF-8. An emoji works the same way with more bytes: &#x1F600; is four bytes in UTF-8 and encodes as <code>%F0%9F%98%80</code>.</p>
+<table class="spec">
+<thead><tr><th>Character</th><th>Its job in a URL</th><th>Encoded</th></tr></thead>
+<tbody>
+<tr><td>space</td><td>not allowed</td><td><code>%20</code> (<code>+</code> in forms)</td></tr>
+<tr><td><code>&amp;</code></td><td>separates parameters</td><td><code>%26</code></td></tr>
+<tr><td><code>=</code></td><td>separates name and value</td><td><code>%3D</code></td></tr>
+<tr><td><code>?</code></td><td>starts the query string</td><td><code>%3F</code></td></tr>
+<tr><td><code>#</code></td><td>starts the fragment</td><td><code>%23</code></td></tr>
+<tr><td><code>/</code></td><td>separates path segments</td><td><code>%2F</code></td></tr>
+<tr><td><code>+</code></td><td>a space in form data</td><td><code>%2B</code></td></tr>
+<tr><td><code>%</code></td><td>starts an escape</td><td><code>%25</code></td></tr>
+</tbody></table>
 <h2>encodeURI versus encodeURIComponent</h2>
 <p>This is the distinction that causes most URL bugs, and it is worth getting right.</p>
 <p><strong>encodeURIComponent</strong> encodes almost everything, including <code>&amp; = ? / : #</code>. Use it for individual <em>values</em> going into a query string or path segment. This is what you want the vast majority of the time.</p>
@@ -299,9 +321,11 @@ padding:10px 12px;margin-top:12px}
 <p>RFC 3986 divides characters into groups. <strong>Unreserved</strong> characters &mdash; <code>A&ndash;Z a&ndash;z 0&ndash;9 - . _ ~</code> &mdash; never need encoding and should not be encoded.</p>
 <p><strong>Reserved</strong> characters &mdash; <code>: / ? # [ ] @ ! $ &amp; ' ( ) * + , ; =</code> &mdash; have structural meaning. They must be encoded when they appear as data rather than as delimiters.</p>
 <p>Everything else must always be encoded. Encoding an unreserved character is technically valid but produces a different string, which matters for cache keys, signatures, and any system that compares URLs literally.</p>
+<p>One detail trips people up: <code>encodeURIComponent</code> leaves <code>! ' ( ) *</code> alone, even though they are reserved. Most servers don't mind. OAuth 1.0 signatures do, because RFC 5849 (section 3.6) requires every character outside the unreserved set to be encoded, so those five need an extra replace step.</p>
 <h2>Practical pitfalls</h2>
 <p><strong>Double encoding.</strong> Encoding an already-encoded string turns <code>%20</code> into <code>%2520</code>. This usually happens when a value passes through two layers that each encode. The fix is knowing which layer owns the encoding, not decoding first and re-encoding.</p>
 <p><strong>Encoding the whole URL.</strong> Running <code>encodeURIComponent</code> over a complete URL destroys it, encoding the <code>://</code> and every slash. Encode the parts, then assemble.</p>
+<p><strong>Malformed escapes when decoding.</strong> A stray <code>%</code> (as in <code>100%</code>) or a byte that isn't valid UTF-8 (a lone <code>%E9</code>, the old Latin-1 code for &eacute;) makes <code>decodeURIComponent</code> throw <code>URIError: URI malformed</code>. The decoder above shows that error instead of guessing.</p>
 <p><strong>Fragments.</strong> Everything after <code>#</code> is never sent to the server. Putting data there and expecting the backend to see it is a common misunderstanding.</p>
 <p><strong>Building URLs by hand.</strong> The <code>URL</code> and <code>URLSearchParams</code> APIs handle encoding correctly and are less error-prone than string concatenation.</p>
 <h2>Frequently asked questions</h2>

@@ -238,7 +238,15 @@ footer{padding:20px 20px 24px}
 <p>Duration is (op &minus; ip) &divide; fr, here 80 &divide; 25 = 3.2 seconds. You may also see <strong>.lottie</strong> files: that is dotLottie, a ZIP archive that can hold one or more Lottie JSON files plus their images.</p>
 
 <h2>How Lottie animations are made</h2>
-<p>Most Lottie files start in Adobe After Effects. A designer animates there and exports with the free Bodymovin plugin (or the LottieFiles plugin), which writes the JSON. Not every After Effects feature survives the export: effects and expressions are only partly supported, so preview the exported file before handing it over. Our post on <a href="/blog/lottie-after-effects-to-web/">going from After Effects to the web</a> covers what carries over.</p>
+<p>Most Lottie files start in Adobe After Effects. A designer animates there and exports with the free Bodymovin plugin (or the LottieFiles plugin), which writes the JSON. The export takes a few steps:</p>
+<ol>
+<li>Install the Bodymovin extension.</li>
+<li>In After Effects, open Preferences &rarr; Scripting &amp; Expressions and turn on &ldquo;Allow Scripts to Write Files and Access Network&rdquo;. Bodymovin can't save the file without it.</li>
+<li>Open Window &rarr; Extensions &rarr; Bodymovin, tick the composition you want, and pick a destination folder.</li>
+<li>Press Render. Bodymovin writes a .json file, plus an images folder if the composition uses bitmaps.</li>
+<li>Drop the .json into the <a href="/lottie-player/">Lottie Player</a> and play it through before you hand it over.</li>
+</ol>
+<p>Not every After Effects feature survives the export. Shape layers, solids, masks, track mattes and most transforms come through well. Many effects plugins, 3D layers, particle systems and some expressions don't, so effects-heavy compositions often need simplifying. Missing layers and broken masks are the usual signs.</p>
 
 <h2>Lottie JS: playing an animation on a web page</h2>
 <p>On the web you play Lottie with the lottie-web library. A minimal page:</p>
@@ -253,15 +261,17 @@ footer{padding:20px 20px 24px}
     path: '/animations/gatin.json'
   });
 &lt;/script&gt;</code></pre>
-<p>The <code>anim</code> object takes commands. <code>anim.pause()</code> stops it, <code>anim.setSpeed(2)</code> doubles the speed, and <code>anim.goToAndStop(40, true)</code> jumps to frame 40, which is 1.6 seconds into the cat animation at 25&nbsp;fps. <code>anim.playSegments([0, 25], true)</code> plays only the first second. Apps use the same JSON file with the lottie-ios and lottie-android libraries.</p>
+<p>The <code>anim</code> object takes commands. <code>anim.pause()</code> stops it, <code>anim.setSpeed(2)</code> doubles the speed, and <code>anim.goToAndStop(40, true)</code> jumps to frame 40, which is 1.6 seconds into the cat animation at 25&nbsp;fps. <code>anim.playSegments([0, 25], true)</code> plays only the first second. The <code>svg</code> renderer gives the sharpest result at any size; <code>canvas</code> copes better with animations that have many layers. Apps use the same JSON file with the lottie-ios and lottie-android libraries.</p>
 
 <h2>When to use Lottie, and when not</h2>
 <ul>
 <li><strong>Good fits:</strong> loading animations, animated icons, onboarding illustrations, and success or error states. Flat vector art with a few seconds of motion.</li>
 <li><strong>Poor fits:</strong> anything built from photos or filmed footage. Bitmaps get embedded in the JSON, and the size advantage disappears; use a video instead.</li>
-<li><strong>Too much for the job:</strong> a colour change or a slide on hover. CSS does that with no library at all. See <a href="/blog/css-animations-vs-lottie/">CSS animations vs Lottie</a>.</li>
+<li><strong>Too much for the job:</strong> a colour change or a slide on hover. CSS does that with no library at all.</li>
 </ul>
 <p>Complex files with many layers and masks take more processing power to draw, so test long or busy animations on an older phone before you ship them.</p>
+<h3>CSS or Lottie?</h3>
+<p>Use CSS for state changes: hover and focus effects, fades, slides, dropdowns and simple spinners. When you animate <code>transform</code> and <code>opacity</code>, the browser can run the animation off the main thread, and CSS responds to media queries and custom properties with no extra code. Use Lottie for illustrated motion that an animator designs in After Effects: characters, morphing shapes, branded loaders and success states, especially when the same animation has to play on the web, iOS and Android. Many products use both: CSS for the interface, Lottie for the few illustrated moments.</p>
 
 <h2>Check a Lottie file before you use it</h2>
 <p>The <a href="/lottie-player/">Lottie Player</a> plays the file, shows the frame count, frame rate, duration, size and layers, and lets you change the speed and colours and export the edited JSON. To get a still image, for a poster frame or a fallback, export any frame as PNG or JPG with <a href="/json-to-image/">JSON to Image</a>. Both run in your browser; the file is not uploaded.</p>
@@ -277,7 +287,7 @@ footer{padding:20px 20px 24px}
 <p>For flat vector artwork, Lottie by a wide margin. Our 80-frame test animation was 37,620&nbsp;bytes as Lottie and 220,506&nbsp;bytes as a GIF, and 4,430&nbsp;bytes once the server compressed the JSON. Animations built from photos or embedded images lose most of that advantage.</p>
     </article>
 <div class="cta"><div class="cta-t">Lottie Player<span> Free · runs in your browser · nothing uploaded</span></div><a class="btn" href="/lottie-player/">Open the player →</a></div>
-<div class="related"><h2>Keep reading</h2><div class="rg"><a class="rc" href="/blog/css-animations-vs-lottie/"><span class="rt">design</span><h3>CSS Animations vs Lottie: Which Should You Use and When?</h3><p>What each one is good at, and how to choose.</p></a><a class="rc" href="/blog/lottie-after-effects-to-web/"><span class="rt">design</span><h3>How Lottie Animations Work: From After Effects to the Web</h3><p>Which After Effects features export, and how lottie-web plays them.</p></a><a class="rc" href="/json-to-image/"><span class="rt">tool</span><h3>JSON to JPG / PNG Converter</h3><p>Export any frame of a Lottie animation as an image.</p></a></div></div>
+<div class="related"><h2>Keep reading</h2><div class="rg"><a class="rc" href="/blog/what-is-json-complete-guide/"><span class="rt">developer</span><h3>What Is JSON? Meaning, Format and a Real Example</h3><p>Lottie files are JSON. Here are the format&rsquo;s rules and a real API response.</p></a><a class="rc" href="/json-to-image/"><span class="rt">tool</span><h3>JSON to JPG / PNG Converter</h3><p>Export any frame of a Lottie animation as an image.</p></a></div></div>
 </main>
 <footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
 

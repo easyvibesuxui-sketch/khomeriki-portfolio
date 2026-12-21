@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"JPG vs PNG vs WebP vs AVIF: Which Image Format Should You Use?","description":"Choosing the wrong image format can double your page load time or destroy image quality. Here's the definitive guide to every format and when to use each one.","datePublished":"2026-04-27","dateModified":"2026-04-27","author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/","sameAs":["https://www.khomeriki.design/","https://www.linkedin.com/in/nodari-khomeriki-401151b2/"]},"publisher":{"@type":"Organization","name":"My ToolKit","url":"https://my-toolkits.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://my-toolkits.com/blog/file-formats-guide/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"JPG vs PNG vs WebP vs AVIF: Which Image Format Should You Use?","description":"Choosing the wrong image format can double your page load time or destroy image quality. Here's the definitive guide to every format and when to use each one.","datePublished":"2026-04-27","dateModified":"2026-12-21","author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/","sameAs":["https://www.khomeriki.design/","https://www.linkedin.com/in/nodari-khomeriki-401151b2/"]},"publisher":{"@type":"Organization","name":"My ToolKit","url":"https://my-toolkits.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://my-toolkits.com/blog/file-formats-guide/"}}</script>
 <style>:root{
 --blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
 --cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
@@ -236,6 +236,10 @@ footer{padding:20px 20px 24px}
 <p><strong>How it works:</strong> AVIF is derived from the AV1 video codec. It achieves 40–60% better compression than JPEG at equivalent quality — smaller even than WebP. It also supports HDR, wide colour gamuts, and transparency.</p>
 <p><strong>When to use it:</strong> As the preferred source in a <code>picture</code> element with WebP and JPEG fallbacks. Encoding is slow, but serving is fast.</p>
 <p><strong>When to avoid it:</strong> When you need broad compatibility without fallbacks.</p>
+
+<h2>PNG or SVG?</h2>
+<p>A PNG is a grid of pixels. An SVG is a set of drawing instructions: lines, curves and shapes. Use SVG for logos, icons, simple illustrations and charts. It stays sharp at any size and on 2&times; and 3&times; screens, and a flat two-colour logo is often under 2 KB. Use PNG for screenshots and anything with fine detail. An SVG made by auto-tracing a photo can run to megabytes of path data and still look worse than a PNG, so if an SVG is large, open it in a text editor: thousands of tiny paths mean it should have been a raster image.</p>
+<p>One caution: SVG is markup and can contain scripts. That is harmless for your own files loaded with an <code>&lt;img&gt;</code> tag, because browsers don't run scripts in images loaded that way. If you accept SVG uploads from users, sanitise them like HTML or convert them to PNG.</p>
 
 <h2>The decision framework</h2>
 <ul>
