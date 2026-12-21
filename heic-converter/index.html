@@ -212,12 +212,36 @@ letter-spacing:-.025em;color:var(--cream)}
 color:#fff;text-decoration:none;padding:11px 20px;border:1.5px solid var(--ink);
 border-radius:6px;font-weight:600;font-size:13.5px;font-family:var(--body)}
 .toolcta a:hover{text-decoration:none;transform:translateY(-1px)}
+.tk{background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;
+padding:22px;margin:26px 0;box-shadow:5px 5px 0 var(--blue)}
+.tk.drag{border-style:dashed;box-shadow:5px 5px 0 var(--orange)}
+.tk h2{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.025em;margin:0 0 15px;color:var(--ink)}
+.tk label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:14px 0 7px}
+.tk input,.tk select{width:100%;padding:11px 12px;border:1.5px solid var(--cream-2);border-radius:6px;font-size:14.5px;font-family:var(--body);background:#fff;color:var(--ink)}
+.tk input:focus,.tk select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,68,196,.18)}
+.tk .row{display:flex;gap:11px;flex-wrap:wrap}.tk .row>*{flex:1;min-width:150px}
+.tk button{margin-top:16px;background:var(--blue);color:#fff;border:1.5px solid var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:var(--body);transition:background .16s,transform .12s}
+.tk button:hover{background:var(--blue-deep)}
+.tk button:active{transform:translateY(1px)}
+.tk button:disabled{opacity:.6;cursor:wait}
+.tk .hdrop-hint{margin:7px 0 0;font-size:13px;color:var(--ink-3)}
+.tk .out{margin-top:18px;display:none}
+.tk .out.on{display:block}
+.tk .big{background:#0F1733;border:1.5px solid var(--ink);border-radius:6px;padding:13px 16px;font-family:var(--mono);font-size:13.5px;color:#C9D6FF;line-height:1.6;word-break:break-word}
+.tk .big.err{background:#FDECE7;border-color:var(--orange);color:#8C2F12}
+.tk .hres{list-style:none;margin:13px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px}
+.tk .hres li{background:#fff;border:1.5px solid var(--cream-2);border-radius:6px;overflow:hidden;font-size:12.5px;line-height:1.45}
+.tk .hres img{display:block;width:100%;height:130px;object-fit:cover;background:var(--cream)}
+.tk .hres div{padding:8px 10px;word-break:break-word}
+.tk .hres .bad{padding:10px;color:#8C2F12;background:#FDECE7}
+.tk .hres a{font-weight:600}
+.tk .note{margin-top:13px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
 .spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;
 border:1.5px solid var(--ink);background:var(--paper)}
 .spec th,.spec td{border:0;border-bottom:1px solid var(--cream-2);padding:10px 13px;text-align:left}
 .spec th{background:var(--cream);font-family:var(--mono);font-size:10px;
 letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
-</style><style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style></head><body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header><main class="wrap"><div class="bc"><a href="/">Home</a> &rsaquo; HEIC to JPG Converter</div><h1 class="title">HEIC to JPG Converter</h1><div class="meta"><span>Image tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div><div class="toolcta"><h2>Use the HEIC to JPG Converter</h2><p>Free, instant, and completely private — your data never leaves your device.</p><a href="/#heic-to-jpg">Open the HEIC converter &rarr;</a></div><p class="nextrow"><span>Next:</span><a href="/image-compressor/">Image Compressor</a><a href="/webp-converter/">WebP to PNG / JPG Converter</a><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></p><article>
+</style><style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style></head><body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header><main class="wrap"><div class="bc"><a href="/">Home</a> &rsaquo; HEIC to JPG Converter</div><h1 class="title">HEIC to JPG Converter</h1><div class="meta"><span>Image tool</span><span>Runs in your browser</span><span>Nothing uploaded</span></div><div class="tk" id="htool"><h2>Convert HEIC photos</h2><label for="hfile">HEIC or HEIF photos (you can pick several)</label><input type="file" id="hfile" accept=".heic,.heif,image/heic,image/heif" multiple><p class="hdrop-hint">Or drop the files anywhere on this box.</p><div class="row"><div><label for="hfmt">Convert to</label><select id="hfmt"><option value="image/jpeg">JPG (smaller, best for photos)</option><option value="image/png">PNG (lossless, larger)</option></select></div><div><label for="hq">JPG quality, 60-100</label><input type="number" id="hq" value="92" min="60" max="100"></div></div><button type="button" id="hgo">Convert</button><div class="out" id="hout" aria-live="polite"><div class="big" id="hbig"></div><ul class="hres" id="hres"></ul><button type="button" id="hall" hidden>Download all</button><div class="note" id="hnote"></div></div></div><p class="nextrow"><span>Next:</span><a href="/image-compressor/">Image Compressor</a><a href="/webp-converter/">WebP to PNG / JPG Converter</a><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></p><article>
 <h2>How the converter works</h2>
 <p>Drop one or more <code>.heic</code> or <code>.heif</code> files onto the tool and each image is decoded by your browser, redrawn onto an HTML5 canvas, and re-encoded as JPG or PNG at the quality you choose. You get a preview of every converted photo plus individual download links and a download-all option for batches.</p>
 <p>The critical detail is <em>where</em> that happens: entirely on your device. Most online HEIC converters upload your photos to a server, convert them there, and send them back. This one has no upload endpoint at all — the decode and re-encode use your device's own GPU and CPU through the Canvas API.</p>
@@ -243,4 +267,53 @@ letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500
 <h2>Frequently Asked Questions</h2><h3>Are my photos uploaded anywhere?</h3><p>No. Decoding and re-encoding happen entirely in your browser using the Canvas API. There is no upload endpoint, so the images never leave your device.</p><h3>Will converting reduce my photo quality?</h3><p>Slightly, since HEIC is already compressed and JPG adds a second pass. At quality 88-95 the difference is not visible to the eye. Choose PNG if you need lossless output.</p><h3>Can I convert many photos at once?</h3><p>Yes. Drop as many files as you like; they process one after another with a progress indicator, and you can download them individually or all at once.</p><h3>Why won't my HEIC file convert?</h3><p>Native HEIC decoding needs Chrome 117+, Safari 17+, or Edge 117+. On older browsers the tool displays a compatibility notice rather than producing a corrupted file.</p><p>Photo still too large to email or upload? Run the JPG through the <a href="/image-compressor/">image compressor</a>.</p>
 </article><div class="related"><h2>Related tools</h2><p><a href="/image-compressor/">Image Compressor</a> &mdash; Shrink the image you just made</p><p><a href="/webp-converter/">WebP to PNG / JPG Converter</a> &mdash; Change format without compressing</p><p><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a> &mdash; Scale dimensions correctly</p><p><a href="/hex-rgb-converter/">Hex ↔ RGB Converter</a> &mdash; Convert colour formats</p></div>
 </main><footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var LIB='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js',
+    SRI='sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL',libP=null,urls=[];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function size(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB')}
+function status(t,isErr){$('hout').className='out on';var b=$('hbig');b.textContent=t;b.className=isErr?'big err':'big'}
+function lib(){if(window.heic2any)return Promise.resolve(window.heic2any);
+  if(!libP)libP=new Promise(function(ok,no){var s=document.createElement('script');s.src=LIB;s.integrity=SRI;s.crossOrigin='anonymous';
+    s.onload=function(){window.heic2any?ok(window.heic2any):no(new Error('lib'))};s.onerror=function(){libP=null;no(new Error('lib'))};document.head.appendChild(s)});
+  return libP}
+function nativeDecode(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),i=new Image();
+  i.onload=function(){URL.revokeObjectURL(u);i.naturalWidth?ok(i):no(new Error('empty'))};
+  i.onerror=function(){URL.revokeObjectURL(u);no(new Error('native'))};i.src=u})}
+function encode(img,fmt,q){return new Promise(function(ok,no){var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+  var x=c.getContext('2d');if(fmt==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0);
+  c.toBlob(function(b){b?ok(b):no(new Error('encode'))},fmt,q)})}
+async function convert(file,fmt,q){
+  try{return await encode(await nativeDecode(file),fmt,q)}catch(e){}
+  var h;try{h=await lib()}catch(e){var err=new Error('The HEIC decoder could not be downloaded. Check your connection and try again.');err.fatal=true;throw err}
+  var out=await h({blob:file,toType:fmt,quality:q});return Array.isArray(out)?out[0]:out}
+function isHeic(f){return /\.(heic|heif)$/i.test(f.name)||/image\/hei[cf]/.test(f.type)}
+async function run(list){
+  var files=Array.prototype.slice.call(list||[]);
+  if(!files.length){status('Choose one or more HEIC photos first.',true);return}
+  var fmt=$('hfmt').value,q=Math.max(60,Math.min(100,parseInt($('hq').value,10)||92))/100,ext=fmt==='image/png'?'png':'jpg';
+  urls.forEach(URL.revokeObjectURL);urls=[];$('hres').innerHTML='';$('hall').hidden=true;$('hnote').textContent='';$('hgo').disabled=true;
+  var done=0,failed=0;
+  for(var i=0;i<files.length;i++){var f=files[i],li=document.createElement('li');
+    status('Converting '+(i+1)+' of '+files.length+': '+f.name+' …');
+    try{var b=await convert(f,fmt,q),u=URL.createObjectURL(b),name=f.name.replace(/\.[^.]+$/,'')+'.'+ext;urls.push(u);done++;
+      li.innerHTML='<img alt="" src="'+u+'"><div>'+esc(name)+'<br>'+size(f.size)+' &rarr; '+size(b.size)+'<br><a href="'+u+'" download="'+esc(name)+'">Download</a></div>'}
+    catch(e){failed++;li.innerHTML='<div class="bad">'+esc(f.name)+': '+(e.fatal?esc(e.message):(isHeic(f)?'this file could not be decoded. It may be damaged.':'this is not a HEIC or HEIF photo.'))+'</div>';
+      if(e.fatal){$('hres').appendChild(li);break}}
+    $('hres').appendChild(li)}
+  $('hgo').disabled=false;
+  status(done?(done+' of '+files.length+' photo'+(files.length>1?'s':'')+' converted to '+ext.toUpperCase()+'.'+(failed?' '+failed+' failed.':'')):'Nothing was converted.',!done);
+  $('hall').hidden=done<2;
+  $('hnote').textContent=done?'Converted on your device; the photos were not uploaded.':'';
+}
+$('hfmt').addEventListener('change',function(){$('hq').disabled=this.value==='image/png'});
+$('hgo').addEventListener('click',function(){run($('hfile').files)});
+$('hfile').addEventListener('change',function(){if(this.files.length)run(this.files)});
+$('hall').addEventListener('click',function(){Array.prototype.forEach.call($('hres').querySelectorAll('a[download]'),function(a,i){setTimeout(function(){a.click()},i*250)})});
+var box=$('htool');
+['dragenter','dragover'].forEach(function(t){box.addEventListener(t,function(e){e.preventDefault();box.classList.add('drag')})});
+['dragleave','drop'].forEach(function(t){box.addEventListener(t,function(e){e.preventDefault();box.classList.remove('drag')})});
+box.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files.length)run(e.dataTransfer.files)});
+})();</script>
 </body></html>
