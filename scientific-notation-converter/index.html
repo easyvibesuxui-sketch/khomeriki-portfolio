@@ -8,16 +8,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
-<title>Scientific Notation Converter — Standard Form and Decimal</title>
-<meta name="description" content="Free scientific notation converter. Convert between standard decimal numbers and scientific or engineering notation.">
+<title>Scientific Notation Converter: Standard Form and E Notation</title>
+<meta name="description" content="Convert any number to scientific notation (standard form) and back: 0.00179 = 1.79 × 10⁻³, 12,000,000 = 1.2 × 10⁷. Free, with steps to do it by hand.">
 <link rel="canonical" href="https://my-toolkits.com/scientific-notation-converter/">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Scientific Notation Converter — Standard Form and Decimal">
-<meta property="og:description" content="Free scientific notation converter. Convert between standard decimal numbers and scientific or engineering notation.">
+<meta property="og:title" content="Scientific Notation Converter: Standard Form and E Notation">
+<meta property="og:description" content="Convert any number to scientific notation (standard form) and back: 0.00179 = 1.79 × 10⁻³, 12,000,000 = 1.2 × 10⁷. Free, with steps to do it by hand.">
 <meta property="og:url" content="https://my-toolkits.com/scientific-notation-converter/">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Convert notation","url":"https://my-toolkits.com/scientific-notation-converter/","description":"Free scientific notation converter. Convert between standard decimal numbers and scientific or engineering notation.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/","sameAs":["https://www.khomeriki.design/","https://www.linkedin.com/in/nodari-khomeriki-401151b2/"]}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is scientific notation?","acceptedAnswer":{"@type":"Answer","text":"Writing a number as a coefficient between 1 and 10 multiplied by a power of ten. 123,000,000 becomes 1.23 times 10 to the 8th, usually written 1.23e8 in code."}},{"@type":"Question","name":"What is the difference between scientific and engineering notation?","acceptedAnswer":{"@type":"Answer","text":"Engineering notation restricts the exponent to multiples of three so it maps onto SI prefixes. 1.23e5 in scientific notation is 123e3 in engineering notation, which reads as 123 kilo."}},{"@type":"Question","name":"Why does 0.1 + 0.2 not equal 0.3?","acceptedAnswer":{"@type":"Answer","text":"Because computers store numbers in binary floating point, and 0.1 is a repeating fraction in binary. The nearest representable value is used, so the sum comes to 0.30000000000000004."}},{"@type":"Question","name":"How many significant figures does 1200 have?","acceptedAnswer":{"@type":"Answer","text":"It is ambiguous, which is exactly what scientific notation fixes. Writing 1.2e3 states two significant figures while 1.200e3 states four."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Scientific Notation Converter","url":"https://my-toolkits.com/scientific-notation-converter/","description":"Convert any number to scientific notation (standard form) and back: 0.00179 = 1.79 × 10⁻³, 12,000,000 = 1.2 × 10⁷. Free, with steps to do it by hand.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/","sameAs":["https://www.khomeriki.design/","https://www.linkedin.com/in/nodari-khomeriki-401151b2/"]},"dateModified":"2026-12-21"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is 0.00179 in scientific notation?","acceptedAnswer":{"@type":"Answer","text":"1.79 × 10−3, written 1.79e-3 in code. Move the decimal point 3 places to the right to get 1.79; moving right makes the exponent negative."}},{"@type":"Question","name":"What is 12,000,000 in scientific notation?","acceptedAnswer":{"@type":"Answer","text":"1.2 × 107, or 1.2e7. The decimal point moves 7 places to the left. Write 1.20 × 107 only if the third digit is a measured zero."}},{"@type":"Question","name":"What is standard form?","acceptedAnswer":{"@type":"Answer","text":"In the UK and many other countries, standard form means scientific notation: 482.3 in standard form is 4.823 × 102. In US schools, standard form usually means the ordinary decimal, so 4.823 × 102 in standard form is 482.3."}},{"@type":"Question","name":"What does the e mean in 1.23e-4?","acceptedAnswer":{"@type":"Answer","text":"e means “times ten to the power of”. 1.23e-4 is 1.23 × 10−4, which is 0.000123. Calculators and programming languages use it because it fits on one line."}},{"@type":"Question","name":"How many significant figures does 1200 have?","acceptedAnswer":{"@type":"Answer","text":"It is ambiguous, which is exactly what scientific notation fixes. 1.2 × 103 states two significant figures; 1.200 × 103 states four."}}]}</script>
 <style>:root{
 --blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
 --cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
@@ -262,7 +262,7 @@ word-break:break-all;letter-spacing:-.015em}
 background:#FDECE7;border:1.5px solid var(--orange);border-radius:6px;
 padding:10px 12px;margin-top:12px}
 </style>
-<style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style></head>
+<style>/* AIL-72 nextrow */.nextrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:-6px 0 26px;font-size:14px;line-height:1.5}.nextrow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.nextrow a{font-weight:600}</style><style>/* AIL-247 input hint */.inhint{font-size:14px;line-height:1.55;color:var(--ink-2);margin:-6px 0 18px;max-width:70ch}.inhint code{font-family:var(--mono);font-size:12.5px;background:var(--paper);border:1px solid var(--cream-2);border-radius:4px;padding:1px 5px}</style></head>
 <body><header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
 <main class="wrap">
 <div class="bc"><a href="/">Home</a> &rsaquo; Scientific Notation Converter</div>
@@ -278,48 +278,69 @@ padding:10px 12px;margin-top:12px}
     <div class="grid" id="grid"></div>
     <div class="note" id="note"></div>
   </div>
-</div><p class="nextrow"><span>Next:</span><a href="/number-base-converter/">Base Converter</a><a href="/data-size-converter/">Data Size Converter</a><a href="/json-formatter/">JSON Formatter</a></p>
+</div><p class="inhint">Type a plain number (<code>0.00179</code>, <code>12000000</code>) or e notation (<code>1.23e-4</code>, <code>9.461e12</code>). Write the power of ten with <code>e</code> and no spaces; the converter does not read &times; or ^ yet. Set <strong>Significant figures</strong> to the number of digits you want to keep: 3 for 0.00179, 4 for 482.3.</p><p class="nextrow"><span>Next:</span><a href="/number-base-converter/">Base Converter</a><a href="/data-size-converter/">Data Size Converter</a><a href="/json-formatter/">JSON Formatter</a></p>
 
 <article>
-<h2>What scientific notation is</h2>
-<p>Scientific notation writes any number as a value between 1 and 10 multiplied by a power of ten:</p>
-<p><code>a &times; 10<sup>n</sup>&nbsp;&nbsp;where 1 &le; |a| &lt; 10</code></p>
-<p>So 123,000,000 becomes 1.23 &times; 10&#8312; and 0.000000123 becomes 1.23 &times; 10&#8315;&#8311;.</p>
-<p>In code and calculators this is usually written with <code>e</code>: <code>1.23e8</code> and <code>1.23e-7</code>.</p>
-<p>The value is not just brevity. It makes the magnitude immediately visible, makes comparison trivial, and makes significant figures explicit in a way that a string of zeros does not.</p>
-<h2>Significant figures and why zeros are ambiguous</h2>
-<p>Written as 123,000,000, it is impossible to tell whether the measurement is precise to three figures or nine. Scientific notation removes the ambiguity: 1.23 &times; 10&#8312; states three significant figures, while 1.23000000 &times; 10&#8312; states nine.</p>
-<p>The rules for counting significant figures:</p>
-<ul><li>Non-zero digits always count.</li><li>Zeros between non-zero digits count &mdash; 1002 has four.</li><li>Leading zeros never count &mdash; 0.0012 has two.</li><li>Trailing zeros after a decimal point count &mdash; 1.200 has four.</li><li>Trailing zeros in a whole number are ambiguous, which is exactly the problem scientific notation solves.</li></ul>
-<h2>Engineering notation</h2>
-<p>A variant that constrains the exponent to multiples of three, so it maps directly onto the SI prefixes.</p>
-<p>Where scientific notation gives 1.23 &times; 10&#8309;, engineering notation gives 123 &times; 10&sup3; &mdash; which reads immediately as 123 kilo-something. Similarly 45,000,000 becomes 45 &times; 10&#8310;, or 45 mega.</p>
-<p>This is why engineers and electronics work almost exclusively in this form: 4.7 k&Omega;, 100 &micro;F, 2.4 GHz. The exponent is doing the same job as the prefix.</p>
-<p>The prefixes run: kilo 10&sup3;, mega 10&#8310;, giga 10&#8313;, tera 10&sup1;&sup2; going up; and milli 10&#8315;&sup3;, micro 10&#8315;&#8310;, nano 10&#8315;&#8313;, pico 10&#8315;&sup1;&sup2; going down.</p>
-<h2>Floating point and why 0.1 + 0.2 is not 0.3</h2>
-<p>Computers store real numbers in a binary form of scientific notation, defined by IEEE 754. A double-precision value uses 1 bit for the sign, 11 for the exponent, and 52 for the significand.</p>
-<p>The consequence is that decimal fractions which are not sums of powers of two cannot be represented exactly &mdash; just as 1/3 cannot be written exactly in decimal. 0.1 in binary is a repeating fraction, so it is stored as the nearest representable value.</p>
-<p>This is why <code>0.1 + 0.2</code> evaluates to 0.30000000000000004 in most languages. It is not a bug in the language; it is a direct consequence of finite binary representation.</p>
-<p>The practical rules: never compare floats with <code>==</code>, use a small tolerance instead; and never store money as a float &mdash; use integer minor units, or a decimal type.</p>
-<h2>Doing arithmetic in scientific notation</h2>
-<p><strong>Multiplication:</strong> multiply the coefficients and add the exponents. (2 &times; 10&sup3;) &times; (3 &times; 10&#8308;) = 6 &times; 10&#8311;.</p>
-<p><strong>Division:</strong> divide the coefficients and subtract the exponents.</p>
-<p><strong>Addition and subtraction</strong> require the exponents to match first. (2 &times; 10&sup3;) + (3 &times; 10&#8308;) becomes (0.2 &times; 10&#8308;) + (3 &times; 10&#8308;) = 3.2 &times; 10&#8308;.</p>
-<p>After any operation, renormalise so the coefficient falls between 1 and 10 &mdash; and round to the number of significant figures justified by your least precise input, since arithmetic cannot create precision that was not in the measurements.</p>
-<h2>Worked example: one light-year in metres</h2>
-<p>A light-year is the distance light travels in one Julian year, and both inputs are exact by definition. The speed of light is 299,792,458 m/s. A Julian year is 365.25 days &times; 86,400 s = 31,557,600 s.</p>
-<p>In scientific notation the calculation is (2.99792458 &times; 10&#8312;) &times; (3.15576 &times; 10&#8311;). Multiply the coefficients: 2.99792458 &times; 3.15576 = 9.4607304725808. Add the exponents: 8 + 7 = 15. The answer is 9.4607304725808 &times; 10&sup1;&#8309; m, or 9.461 &times; 10&sup1;&#8309; m to four significant figures.</p>
-<p>Now the rounding trap. Round the inputs to four figures first and you get 2.998 &times; 3.156 = 9.461688, which rounds to 9.462 &times; 10&sup1;&#8309;. The last digit is wrong. Carry one extra digit through the calculation instead (2.9979 &times; 3.1558 = 9.46077&hellip;, which gives 9.461 &times; 10&sup1;&#8309;) and round only at the end.</p>
-<p>The exact value, 9,460,730,472,580,800, also shows the floating-point limit from the section above. It is larger than JavaScript&rsquo;s <code>Number.MAX_SAFE_INTEGER</code> (9,007,199,254,740,991), so not every whole number near it can be stored: type <code>9460730472580801</code> into a browser console and you get back 9460730472580800. Paste the value into the converter above with 4 significant figures and it returns <code>9.461e+15</code>, or 9.461 peta in engineering form.</p>
+<h2>How to write a number in scientific notation</h2>
+<p>Scientific notation writes a number as a value from 1 up to (but not including) 10, multiplied by a power of ten: <code>a &times; 10<sup>n</sup></code>. To convert by hand:</p>
+<ol>
+<li>Move the decimal point until exactly one non-zero digit is left of it. That gives you <em>a</em>.</li>
+<li>Count how many places you moved it. That count is <em>n</em>.</li>
+<li>If you moved the point to the left (a big number), <em>n</em> is positive. If you moved it to the right (a small number), <em>n</em> is negative.</li>
+</ol>
+<p>Four worked numbers, each checked with the converter above:</p>
+<table class="spec"><thead><tr><th>Number</th><th>Decimal point moves</th><th>Scientific notation</th><th>E notation</th></tr></thead><tbody>
+<tr><td>0.00179</td><td>3 places right</td><td>1.79 &times; 10<sup>&minus;3</sup></td><td>1.79e-3</td></tr>
+<tr><td>12,000,000</td><td>7 places left</td><td>1.2 &times; 10<sup>7</sup></td><td>1.2e7</td></tr>
+<tr><td>123.4</td><td>2 places left</td><td>1.234 &times; 10<sup>2</sup></td><td>1.234e2</td></tr>
+<tr><td>482.3</td><td>2 places left</td><td>4.823 &times; 10<sup>2</sup></td><td>4.823e2</td></tr>
+</tbody></table>
+<p>Keep the same digits you started with. 0.00179 has three significant figures, so it becomes 1.79, not 1.790. Zeros that only hold a place, like the six zeros in 12,000,000, are dropped unless they were measured.</p>
+
+<h2>From scientific notation back to a decimal</h2>
+<p>Do the same steps in reverse: move the decimal point <em>n</em> places to the right if <em>n</em> is positive, or to the left if it is negative, and fill the gaps with zeros.</p>
+<ul>
+<li><strong>1.23e-4</strong> = 1.23 &times; 10<sup>&minus;4</sup>. Move the point 4 places left: <strong>0.000123</strong>.</li>
+<li><strong>9.461e12</strong> = 9.461 &times; 10<sup>12</sup>. Move the point 12 places right: <strong>9,461,000,000,000</strong>. That is roughly the number of kilometres in one light-year (worked out below).</li>
+</ul>
+
+<h2>Standard form: one name, two meanings</h2>
+<p>In the UK, India and many other countries, &ldquo;standard form&rdquo; is another name for scientific notation, so 482.3 in standard form is 4.823 &times; 10<sup>2</sup>. In US schools, &ldquo;standard form&rdquo; of a number usually means the ordinary decimal, the opposite direction: 4.823 &times; 10<sup>2</sup> in standard form is 482.3. If a homework question says standard form, check which one your course uses.</p>
+
+<h2>Significant figures</h2>
+<p>Written as 123,000,000, a number could be precise to three figures or nine. Scientific notation removes the doubt: 1.23 &times; 10<sup>8</sup> states three significant figures, while 1.23000000 &times; 10<sup>8</sup> states nine. The rules for counting them:</p>
+<ul><li>Non-zero digits always count.</li>
+<li>Zeros between non-zero digits count: 1002 has four.</li>
+<li>Leading zeros never count: 0.0012 has two.</li>
+<li>Trailing zeros after a decimal point count: 1.200 has four.</li>
+<li>Trailing zeros in a whole number are ambiguous. Scientific notation is how you say which ones are real.</li>
+</ul>
+
+<h2>Engineering notation and SI prefixes</h2>
+<p>Engineering notation keeps the exponent to a multiple of three, so it lines up with SI prefixes. 1.23 &times; 10<sup>5</sup> becomes 123 &times; 10<sup>3</sup>, which reads as 123 kilo; 1.23 &times; 10<sup>&minus;4</sup> becomes 123 &times; 10<sup>&minus;6</sup>, or 123 micro. The converter shows both forms and the prefix. The prefixes are kilo 10<sup>3</sup>, mega 10<sup>6</sup>, giga 10<sup>9</sup>, tera 10<sup>12</sup> and peta 10<sup>15</sup> going up, and milli 10<sup>&minus;3</sup>, micro 10<sup>&minus;6</sup>, nano 10<sup>&minus;9</sup> and pico 10<sup>&minus;12</sup> going down.</p>
+
+<h2>Multiplying and adding in scientific notation</h2>
+<p><strong>Multiply:</strong> multiply the coefficients and add the exponents. (2 &times; 10<sup>3</sup>) &times; (3 &times; 10<sup>4</sup>) = 6 &times; 10<sup>7</sup>. <strong>Divide:</strong> divide the coefficients and subtract the exponents. <strong>Add or subtract:</strong> make the exponents match first. (2 &times; 10<sup>3</sup>) + (3 &times; 10<sup>4</sup>) = (0.2 &times; 10<sup>4</sup>) + (3 &times; 10<sup>4</sup>) = 3.2 &times; 10<sup>4</sup>. Afterwards, move the point so the coefficient is between 1 and 10 again.</p>
+
+<h2>Worked example: one light-year</h2>
+<p>A light-year is the distance light travels in one Julian year, and both inputs are exact by definition: the speed of light is 299,792,458 m/s, and a Julian year is 365.25 &times; 86,400 = 31,557,600 s.</p>
+<p>In scientific notation that is (2.99792458 &times; 10<sup>8</sup>) &times; (3.15576 &times; 10<sup>7</sup>). Multiply the coefficients: 2.99792458 &times; 3.15576 = 9.4607304725808. Add the exponents: 8 + 7 = 15. One light-year is 9.4607304725808 &times; 10<sup>15</sup> m, or 9.461 &times; 10<sup>15</sup> m to four significant figures. Divide by 1,000 for kilometres: 9.461 &times; 10<sup>12</sup> km, the 9.461e12 from above.</p>
+<p>Round at the end, not at the start. Rounding the inputs to four figures first gives 2.998 &times; 3.156 = 9.461688, which rounds to 9.462 and gets the last digit wrong.</p>
+
+<h2>Why 0.1 + 0.2 is not 0.3 on a computer</h2>
+<p>Computers store numbers in a binary form of scientific notation (IEEE 754 double precision: 1 sign bit, 11 exponent bits, 52 bits for the digits). 0.1 has no exact binary form, just as 1/3 has no exact decimal form, so the nearest value is stored and <code>0.1 + 0.2</code> gives 0.30000000000000004 in most languages. Compare floating-point numbers with a small tolerance instead of <code>==</code>, and keep money in whole cents or a decimal type.</p>
+
 <h2>Frequently asked questions</h2>
-<h3>What is scientific notation?</h3>
-<p>Writing a number as a coefficient between 1 and 10 multiplied by a power of ten. 123,000,000 becomes 1.23 times 10 to the 8th, usually written 1.23e8 in code.</p>
-<h3>What is the difference between scientific and engineering notation?</h3>
-<p>Engineering notation restricts the exponent to multiples of three so it maps onto SI prefixes. 1.23e5 in scientific notation is 123e3 in engineering notation, which reads as 123 kilo.</p>
-<h3>Why does 0.1 + 0.2 not equal 0.3?</h3>
-<p>Because computers store numbers in binary floating point, and 0.1 is a repeating fraction in binary. The nearest representable value is used, so the sum comes to 0.30000000000000004.</p>
+<h3>What is 0.00179 in scientific notation?</h3>
+<p>1.79 &times; 10<sup>&minus;3</sup>, written 1.79e-3 in code. Move the decimal point 3 places to the right to get 1.79; moving right makes the exponent negative.</p>
+<h3>What is 12,000,000 in scientific notation?</h3>
+<p>1.2 &times; 10<sup>7</sup>, or 1.2e7. The decimal point moves 7 places to the left. Write 1.20 &times; 10<sup>7</sup> only if the third digit is a measured zero.</p>
+<h3>What is standard form?</h3>
+<p>In the UK and many other countries, standard form means scientific notation: 482.3 in standard form is 4.823 &times; 10<sup>2</sup>. In US schools, standard form usually means the ordinary decimal, so 4.823 &times; 10<sup>2</sup> in standard form is 482.3.</p>
+<h3>What does the e mean in 1.23e-4?</h3>
+<p>e means &ldquo;times ten to the power of&rdquo;. 1.23e-4 is 1.23 &times; 10<sup>&minus;4</sup>, which is 0.000123. Calculators and programming languages use it because it fits on one line.</p>
 <h3>How many significant figures does 1200 have?</h3>
-<p>It is ambiguous, which is exactly what scientific notation fixes. Writing 1.2e3 states two significant figures while 1.200e3 states four.</p>
+<p>It is ambiguous, which is exactly what scientific notation fixes. 1.2 &times; 10<sup>3</sup> states two significant figures; 1.200 &times; 10<sup>3</sup> states four.</p>
 </article>
 <div class="related"><h2>Related tools</h2><p><a href="/number-base-converter/">Base Converter</a> &mdash; Binary, hex and decimal</p><p><a href="/data-size-converter/">Data Size Converter</a> &mdash; Bytes, KB, MB and GB</p><p><a href="/json-formatter/">JSON Formatter</a> &mdash; Format, validate and minify JSON</p><p><a href="/bitwise-calculator/">Bitwise Calculator</a> &mdash; AND, OR, XOR and shifts</p></div>
 </main>

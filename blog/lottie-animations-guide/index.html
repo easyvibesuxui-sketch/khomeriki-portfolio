@@ -5,14 +5,15 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1B44C4">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lottie Animations: The Complete Guide for Designers in 2026</title>
-<meta name="description" content="Lottie is the standard for web and mobile animations in 2026. Here's everything designers need to know — from creation to production.">
+<title>What Is Lottie? Lottie Animation and File Format Explained</title>
+<meta name="description" content="Lottie is a JSON format for vector animations, played on the web with lottie-web. A real example: a 37,620-byte Lottie file against a 220,506-byte GIF.">
 <link rel="canonical" href="https://my-toolkits.com/blog/lottie-animations-guide/">
-<meta property="og:type" content="article"><meta property="og:title" content="Lottie Animations: The Complete Guide for Designers in 2026"><meta property="og:description" content="Lottie is the standard for web and mobile animations in 2026. Here's everything designers need to know — from creation to production."><meta property="og:url" content="https://my-toolkits.com/blog/lottie-animations-guide/"><meta property="og:site_name" content="My ToolKit">
+<meta property="og:type" content="article"><meta property="og:title" content="What Is Lottie? Lottie Animation and File Format Explained"><meta property="og:description" content="Lottie is a JSON format for vector animations, played on the web with lottie-web. A real example: a 37,620-byte Lottie file against a 220,506-byte GIF."><meta property="og:url" content="https://my-toolkits.com/blog/lottie-animations-guide/"><meta property="og:site_name" content="My ToolKit">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Lottie Animations: The Complete Guide for Designers in 2026","description":"Lottie is the standard for web and mobile animations in 2026. Here's everything designers need to know — from creation to production.","datePublished":"2026-05-03","dateModified":"2026-12-17","author":{"@type":"Organization","name":"My ToolKit"},"publisher":{"@type":"Organization","name":"My ToolKit","url":"https://my-toolkits.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://my-toolkits.com/blog/lottie-animations-guide/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Is Lottie? Lottie Animations Explained","description":"Lottie is a JSON format for vector animations, played on the web with lottie-web. A real example: a 37,620-byte Lottie file against a 220,506-byte GIF.","datePublished":"2026-05-03","dateModified":"2026-12-21","author":{"@type":"Organization","name":"My ToolKit"},"publisher":{"@type":"Organization","name":"My ToolKit","url":"https://my-toolkits.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://my-toolkits.com/blog/lottie-animations-guide/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Lottie animation?","acceptedAnswer":{"@type":"Answer","text":"A Lottie animation is a JSON file that describes vector shapes, keyframes and timing. A player such as lottie-web draws it in real time, so it stays sharp at any size and is usually much smaller than the same animation as a GIF or video."}},{"@type":"Question","name":"How do I open a Lottie file?","acceptedAnswer":{"@type":"Answer","text":"Drop the .json file into our Lottie Player. It plays the animation and shows its frames, frame rate, duration, size and layer count. A .lottie file is a ZIP archive; unzip it and open the JSON file inside."}},{"@type":"Question","name":"Is Lottie free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. lottie-web and the iOS and Android players are open source under the MIT licence. Individual animations have their own licences, so check the terms of any animation you download."}},{"@type":"Question","name":"Lottie or GIF: which is smaller?","acceptedAnswer":{"@type":"Answer","text":"For flat vector artwork, Lottie by a wide margin. Our 80-frame test animation was 37,620 bytes as Lottie and 220,506 bytes as a GIF, and 4,430 bytes once the server compressed the JSON. Animations built from photos or embedded images lose most of that advantage."}}]}</script>
 <style>:root{
 --blue:#1B44C4;--blue-deep:#102B86;--blue-mid:#3A62DC;
 --cream:#EDE4CE;--cream-2:#DFD3B6;--paper:#FDFCF8;
@@ -202,56 +203,81 @@ footer{padding:20px 20px 24px}
 .rg{grid-template-columns:1fr}
 .tool{padding:17px;box-shadow:4px 4px 0 var(--blue)}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>/* AIL-72 trytool */.trytool{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;padding:12px 16px;margin:4px 0 22px;box-shadow:3px 3px 0 var(--ink);font-size:15px;line-height:1.45}.trytool span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.trytool a{color:var(--blue);font-weight:600}</style><style>/* AIL-113 mobile overflow */article pre{overflow-x:auto;max-width:100%}@media(max-width:720px){article table{display:block;overflow-x:auto;max-width:100%}}</style></head><body>
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>/* AIL-72 trytool */.trytool{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:var(--paper);border:1.5px solid var(--ink);border-radius:9px;padding:12px 16px;margin:4px 0 22px;box-shadow:3px 3px 0 var(--ink);font-size:15px;line-height:1.45}.trytool span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}.trytool a{color:var(--blue);font-weight:600}</style><style>/* AIL-113 mobile overflow */article pre{overflow-x:auto;max-width:100%}@media(max-width:720px){article table{display:block;overflow-x:auto;max-width:100%}}</style><style>/* AIL-247 first-screen tool button */.lede{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 16px;max-width:68ch}.toolbtn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:11px 18px;font-family:var(--body);font-size:14.5px;font-weight:600;box-shadow:3px 3px 0 var(--ink);margin:2px 0 24px;transition:transform .14s}.toolbtn:hover{text-decoration:none;transform:translateY(-1px);background:var(--blue-deep)}.toolbtn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}</style></head><body>
 <header><div class="wrap"><a class="logo" href="/">My&nbsp;Tool<span>Kit</span></a><nav><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
 <main class="wrap">
-<div class="bc"><a href="/">Home</a> › <a href="/blog/">Blog</a> › Lottie Animations: The Complete Guide fo…</div>
+<div class="bc"><a href="/">Home</a> › <a href="/blog/">Blog</a> › What Is Lottie? Lottie Animations Explained</div>
 <span class="tagpill">design</span>
-<h1 class="title">Lottie Animations: The Complete Guide for Designers in 2026</h1>
-<div class="meta"><span>May 3, 2026</span><span>Updated December 2026</span><span>8 min read</span><span>By My ToolKit</span></div>
+<h1 class="title">What Is Lottie? Lottie Animations Explained</h1>
+<p class="lede">Lottie is an animation file format. A Lottie file is plain JSON that describes vector shapes, keyframes and timing, and a player such as lottie-web draws it in real time on a web page, an iPhone or an Android app. Because it stores shapes instead of pixels, it stays sharp at any size and is usually far smaller than the same animation as a GIF. Drop any Lottie .json file into our free player to see it play.</p>
+<a class="toolbtn" href="/#lottie-player">Preview a Lottie file &rarr;</a>
+<div class="meta"><span>May 3, 2026</span><span>Updated December 21, 2026</span><span>4 min read</span><span>By My ToolKit</span></div>
 <article>
-<h2>What is Lottie and why does it matter?</h2>
-<p>Lottie is an open-source animation format created by Airbnb's design team in 2017. It renders Adobe After Effects animations in real time using JSON data — producing vector animations that are small, scalable, and interactive. In 2026, Lottie is the standard animation format for web, iOS, and Android applications.</p><p class="trytool"><span>Try it:</span><a href="/lottie-player/">Lottie Player &rarr;</a></p>
-<p>Before Lottie, animating anything complex on the web meant either: bulky GIF files (large, grainy, no transparency), CSS animations (limited to simple transforms), or JavaScript canvas drawing (complex to build, hard to maintain). Lottie solved all of these by exporting the full After Effects timeline as data.</p>
+<h2>One Lottie file, measured</h2>
+<p>We took <code>gatin</code>, a short cat animation from the demo folder of the official <a href="https://github.com/airbnb/lottie-web/tree/master/demo/gatin" rel="noopener">lottie-web repository</a>, and opened it in our <a href="/lottie-player/">Lottie Player</a>. The player reported 80 frames at 25&nbsp;fps, so 3.20 seconds, on an 800 &times; 800&nbsp;px canvas with 15 layers.</p>
+<p>Then we compared file sizes. For the GIF, we rendered all 80 frames with lottie-web in Chrome and joined them with ffmpeg at 25&nbsp;fps, using a 256-colour palette. The still frame came from our <a href="/json-to-image/">JSON to Image</a> tool.</p>
+<table class="spec"><thead><tr><th>Same animation as</th><th>File size</th></tr></thead><tbody>
+<tr><td>Lottie JSON</td><td>37,620&nbsp;bytes</td></tr>
+<tr><td>Lottie JSON, gzip-compressed (how most servers send JSON)</td><td>4,430&nbsp;bytes</td></tr>
+<tr><td>GIF, 800 &times; 800&nbsp;px</td><td>220,506&nbsp;bytes</td></tr>
+<tr><td>GIF, 400 &times; 400&nbsp;px</td><td>193,151&nbsp;bytes</td></tr>
+<tr><td>One still frame (frame 40) as PNG</td><td>31.2&nbsp;KB</td></tr>
+</tbody></table>
+<p>The GIF was almost six times the size of the Lottie file, and gzip barely helped it (207,153&nbsp;bytes). Halving the GIF to 400&nbsp;px saved only 12%. A single PNG frame was nearly as big as the whole animation in Lottie form. This is a simple, flat-colour animation; files with many shapes or embedded images are bigger, but the pattern is the same.</p>
 
-<h2>How Lottie works</h2>
-<p>The workflow is: design your animation in After Effects → export it using the Bodymovin plugin → get a .json file → embed it in your app using the lottie-web library. The JSON file describes every layer, shape, transform, color, and timing in the animation. The lottie-web library reads this data and renders it as SVG or Canvas in real time.</p>
-<p>The result is an animation that:</p>
+<h2>What is inside a Lottie file</h2>
+<p>Open a Lottie file in a text editor or our <a href="/json-formatter/">JSON formatter</a> and the top level looks like this (values from the cat file):</p>
+<table class="spec"><thead><tr><th>Field</th><th>Meaning</th><th>gatin</th></tr></thead><tbody>
+<tr><td><code>v</code></td><td>Version of the exporter that wrote the file</td><td>4.0.0</td></tr>
+<tr><td><code>fr</code></td><td>Frame rate (frames per second)</td><td>25</td></tr>
+<tr><td><code>ip</code>, <code>op</code></td><td>First and last frame</td><td>0, 80</td></tr>
+<tr><td><code>w</code>, <code>h</code></td><td>Canvas size in pixels</td><td>800, 800</td></tr>
+<tr><td><code>layers</code></td><td>Shapes, groups and their keyframes</td><td>15 layers</td></tr>
+<tr><td><code>assets</code></td><td>Reusable pieces and embedded images</td><td>none</td></tr>
+</tbody></table>
+<p>Duration is (op &minus; ip) &divide; fr, here 80 &divide; 25 = 3.2 seconds. You may also see <strong>.lottie</strong> files: that is dotLottie, a ZIP archive that can hold one or more Lottie JSON files plus their images.</p>
+
+<h2>How Lottie animations are made</h2>
+<p>Most Lottie files start in Adobe After Effects. A designer animates there and exports with the free Bodymovin plugin (or the LottieFiles plugin), which writes the JSON. Not every After Effects feature survives the export: effects and expressions are only partly supported, so preview the exported file before handing it over. Our post on <a href="/blog/lottie-after-effects-to-web/">going from After Effects to the web</a> covers what carries over.</p>
+
+<h2>Lottie JS: playing an animation on a web page</h2>
+<p>On the web you play Lottie with the lottie-web library. A minimal page:</p>
+<pre><code>&lt;div id="cat" style="width:400px;height:400px"&gt;&lt;/div&gt;
+&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const anim = lottie.loadAnimation({
+    container: document.getElementById('cat'),
+    renderer: 'svg',      // or 'canvas'
+    loop: true,
+    autoplay: true,
+    path: '/animations/gatin.json'
+  });
+&lt;/script&gt;</code></pre>
+<p>The <code>anim</code> object takes commands. <code>anim.pause()</code> stops it, <code>anim.setSpeed(2)</code> doubles the speed, and <code>anim.goToAndStop(40, true)</code> jumps to frame 40, which is 1.6 seconds into the cat animation at 25&nbsp;fps. <code>anim.playSegments([0, 25], true)</code> plays only the first second. Apps use the same JSON file with the lottie-ios and lottie-android libraries.</p>
+
+<h2>When to use Lottie, and when not</h2>
 <ul>
-  <li>Scales to any resolution without pixelation (vector-based)</li>
-  <li>Has a tiny file size (typically 10–100KB vs 500KB–5MB for GIF)</li>
-  <li>Can be controlled programmatically (play, pause, speed, seek)</li>
-  <li>Supports transparency, complex shapes, and gradients</li>
-  <li>Works identically on web, iOS, and Android</li>
+<li><strong>Good fits:</strong> loading animations, animated icons, onboarding illustrations, and success or error states. Flat vector art with a few seconds of motion.</li>
+<li><strong>Poor fits:</strong> anything built from photos or filmed footage. Bitmaps get embedded in the JSON, and the size advantage disappears; use a video instead.</li>
+<li><strong>Too much for the job:</strong> a colour change or a slide on hover. CSS does that with no library at all. See <a href="/blog/css-animations-vs-lottie/">CSS animations vs Lottie</a>.</li>
 </ul>
+<p>Complex files with many layers and masks take more processing power to draw, so test long or busy animations on an older phone before you ship them.</p>
 
-<h2>Where Lottie animations are used</h2>
-<h3>Loading states</h3>
-<p>Replacing simple CSS spinners with polished Lottie animations is the most common use case. A branded loading animation keeps users engaged and reinforces the product's visual identity.</p>
-<h3>Onboarding flows</h3>
-<p>Illustration-based onboarding screens with Lottie animations communicate features far more effectively than static images. The animations guide attention and demonstrate interactions.</p>
-<h3>Empty states</h3>
-<p>When a list is empty or a search returns no results, a Lottie animation turns a potentially frustrating moment into a delightful one.</p>
-<h3>Success and error states</h3>
-<p>The animated checkmark on successful payment, the animated error icon — these are almost always Lottie animations in modern apps.</p>
-<h3>Icon animations</h3>
-<p>Interactive icons that animate on hover or tap — a hamburger menu that morphs into an X, a heart that fills when liked — are increasingly built with Lottie.</p>
+<h2>Check a Lottie file before you use it</h2>
+<p>The <a href="/#lottie-player">Lottie Player</a> plays the file, shows the frame count, frame rate, duration, size and layers, and lets you change the speed and colours and export the edited JSON. To get a still image, for a poster frame or a fallback, export any frame as PNG or JPG with <a href="/json-to-image/">JSON to Image</a>. Both run in your browser; the file is not uploaded.</p>
 
-<h2>Getting free Lottie animations</h2>
-<p>LottieFiles.com is the largest community with thousands of free animations. You can download any animation as a .json file and preview it directly in my Lottie player — which also lets you edit colors and control playback before adding it to your project.</p>
-
-<h2>Worked example: reading the numbers inside a Lottie file</h2>
-<p>A Lottie file is plain JSON, and five top-level fields tell you most of what you need: <code>fr</code> (frame rate), <code>ip</code> and <code>op</code> (the in and out frames), and <code>w</code> and <code>h</code> (the canvas size in pixels). The duration is (op &minus; ip) &divide; fr.</p>
-<p>Take a loader with <code>"fr": 30, "ip": 0, "op": 90, "w": 512, "h": 512</code>. It runs for 90 frames, which is 3 seconds at 30 fps. In lottie-web, <code>anim.goToAndStop(45, true)</code> jumps to frame 45, the 1.5-second mark. <code>anim.setSpeed(2)</code> plays the whole loop in 1.5 seconds, and <code>anim.playSegments([0, 30], true)</code> plays only the first second.</p>
-<p>Now export the same loader as a GIF. A GIF stores every frame as a bitmap. 512 &times; 512 is 262,144 pixels, and with GIF&rsquo;s palette of up to 256 colours each pixel takes one byte, so that is 262,144 bytes per frame before compression, or 23,592,960 bytes (about 23.6 MB) of raw pixel data for 90 frames. LZW compression shrinks that a lot, but the cost still grows with every frame and every pixel. The Lottie file stores shapes and keyframes instead, so a 1024 &times; 1024 canvas barely changes its size.</p>
-<p>Timing differs too. GIF frame delays are set in hundredths of a second, so 30 fps (3.33 hundredths per frame) can only be approximated with delays of 3 or 4. Lottie keeps the exact frame rate.</p>
-<p>Drop a file into my <a href="/lottie-player/">Lottie player</a> and the metadata panel shows the frame count, frame rate, duration and dimensions, so you can check these numbers without opening the JSON.</p>
-
-<h2>Performance considerations</h2>
-<p>Lottie animations are generally performant, but complex animations with many layers can impact performance on low-end devices. Best practices: use the Canvas renderer for complex animations (better GPU acceleration), avoid animations that run continuously in the background, and keep layer counts under 30 for smooth performance on all devices.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is a Lottie animation?</h3>
+<p>A Lottie animation is a JSON file that describes vector shapes, keyframes and timing. A player such as lottie-web draws it in real time, so it stays sharp at any size and is usually much smaller than the same animation as a GIF or video.</p>
+<h3>How do I open a Lottie file?</h3>
+<p>Drop the .json file into our <a href="/#lottie-player">Lottie Player</a>. It plays the animation and shows its frames, frame rate, duration, size and layer count. A .lottie file is a ZIP archive; unzip it and open the JSON file inside.</p>
+<h3>Is Lottie free to use?</h3>
+<p>Yes. lottie-web and the iOS and Android players are open source under the MIT licence. Individual animations have their own licences, so check the terms of any animation you download.</p>
+<h3>Lottie or GIF: which is smaller?</h3>
+<p>For flat vector artwork, Lottie by a wide margin. Our 80-frame test animation was 37,620&nbsp;bytes as Lottie and 220,506&nbsp;bytes as a GIF, and 4,430&nbsp;bytes once the server compressed the JSON. Animations built from photos or embedded images lose most of that advantage.</p>
     </article>
-<div class="cta"><div class="cta-t">My Lottie Player<span>Free · runs in your browser · nothing uploaded</span></div><a class="btn" href="/lottie-player/">Open the tool →</a></div>
-<div class="related"><h2>Keep reading</h2><div class="rg"><a class="rc" href="/blog/css-animations-vs-lottie/"><span class="rt">design</span><h3>CSS Animations vs Lottie: Which Should You Use and When?</h3><p>Both CSS animations and Lottie have their place in modern UI design. Here's a practical gu</p></a><a class="rc" href="/blog/lottie-after-effects-to-web/"><span class="rt">design</span><h3>How Lottie Animations Work: From After Effects to the Web</h3><p>Lottie lets you ship complex After Effects animations as tiny JSON files that play perfect</p></a><a class="rc" href="/blog/heic-vs-jpg/"><span class="rt">iPhone &amp; Photos</span><h3>HEIC vs JPG: Why Apple Changed the Format (And What to Do About It)</h3><p>Apple switched to HEIC in iOS 11 to save storage — but it created a compatibility nightmar</p></a></div></div>
+<div class="cta"><div class="cta-t">Lottie Player<span> Free · runs in your browser · nothing uploaded</span></div><a class="btn" href="/#lottie-player">Open the player →</a></div>
+<div class="related"><h2>Keep reading</h2><div class="rg"><a class="rc" href="/blog/css-animations-vs-lottie/"><span class="rt">design</span><h3>CSS Animations vs Lottie: Which Should You Use and When?</h3><p>What each one is good at, and how to choose.</p></a><a class="rc" href="/blog/lottie-after-effects-to-web/"><span class="rt">design</span><h3>How Lottie Animations Work: From After Effects to the Web</h3><p>Which After Effects features export, and how lottie-web plays them.</p></a><a class="rc" href="/json-to-image/"><span class="rt">tool</span><h3>JSON to JPG / PNG Converter</h3><p>Export any frame of a Lottie animation as an image.</p></a></div></div>
 </main>
 <footer><div class="wrap"><div><a href="/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="cp">© 2026 My ToolKit · Free browser tools, no login.</div></div><div class="ai-notice" style="font-size:12.5px;color:var(--text-3,#8a8a8a);margin-top:10px;line-height:1.6;max-width:640px">Our tools and guides are produced with AI assistance and can contain mistakes. Please check anything critical before relying on it.</div></footer>
 
