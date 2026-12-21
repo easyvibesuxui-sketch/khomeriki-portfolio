@@ -198,13 +198,18 @@ footer{max-width:1180px;margin:0 auto;background:var(--surface);border:1.5px sol
   var q=document.getElementById('tsrch'),nores=document.getElementById('nores');
   var items=[].slice.call(document.querySelectorAll('#tools .tgl-g li'));
   var groups=[].slice.call(document.querySelectorAll('#tools .tgrp'));
+  var head=document.getElementById('tools-h'),total=items.length;
+  groups.forEach(function(g){g._c=g.querySelector('.cnt')});
   function norm(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
   items.forEach(function(li){var a=li.firstChild;li._t=norm(a.textContent+' '+(a.getAttribute('data-k')||''))});
   function filter(){
     var words=norm(q.value).split(' ').filter(Boolean),shown=0;
     items.forEach(function(li){var ok=words.every(function(w){return li._t.indexOf(w)>-1});li.hidden=!ok;if(ok)shown++});
-    groups.forEach(function(g){g.hidden=!g.querySelector('li:not([hidden])')});
-    nores.textContent=shown?'':'No tool matches "'+q.value.trim()+'". Try a shorter word.';
+    groups.forEach(function(g){var n=g.querySelectorAll('li:not([hidden])').length;g.hidden=!n;g._c.textContent=n});
+    var on=words.length>0;
+    head.textContent=on?shown+' of '+total+' tools':'All '+total+' tools';
+    nores.classList.toggle('vh',on&&shown>0);
+    nores.textContent=!on?'':shown?shown+(shown===1?' tool':' tools')+' found':'No tool matches "'+q.value.trim()+'". Try a shorter word.';
   }
   q.addEventListener('input',filter);
   if(q.value)filter();
